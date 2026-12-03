@@ -54,3 +54,35 @@ curl -s https://fixai.amaankhan.site/healthz     # {"ok":true,"studies":8}
 ```bash
 git pull && docker compose --profile web up -d --build
 ```
+
+## On a server that already runs Caddy
+
+The live copy shares its server with another site, so it does not start a second Caddy.
+Leave out `--profile web`, and instead:
+
+1. Add `docker-compose.override.yml` on the server, so the app joins the other site's Docker network:
+
+   ```yaml
+   services:
+     app:
+       networks:
+         default:
+         shared:
+           aliases: [reserves]
+   networks:
+     shared:
+       external: true
+       name: <the other site's Docker network>
+   ```
+
+2. Start it: `docker compose up -d --build`
+3. Add a site to the existing Caddyfile and reload Caddy:
+
+   ```
+   fixai.amaankhan.site {
+   	encode gzip
+   	reverse_proxy reserves:8000
+   }
+   ```
+
+Update later with `git pull && docker compose up -d --build`.
