@@ -1,0 +1,1097 @@
+{
+  "source": {
+    "slug": "champlain-towers",
+    "name": "Champlain Towers South",
+    "file": "champlain-towers.pdf",
+    "url": "https://res.cloudinary.com/engineering-com/image/upload/v1654600006/tips/Mar_2020_Champlain_reserve_study_cvwbo1.pdf"
+  },
+  "model": "claude-opus-5-5",
+  "extracted_at": "2026-12-01T09:33:33+00:00",
+  "usage": {
+    "input_tokens": 224179,
+    "output_tokens": 12363
+  },
+  "study": {
+    "community_name": "Champlain Towers South Condominium Association, Inc.",
+    "city": "Surfside",
+    "state": "FL",
+    "units": 136,
+    "property_type": "condo",
+    "firm": "Association Reserves",
+    "study_type": "Full",
+    "report_date": "2020-03-20",
+    "fiscal_year_start": "2021-01-01",
+    "starting_reserve_balance": 706460.0,
+    "starting_reserve_balance_page": 4,
+    "fully_funded_balance": 10295408.0,
+    "fully_funded_balance_page": 4,
+    "percent_funded": 6.9,
+    "percent_funded_page": 4,
+    "current_annual_contribution": 151200.0,
+    "current_annual_contribution_page": 4,
+    "recommended_annual_contribution": 296000.0,
+    "recommended_annual_contribution_page": 4,
+    "recommended_special_assessment": 8500000.0,
+    "recommended_special_assessment_page": 4,
+    "inflation_rate_pct": 3.0,
+    "interest_rate_pct": 1.0,
+    "components": [
+      {
+        "category": "Balconies/Concrete Rest.",
+        "name": "Balcony Decks - Repair/Re-coat",
+        "quantity": "Approx 37,000 GSF",
+        "useful_life_years": 5.0,
+        "remaining_life_years": 5.0,
+        "life_as_printed": null,
+        "first_event_year": 2026,
+        "cost": 92500.0,
+        "cost_low": 83000.0,
+        "cost_high": 102000.0,
+        "source_page": 6,
+        "scheduled": [],
+        "cost_check": "found"
+      },
+      {
+        "category": "Balconies/Concrete Rest.",
+        "name": "Balcony Decks - Resurface",
+        "quantity": "Approx 37,000 GSF",
+        "useful_life_years": 20.0,
+        "remaining_life_years": 20.0,
+        "life_as_printed": null,
+        "first_event_year": 2041,
+        "cost": 222000.0,
+        "cost_low": 200000.0,
+        "cost_high": 244000.0,
+        "source_page": 6,
+        "scheduled": [],
+        "cost_check": "found"
+      },
+      {
+        "category": "Balconies/Concrete Rest.",
+        "name": "Building Exterior - Restoration",
+        "quantity": "Lump Sum Allowance",
+        "useful_life_years": 10.0,
+        "remaining_life_years": 10.0,
+        "life_as_printed": null,
+        "first_event_year": 2031,
+        "cost": 68000.0,
+        "cost_low": 54400.0,
+        "cost_high": 81600.0,
+        "source_page": 6,
+        "scheduled": [],
+        "cost_check": "found"
+      },
+      {
+        "category": "Balconies/Concrete Rest.",
+        "name": "Facade Remediation Project (2020)",
+        "quantity": "Lump Sum Allowance",
+        "useful_life_years": 0.0,
+        "remaining_life_years": 0.0,
+        "life_as_printed": null,
+        "first_event_year": 2021,
+        "cost": 3745000.0,
+        "cost_low": 3370000.0,
+        "cost_high": 4120000.0,
+        "source_page": 6,
+        "scheduled": [
+          {
+            "year": 2021,
+            "amount": 3745000.0,
+            "source_page": 22,
+            "check": "found"
+          }
+        ],
+        "cost_check": "found"
+      },
+      {
+        "category": "Electrical",
+        "name": "Elec. Remediation Project (2020)",
+        "quantity": "Lump Sum Allowance",
+        "useful_life_years": 0.0,
+        "remaining_life_years": 0.0,
+        "life_as_printed": null,
+        "first_event_year": 2021,
+        "cost": 495500.0,
+        "cost_low": 446000.0,
+        "cost_high": 545000.0,
+        "source_page": 6,
+        "scheduled": [
+          {
+            "year": 2021,
+            "amount": 495500.0,
+            "source_page": 22,
+            "check": "found"
+          }
+        ],
+        "cost_check": "found"
+      },
+      {
+        "category": "Electrical",
+        "name": "Electrical System - Repair",
+        "quantity": "(136) Units",
+        "useful_life_years": 5.0,
+        "remaining_life_years": 5.0,
+        "life_as_printed": null,
+        "first_event_year": 2026,
+        "cost": 17500.0,
+        "cost_low": 15000.0,
+        "cost_high": 20000.0,
+        "source_page": 6,
+        "scheduled": [],
+        "cost_check": "found"
+      },
+      {
+        "category": "Elevators",
+        "name": "Elevators - Modernize",
+        "quantity": "(2) Elevators",
+        "useful_life_years": 25.0,
+        "remaining_life_years": 21.0,
+        "life_as_printed": null,
+        "first_event_year": 2042,
+        "cost": 582000.0,
+        "cost_low": 524000.0,
+        "cost_high": 640000.0,
+        "source_page": 6,
+        "scheduled": [],
+        "cost_check": "found"
+      },
+      {
+        "category": "Elevators",
+        "name": "Elevator Cabs - Remodel",
+        "quantity": "(2) Cabs",
+        "useful_life_years": 25.0,
+        "remaining_life_years": 7.0,
+        "life_as_printed": null,
+        "first_event_year": 2028,
+        "cost": 24000.0,
+        "cost_low": 21600.0,
+        "cost_high": 26400.0,
+        "source_page": 6,
+        "scheduled": [],
+        "cost_check": "found"
+      },
+      {
+        "category": "Emergency Generator",
+        "name": "Generator - Replace",
+        "quantity": "(1) Generator",
+        "useful_life_years": 40.0,
+        "remaining_life_years": 0.0,
+        "life_as_printed": null,
+        "first_event_year": 2021,
+        "cost": 135000.0,
+        "cost_low": 120000.0,
+        "cost_high": 150000.0,
+        "source_page": 6,
+        "scheduled": [
+          {
+            "year": 2021,
+            "amount": 135000.0,
+            "source_page": 22,
+            "check": "found"
+          }
+        ],
+        "cost_check": "found"
+      },
+      {
+        "category": "Ext. Pavers & Dec.",
+        "name": "Pool Canopy - Replace",
+        "quantity": "Approx 660 GSF",
+        "useful_life_years": 10.0,
+        "remaining_life_years": 5.0,
+        "life_as_printed": null,
+        "first_event_year": 2026,
+        "cost": 21800.0,
+        "cost_low": 19600.0,
+        "cost_high": 24000.0,
+        "source_page": 6,
+        "scheduled": [],
+        "cost_check": "found"
+      },
+      {
+        "category": "Ext. Pavers & Dec.",
+        "name": "Courtyard/Pool Deck - Resurface",
+        "quantity": "Approx 27,700 GSF",
+        "useful_life_years": 20.0,
+        "remaining_life_years": 20.0,
+        "life_as_printed": null,
+        "first_event_year": 2041,
+        "cost": 1150000.0,
+        "cost_low": 1000000.0,
+        "cost_high": 1300000.0,
+        "source_page": 6,
+        "scheduled": [],
+        "cost_check": "found"
+      },
+      {
+        "category": "Ext. Pavers & Dec.",
+        "name": "Garage/Entrance/Deck Project (2020)",
+        "quantity": "Approx 27,700 GSF",
+        "useful_life_years": 0.0,
+        "remaining_life_years": 0.0,
+        "life_as_printed": null,
+        "first_event_year": 2021,
+        "cost": 4379000.0,
+        "cost_low": 3942000.0,
+        "cost_high": 4816000.0,
+        "source_page": 6,
+        "scheduled": [
+          {
+            "year": 2021,
+            "amount": 4379000.0,
+            "source_page": 22,
+            "check": "found"
+          }
+        ],
+        "cost_check": "found"
+      },
+      {
+        "category": "Ext. Pavers & Dec.",
+        "name": "Pool Deck Furniture - Replace",
+        "quantity": "Approx (53) Pieces",
+        "useful_life_years": 8.0,
+        "remaining_life_years": 2.0,
+        "life_as_printed": null,
+        "first_event_year": 2023,
+        "cost": 11950.0,
+        "cost_low": 10700.0,
+        "cost_high": 13200.0,
+        "source_page": 6,
+        "scheduled": [
+          {
+            "year": 2023,
+            "amount": 12678.0,
+            "source_page": 22,
+            "check": "found"
+          }
+        ],
+        "cost_check": "found"
+      },
+      {
+        "category": "Fire Alarm",
+        "name": "Fire Alarm System - Modernize",
+        "quantity": "(1) System",
+        "useful_life_years": 20.0,
+        "remaining_life_years": 7.0,
+        "life_as_printed": null,
+        "first_event_year": 2028,
+        "cost": 72250.0,
+        "cost_low": 65000.0,
+        "cost_high": 79500.0,
+        "source_page": 6,
+        "scheduled": [],
+        "cost_check": "found"
+      },
+      {
+        "category": "Sauna/Gym",
+        "name": "Fitness Room - Remodel",
+        "quantity": "Lump Sum Allowance",
+        "useful_life_years": 15.0,
+        "remaining_life_years": 5.0,
+        "life_as_printed": null,
+        "first_event_year": 2026,
+        "cost": 6000.0,
+        "cost_low": 5000.0,
+        "cost_high": 7000.0,
+        "source_page": 6,
+        "scheduled": [],
+        "cost_check": "found"
+      },
+      {
+        "category": "Sauna/Gym",
+        "name": "Fitness Equipment (All) - Replace",
+        "quantity": "Approx (5) Pieces",
+        "useful_life_years": 10.0,
+        "remaining_life_years": 7.0,
+        "life_as_printed": null,
+        "first_event_year": 2028,
+        "cost": 29300.0,
+        "cost_low": 26300.0,
+        "cost_high": 32300.0,
+        "source_page": 6,
+        "scheduled": [],
+        "cost_check": "found"
+      },
+      {
+        "category": "A/C",
+        "name": "HVAC (Elevator) - Replace",
+        "quantity": "(1) System",
+        "useful_life_years": 10.0,
+        "remaining_life_years": 7.0,
+        "life_as_printed": null,
+        "first_event_year": 2028,
+        "cost": 5750.0,
+        "cost_low": 5200.0,
+        "cost_high": 6300.0,
+        "source_page": 6,
+        "scheduled": [],
+        "cost_check": "found"
+      },
+      {
+        "category": "A/C",
+        "name": "HVAC (Hallways) - Replace",
+        "quantity": "(1) System",
+        "useful_life_years": 15.0,
+        "remaining_life_years": 12.0,
+        "life_as_printed": null,
+        "first_event_year": 2033,
+        "cost": 86700.0,
+        "cost_low": 78000.0,
+        "cost_high": 95400.0,
+        "source_page": 6,
+        "scheduled": [],
+        "cost_check": "found"
+      },
+      {
+        "category": "A/C",
+        "name": "HVAC (Lobby) - Replace",
+        "quantity": "(1) System",
+        "useful_life_years": 10.0,
+        "remaining_life_years": 6.0,
+        "life_as_printed": null,
+        "first_event_year": 2027,
+        "cost": 6750.0,
+        "cost_low": 6100.0,
+        "cost_high": 7400.0,
+        "source_page": 6,
+        "scheduled": [],
+        "cost_check": "found"
+      },
+      {
+        "category": "A/C",
+        "name": "HVAC (Office/Gym) - Replace",
+        "quantity": "(1) System",
+        "useful_life_years": 10.0,
+        "remaining_life_years": 7.0,
+        "life_as_printed": null,
+        "first_event_year": 2028,
+        "cost": 5750.0,
+        "cost_low": 5200.0,
+        "cost_high": 6300.0,
+        "source_page": 6,
+        "scheduled": [],
+        "cost_check": "found"
+      },
+      {
+        "category": "A/C",
+        "name": "HVAC (Recreation Room) - Replace",
+        "quantity": "(1) System",
+        "useful_life_years": 10.0,
+        "remaining_life_years": 0.0,
+        "life_as_printed": null,
+        "first_event_year": 2021,
+        "cost": 15550.0,
+        "cost_low": 14000.0,
+        "cost_high": 17100.0,
+        "source_page": 6,
+        "scheduled": [
+          {
+            "year": 2021,
+            "amount": 15550.0,
+            "source_page": 22,
+            "check": "found"
+          }
+        ],
+        "cost_check": "found"
+      },
+      {
+        "category": "Int. Dec.",
+        "name": "Interior Surfaces - Repaint",
+        "quantity": "Approx 57,000 GSF",
+        "useful_life_years": 10.0,
+        "remaining_life_years": 3.0,
+        "life_as_printed": null,
+        "first_event_year": 2024,
+        "cost": 41400.0,
+        "cost_low": 39200.0,
+        "cost_high": 43600.0,
+        "source_page": 6,
+        "scheduled": [
+          {
+            "year": 2024,
+            "amount": 45239.0,
+            "source_page": 22,
+            "check": "found"
+          }
+        ],
+        "cost_check": "found"
+      },
+      {
+        "category": "Int. Dec.",
+        "name": "Interior Lights - Replace",
+        "quantity": "Approx (74) Lights",
+        "useful_life_years": 20.0,
+        "remaining_life_years": 3.0,
+        "life_as_printed": null,
+        "first_event_year": 2024,
+        "cost": 6850.0,
+        "cost_low": 6200.0,
+        "cost_high": 7500.0,
+        "source_page": 6,
+        "scheduled": [
+          {
+            "year": 2024,
+            "amount": 7485.0,
+            "source_page": 22,
+            "check": "found"
+          }
+        ],
+        "cost_check": "found"
+      },
+      {
+        "category": "Int. Dec.",
+        "name": "Carpeting - Replace",
+        "quantity": "Approx 1,810 GSY",
+        "useful_life_years": 10.0,
+        "remaining_life_years": 3.0,
+        "life_as_printed": null,
+        "first_event_year": 2024,
+        "cost": 93650.0,
+        "cost_low": 89600.0,
+        "cost_high": 97700.0,
+        "source_page": 6,
+        "scheduled": [
+          {
+            "year": 2024,
+            "amount": 102334.0,
+            "source_page": 22,
+            "check": "found"
+          }
+        ],
+        "cost_check": "found"
+      },
+      {
+        "category": "Int. Dec.",
+        "name": "Bathrooms - Remodel",
+        "quantity": "(4) Bathrooms",
+        "useful_life_years": 20.0,
+        "remaining_life_years": 15.0,
+        "life_as_printed": null,
+        "first_event_year": 2036,
+        "cost": 60000.0,
+        "cost_low": 50000.0,
+        "cost_high": 70000.0,
+        "source_page": 6,
+        "scheduled": [],
+        "cost_check": "found"
+      },
+      {
+        "category": "Int. Dec.",
+        "name": "Lobby - Remodel",
+        "quantity": "Lump Sum Allowance",
+        "useful_life_years": 20.0,
+        "remaining_life_years": 10.0,
+        "life_as_printed": null,
+        "first_event_year": 2031,
+        "cost": 125000.0,
+        "cost_low": 100000.0,
+        "cost_high": 150000.0,
+        "source_page": 6,
+        "scheduled": [],
+        "cost_check": "found"
+      },
+      {
+        "category": "Int. Dec.",
+        "name": "Recreation Room - Remodel",
+        "quantity": "Lump Sum Allowance",
+        "useful_life_years": 20.0,
+        "remaining_life_years": 5.0,
+        "life_as_printed": null,
+        "first_event_year": 2026,
+        "cost": 50000.0,
+        "cost_low": 40000.0,
+        "cost_high": 60000.0,
+        "source_page": 6,
+        "scheduled": [],
+        "cost_check": "found"
+      },
+      {
+        "category": "Int. Dec.",
+        "name": "Storage Room - Remodel",
+        "quantity": "Lump Sum Allowance",
+        "useful_life_years": 20.0,
+        "remaining_life_years": 0.0,
+        "life_as_printed": null,
+        "first_event_year": 2021,
+        "cost": 25000.0,
+        "cost_low": 20000.0,
+        "cost_high": 30000.0,
+        "source_page": 6,
+        "scheduled": [
+          {
+            "year": 2021,
+            "amount": 25000.0,
+            "source_page": 22,
+            "check": "found"
+          }
+        ],
+        "cost_check": "found"
+      },
+      {
+        "category": "Jacuzzi",
+        "name": "Spa/Jacuzzi - Resurface",
+        "quantity": "(1) Spa",
+        "useful_life_years": 12.0,
+        "remaining_life_years": 5.0,
+        "life_as_printed": null,
+        "first_event_year": 2026,
+        "cost": 2700.0,
+        "cost_low": 2400.0,
+        "cost_high": 3000.0,
+        "source_page": 6,
+        "scheduled": [],
+        "cost_check": "found"
+      },
+      {
+        "category": "Painting",
+        "name": "Building Ext./Garage - Seal/Paint",
+        "quantity": "Approx 171,000 GSF",
+        "useful_life_years": 10.0,
+        "remaining_life_years": 10.0,
+        "life_as_printed": null,
+        "first_event_year": 2031,
+        "cost": 303500.0,
+        "cost_low": 273000.0,
+        "cost_high": 334000.0,
+        "source_page": 6,
+        "scheduled": [],
+        "cost_check": "found"
+      },
+      {
+        "category": "Plumbing",
+        "name": "Plumbing System - Repair/Replace",
+        "quantity": "(136) Units",
+        "useful_life_years": 5.0,
+        "remaining_life_years": 5.0,
+        "life_as_printed": null,
+        "first_event_year": 2026,
+        "cost": 17500.0,
+        "cost_low": 15000.0,
+        "cost_high": 20000.0,
+        "source_page": 6,
+        "scheduled": [],
+        "cost_check": "found"
+      },
+      {
+        "category": "Pool",
+        "name": "Swimming Pool - Resurface",
+        "quantity": "(1) Pool",
+        "useful_life_years": 12.0,
+        "remaining_life_years": 5.0,
+        "life_as_printed": null,
+        "first_event_year": 2026,
+        "cost": 17600.0,
+        "cost_low": 15900.0,
+        "cost_high": 19300.0,
+        "source_page": 6,
+        "scheduled": [],
+        "cost_check": "found"
+      },
+      {
+        "category": "Roof",
+        "name": "Roofing (Coal Tar Pitch) - Replace",
+        "quantity": "Approx 26,800 GSF",
+        "useful_life_years": 30.0,
+        "remaining_life_years": 3.0,
+        "life_as_printed": null,
+        "first_event_year": 2024,
+        "cost": 603000.0,
+        "cost_low": 543000.0,
+        "cost_high": 663000.0,
+        "source_page": 7,
+        "scheduled": [
+          {
+            "year": 2024,
+            "amount": 658914.0,
+            "source_page": 22,
+            "check": "found"
+          }
+        ],
+        "cost_check": "found"
+      },
+      {
+        "category": "Capital Maintenance and Repair/Other",
+        "name": "Site Fencing (Metal) - Replace",
+        "quantity": "Approx 400 LF",
+        "useful_life_years": 25.0,
+        "remaining_life_years": 20.0,
+        "life_as_printed": null,
+        "first_event_year": 2041,
+        "cost": 16200.0,
+        "cost_low": 14600.0,
+        "cost_high": 17800.0,
+        "source_page": 7,
+        "scheduled": [],
+        "cost_check": "found"
+      },
+      {
+        "category": "Capital Maintenance and Repair/Other",
+        "name": "Garage Gate - Replace",
+        "quantity": "(1) Gate",
+        "useful_life_years": 25.0,
+        "remaining_life_years": 5.0,
+        "life_as_printed": null,
+        "first_event_year": 2026,
+        "cost": 7650.0,
+        "cost_low": 6900.0,
+        "cost_high": 8400.0,
+        "source_page": 7,
+        "scheduled": [],
+        "cost_check": "found"
+      },
+      {
+        "category": "Capital Maintenance and Repair/Other",
+        "name": "Sign/Monument - Refurbish/Replace",
+        "quantity": "(1) Sign",
+        "useful_life_years": 20.0,
+        "remaining_life_years": 10.0,
+        "life_as_printed": null,
+        "first_event_year": 2031,
+        "cost": 6500.0,
+        "cost_low": 5000.0,
+        "cost_high": 8000.0,
+        "source_page": 7,
+        "scheduled": [],
+        "cost_check": "found"
+      },
+      {
+        "category": "Capital Maintenance and Repair/Other",
+        "name": "Outdoor/Site Furnishings - Replace",
+        "quantity": "Approx (6) Pieces",
+        "useful_life_years": 10.0,
+        "remaining_life_years": 5.0,
+        "life_as_printed": null,
+        "first_event_year": 2026,
+        "cost": 6500.0,
+        "cost_low": 5000.0,
+        "cost_high": 8000.0,
+        "source_page": 7,
+        "scheduled": [],
+        "cost_check": "found"
+      },
+      {
+        "category": "Capital Maintenance and Repair/Other",
+        "name": "Ext. Lights (Decorative) - Replace",
+        "quantity": "Approx (210) Lights",
+        "useful_life_years": 20.0,
+        "remaining_life_years": 5.0,
+        "life_as_printed": null,
+        "first_event_year": 2026,
+        "cost": 19450.0,
+        "cost_low": 17500.0,
+        "cost_high": 21400.0,
+        "source_page": 7,
+        "scheduled": [],
+        "cost_check": "found"
+      },
+      {
+        "category": "Capital Maintenance and Repair/Other",
+        "name": "Balcony Railings - Replace",
+        "quantity": "Approx 6,600 LF",
+        "useful_life_years": 25.0,
+        "remaining_life_years": 20.0,
+        "life_as_printed": null,
+        "first_event_year": 2041,
+        "cost": 644000.0,
+        "cost_low": 580000.0,
+        "cost_high": 708000.0,
+        "source_page": 7,
+        "scheduled": [],
+        "cost_check": "found"
+      },
+      {
+        "category": "Capital Maintenance and Repair/Other",
+        "name": "Windows & Doors (Common) - Replace",
+        "quantity": "Lump Sum Allowance",
+        "useful_life_years": 40.0,
+        "remaining_life_years": 3.0,
+        "life_as_printed": null,
+        "first_event_year": 2024,
+        "cost": 124500.0,
+        "cost_low": 112000.0,
+        "cost_high": 137000.0,
+        "source_page": 7,
+        "scheduled": [
+          {
+            "year": 2024,
+            "amount": 136045.0,
+            "source_page": 23,
+            "check": "found"
+          }
+        ],
+        "cost_check": "found"
+      },
+      {
+        "category": "Capital Maintenance and Repair/Other",
+        "name": "Utility Doors - Partial Replace",
+        "quantity": "Approx (25) Total Doors",
+        "useful_life_years": 3.0,
+        "remaining_life_years": 1.0,
+        "life_as_printed": null,
+        "first_event_year": 2022,
+        "cost": 10000.0,
+        "cost_low": 9000.0,
+        "cost_high": 11000.0,
+        "source_page": 7,
+        "scheduled": [
+          {
+            "year": 2022,
+            "amount": 10300.0,
+            "source_page": 23,
+            "check": "found"
+          },
+          {
+            "year": 2025,
+            "amount": 11255.0,
+            "source_page": 23,
+            "check": "found"
+          }
+        ],
+        "cost_check": "found"
+      },
+      {
+        "category": "Capital Maintenance and Repair/Other",
+        "name": "Automatic Door - Replace",
+        "quantity": "(1) Door",
+        "useful_life_years": 20.0,
+        "remaining_life_years": 5.0,
+        "life_as_printed": null,
+        "first_event_year": 2026,
+        "cost": 15000.0,
+        "cost_low": 13500.0,
+        "cost_high": 16500.0,
+        "source_page": 7,
+        "scheduled": [],
+        "cost_check": "found"
+      },
+      {
+        "category": "Capital Maintenance and Repair/Other",
+        "name": "RFID Sensor - Replace",
+        "quantity": "(1) Sensor",
+        "useful_life_years": 15.0,
+        "remaining_life_years": 5.0,
+        "life_as_printed": null,
+        "first_event_year": 2026,
+        "cost": 3000.0,
+        "cost_low": 2700.0,
+        "cost_high": 3300.0,
+        "source_page": 7,
+        "scheduled": [],
+        "cost_check": "found"
+      },
+      {
+        "category": "Capital Maintenance and Repair/Other",
+        "name": "Gate Operator - Replace",
+        "quantity": "(1) Operator",
+        "useful_life_years": 15.0,
+        "remaining_life_years": 3.0,
+        "life_as_printed": null,
+        "first_event_year": 2024,
+        "cost": 3000.0,
+        "cost_low": 2700.0,
+        "cost_high": 3300.0,
+        "source_page": 7,
+        "scheduled": [
+          {
+            "year": 2024,
+            "amount": 3278.0,
+            "source_page": 23,
+            "check": "found"
+          }
+        ],
+        "cost_check": "found"
+      },
+      {
+        "category": "Capital Maintenance and Repair/Other",
+        "name": "Exhaust Fans - Repair/Replace",
+        "quantity": "~ (16) Fans",
+        "useful_life_years": 15.0,
+        "remaining_life_years": 0.0,
+        "life_as_printed": null,
+        "first_event_year": 2021,
+        "cost": 32000.0,
+        "cost_low": 28000.0,
+        "cost_high": 36000.0,
+        "source_page": 7,
+        "scheduled": [
+          {
+            "year": 2021,
+            "amount": 32000.0,
+            "source_page": 23,
+            "check": "found"
+          }
+        ],
+        "cost_check": "found"
+      },
+      {
+        "category": "Capital Maintenance and Repair/Other",
+        "name": "Garage Fans - Repair/Replace",
+        "quantity": "(4) Fans",
+        "useful_life_years": 15.0,
+        "remaining_life_years": 1.0,
+        "life_as_printed": null,
+        "first_event_year": 2022,
+        "cost": 30000.0,
+        "cost_low": 25000.0,
+        "cost_high": 35000.0,
+        "source_page": 7,
+        "scheduled": [
+          {
+            "year": 2022,
+            "amount": 30900.0,
+            "source_page": 23,
+            "check": "found"
+          }
+        ],
+        "cost_check": "found"
+      },
+      {
+        "category": "Capital Maintenance and Repair/Other",
+        "name": "Trash Chutes - Replace",
+        "quantity": "(12) Chutes",
+        "useful_life_years": 40.0,
+        "remaining_life_years": 20.0,
+        "life_as_printed": null,
+        "first_event_year": 2041,
+        "cost": 51000.0,
+        "cost_low": 48000.0,
+        "cost_high": 54000.0,
+        "source_page": 7,
+        "scheduled": [],
+        "cost_check": "found"
+      },
+      {
+        "category": "Capital Maintenance and Repair/Other",
+        "name": "Surveillance System-Upgrade/Replace",
+        "quantity": "~ (28) Cameras",
+        "useful_life_years": 10.0,
+        "remaining_life_years": 3.0,
+        "life_as_printed": null,
+        "first_event_year": 2024,
+        "cost": 26800.0,
+        "cost_low": 24100.0,
+        "cost_high": 29500.0,
+        "source_page": 7,
+        "scheduled": [
+          {
+            "year": 2024,
+            "amount": 29285.0,
+            "source_page": 23,
+            "check": "found"
+          }
+        ],
+        "cost_check": "found"
+      },
+      {
+        "category": "Capital Maintenance and Repair/Other",
+        "name": "Fire Sprinkler Pump/Controls - Repl",
+        "quantity": "(1) Pump",
+        "useful_life_years": 40.0,
+        "remaining_life_years": 0.0,
+        "life_as_printed": null,
+        "first_event_year": 2021,
+        "cost": 65000.0,
+        "cost_low": 60000.0,
+        "cost_high": 70000.0,
+        "source_page": 7,
+        "scheduled": [
+          {
+            "year": 2021,
+            "amount": 65000.0,
+            "source_page": 23,
+            "check": "found"
+          }
+        ],
+        "cost_check": "found"
+      },
+      {
+        "category": "Capital Maintenance and Repair/Other",
+        "name": "Garage Sprinklers - Repair/Replace",
+        "quantity": "Lump Sum Allowance",
+        "useful_life_years": 20.0,
+        "remaining_life_years": 0.0,
+        "life_as_printed": null,
+        "first_event_year": 2021,
+        "cost": 12500.0,
+        "cost_low": 10000.0,
+        "cost_high": 15000.0,
+        "source_page": 7,
+        "scheduled": [
+          {
+            "year": 2021,
+            "amount": 12500.0,
+            "source_page": 23,
+            "check": "found"
+          }
+        ],
+        "cost_check": "found"
+      },
+      {
+        "category": "Capital Maintenance and Repair/Other",
+        "name": "Domestic Water System - Replace",
+        "quantity": "(1) System",
+        "useful_life_years": 20.0,
+        "remaining_life_years": 7.0,
+        "life_as_printed": null,
+        "first_event_year": 2028,
+        "cost": 27750.0,
+        "cost_low": 25000.0,
+        "cost_high": 30500.0,
+        "source_page": 7,
+        "scheduled": [],
+        "cost_check": "found"
+      },
+      {
+        "category": "Capital Maintenance and Repair/Other",
+        "name": "Sump Pumps - Replace",
+        "quantity": "(2) Pumps",
+        "useful_life_years": 10.0,
+        "remaining_life_years": 5.0,
+        "life_as_printed": null,
+        "first_event_year": 2026,
+        "cost": 10000.0,
+        "cost_low": 7500.0,
+        "cost_high": 12500.0,
+        "source_page": 7,
+        "scheduled": [],
+        "cost_check": "found"
+      },
+      {
+        "category": "Capital Maintenance and Repair/Other",
+        "name": "Laundry Machines - Replace",
+        "quantity": "(4) Machines",
+        "useful_life_years": 10.0,
+        "remaining_life_years": 3.0,
+        "life_as_printed": null,
+        "first_event_year": 2024,
+        "cost": 4900.0,
+        "cost_low": 4500.0,
+        "cost_high": 5300.0,
+        "source_page": 7,
+        "scheduled": [
+          {
+            "year": 2024,
+            "amount": 5354.0,
+            "source_page": 23,
+            "check": "found"
+          }
+        ],
+        "cost_check": "found"
+      },
+      {
+        "category": "Capital Maintenance and Repair/Other",
+        "name": "Pool/Spa Heaters (2013) - Replace",
+        "quantity": "(2) Heaters",
+        "useful_life_years": 8.0,
+        "remaining_life_years": 2.0,
+        "life_as_printed": null,
+        "first_event_year": 2023,
+        "cost": 12000.0,
+        "cost_low": 10800.0,
+        "cost_high": 13200.0,
+        "source_page": 7,
+        "scheduled": [
+          {
+            "year": 2023,
+            "amount": 12731.0,
+            "source_page": 23,
+            "check": "found"
+          }
+        ],
+        "cost_check": "found"
+      },
+      {
+        "category": "Capital Maintenance and Repair/Other",
+        "name": "Pool/Spa Heaters (2019) - Replace",
+        "quantity": "(2) Heaters",
+        "useful_life_years": 8.0,
+        "remaining_life_years": 6.0,
+        "life_as_printed": null,
+        "first_event_year": 2027,
+        "cost": 12000.0,
+        "cost_low": 10800.0,
+        "cost_high": 13200.0,
+        "source_page": 7,
+        "scheduled": [],
+        "cost_check": "found"
+      }
+    ],
+    "annual_totals": [
+      {
+        "year": 2021,
+        "amount": 8904550.0,
+        "source_page": 23,
+        "check": "found"
+      },
+      {
+        "year": 2022,
+        "amount": 41200.0,
+        "source_page": 23,
+        "check": "found"
+      },
+      {
+        "year": 2023,
+        "amount": 25409.0,
+        "source_page": 23,
+        "check": "found"
+      },
+      {
+        "year": 2024,
+        "amount": 987934.0,
+        "source_page": 23,
+        "check": "found"
+      },
+      {
+        "year": 2025,
+        "amount": 11255.0,
+        "source_page": 23,
+        "check": "found"
+      }
+    ],
+    "notes": "Unfunded components (saunas, office, site drainage, landscaping, garage lights, pool/spa pumps) are excluded. The $151,200 'Most Recent Reserve Contribution Rate' is taken as an annual figure; an appended Florida baseline plan (no inflation/interest) instead shows a level $261,000/yr contribution plus the same $8.5M special assessment.",
+    "starting_reserve_balance_check": "found",
+    "fully_funded_balance_check": "found",
+    "current_annual_contribution_check": "found",
+    "recommended_annual_contribution_check": "found",
+    "recommended_special_assessment_check": "found"
+  },
+  "checks": {
+    "pdf_pages": 99,
+    "numbers": {
+      "found": 87,
+      "moved": 0,
+      "not_found": 0
+    },
+    "years": [
+      {
+        "year": 2021,
+        "components_sum": 8904550.0,
+        "study_total": 8904550.0,
+        "matches": true
+      },
+      {
+        "year": 2022,
+        "components_sum": 41200.0,
+        "study_total": 41200.0,
+        "matches": true
+      },
+      {
+        "year": 2023,
+        "components_sum": 25409.0,
+        "study_total": 25409.0,
+        "matches": true
+      },
+      {
+        "year": 2024,
+        "components_sum": 987934.0,
+        "study_total": 987934.0,
+        "matches": true
+      },
+      {
+        "year": 2025,
+        "components_sum": 11255.0,
+        "study_total": 11255.0,
+        "matches": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,675 @@
+{
+  "source": {
+    "slug": "siena-del-lago",
+    "name": "Siena del Lago",
+    "file": "siena-del-lago.pdf",
+    "url": "https://media.hd.pics/1/fiubo8fa4b.pdf"
+  },
+  "model": "claude-opus-5-5",
+  "extracted_at": "2026-12-01T09:32:55+00:00",
+  "usage": {
+    "input_tokens": 163693,
+    "output_tokens": 6813
+  },
+  "study": {
+    "community_name": "Siena del Lago",
+    "city": "Seattle",
+    "state": "WA",
+    "units": 12,
+    "property_type": "condo",
+    "firm": "Association Reserves",
+    "study_type": "Update \"With-Site-Visit\"",
+    "report_date": "2023-06-30",
+    "fiscal_year_start": "2024-01-01",
+    "starting_reserve_balance": 138494.0,
+    "starting_reserve_balance_page": 4,
+    "fully_funded_balance": 359964.0,
+    "fully_funded_balance_page": 4,
+    "percent_funded": 38.5,
+    "percent_funded_page": 4,
+    "current_annual_contribution": 24000.0,
+    "current_annual_contribution_page": 4,
+    "recommended_annual_contribution": 49680.0,
+    "recommended_annual_contribution_page": 4,
+    "recommended_special_assessment": null,
+    "recommended_special_assessment_page": null,
+    "inflation_rate_pct": 3.0,
+    "interest_rate_pct": 1.0,
+    "components": [
+      {
+        "category": "Site & Grounds",
+        "name": "Site Stairs - Replace",
+        "quantity": "(6) Concrete Sets",
+        "useful_life_years": 10.0,
+        "remaining_life_years": 8.0,
+        "life_as_printed": null,
+        "first_event_year": 2032,
+        "cost": 3000.0,
+        "cost_low": 2000.0,
+        "cost_high": 4000.0,
+        "source_page": 5,
+        "scheduled": [],
+        "cost_check": "found"
+      },
+      {
+        "category": "Site & Grounds",
+        "name": "Vehicle Gate - Replace",
+        "quantity": "12' x 6' / Metal",
+        "useful_life_years": 40.0,
+        "remaining_life_years": 6.0,
+        "life_as_printed": null,
+        "first_event_year": 2030,
+        "cost": 5400.0,
+        "cost_low": 4500.0,
+        "cost_high": 6300.0,
+        "source_page": 5,
+        "scheduled": [],
+        "cost_check": "found"
+      },
+      {
+        "category": "Site & Grounds",
+        "name": "Perimeter Walls - Clean/Recoat",
+        "quantity": "~2,200 SF/Stucco & Brick",
+        "useful_life_years": 24.0,
+        "remaining_life_years": 14.0,
+        "life_as_printed": null,
+        "first_event_year": 2038,
+        "cost": 3650.0,
+        "cost_low": 3100.0,
+        "cost_high": 4200.0,
+        "source_page": 5,
+        "scheduled": [],
+        "cost_check": "found"
+      },
+      {
+        "category": "Pool",
+        "name": "Pool Building/Rails - Repair/Paint",
+        "quantity": "~1,400 SF",
+        "useful_life_years": 12.0,
+        "remaining_life_years": 2.0,
+        "life_as_printed": null,
+        "first_event_year": 2026,
+        "cost": 12800.0,
+        "cost_low": 10900.0,
+        "cost_high": 14700.0,
+        "source_page": 5,
+        "scheduled": [
+          {
+            "year": 2026,
+            "amount": 13580.0,
+            "source_page": 20,
+            "check": "found"
+          }
+        ],
+        "cost_check": "found"
+      },
+      {
+        "category": "Pool",
+        "name": "Pool Building - Refurbish",
+        "quantity": "~ 1,400 SF",
+        "useful_life_years": 48.0,
+        "remaining_life_years": 14.0,
+        "life_as_printed": null,
+        "first_event_year": 2038,
+        "cost": 27100.0,
+        "cost_low": 21700.0,
+        "cost_high": 32500.0,
+        "source_page": 5,
+        "scheduled": [],
+        "cost_check": "found"
+      },
+      {
+        "category": "Pool",
+        "name": "Pool Deck - Replace",
+        "quantity": "~ 800 SF / Concrete",
+        "useful_life_years": 48.0,
+        "remaining_life_years": 14.0,
+        "life_as_printed": null,
+        "first_event_year": 2038,
+        "cost": 8000.0,
+        "cost_low": 6400.0,
+        "cost_high": 9600.0,
+        "source_page": 5,
+        "scheduled": [],
+        "cost_check": "found"
+      },
+      {
+        "category": "Pool",
+        "name": "Pool Deck - Recoat/Resurface",
+        "quantity": "~ 800 SF",
+        "useful_life_years": 12.0,
+        "remaining_life_years": 2.0,
+        "life_as_printed": null,
+        "first_event_year": 2026,
+        "cost": 5650.0,
+        "cost_low": 5100.0,
+        "cost_high": 6200.0,
+        "source_page": 5,
+        "scheduled": [
+          {
+            "year": 2026,
+            "amount": 5994.0,
+            "source_page": 20,
+            "check": "found"
+          }
+        ],
+        "cost_check": "found"
+      },
+      {
+        "category": "Pool",
+        "name": "Pool - Resurface",
+        "quantity": "~ 540 SF / Plaster",
+        "useful_life_years": 15.0,
+        "remaining_life_years": 2.0,
+        "life_as_printed": null,
+        "first_event_year": 2026,
+        "cost": 19500.0,
+        "cost_low": 16000.0,
+        "cost_high": 23000.0,
+        "source_page": 5,
+        "scheduled": [
+          {
+            "year": 2026,
+            "amount": 20688.0,
+            "source_page": 20,
+            "check": "found"
+          }
+        ],
+        "cost_check": "found"
+      },
+      {
+        "category": "Pool",
+        "name": "Pool - Retile",
+        "quantity": "~ 120 LF",
+        "useful_life_years": 30.0,
+        "remaining_life_years": 26.0,
+        "life_as_printed": null,
+        "first_event_year": 2050,
+        "cost": 4685.0,
+        "cost_low": 4530.0,
+        "cost_high": 4840.0,
+        "source_page": 5,
+        "scheduled": [],
+        "cost_check": "found"
+      },
+      {
+        "category": "Pool",
+        "name": "Pool Heater - Replace",
+        "quantity": "1 Raypak",
+        "useful_life_years": 15.0,
+        "remaining_life_years": 2.0,
+        "life_as_printed": null,
+        "first_event_year": 2026,
+        "cost": 3300.0,
+        "cost_low": 2800.0,
+        "cost_high": 3800.0,
+        "source_page": 5,
+        "scheduled": [
+          {
+            "year": 2026,
+            "amount": 3501.0,
+            "source_page": 20,
+            "check": "found"
+          }
+        ],
+        "cost_check": "found"
+      },
+      {
+        "category": "Pool",
+        "name": "Pool Cover- Replace",
+        "quantity": "~12' x 45' / Auto Solar",
+        "useful_life_years": 15.0,
+        "remaining_life_years": 2.0,
+        "life_as_printed": null,
+        "first_event_year": 2026,
+        "cost": 6550.0,
+        "cost_low": 5600.0,
+        "cost_high": 7500.0,
+        "source_page": 5,
+        "scheduled": [
+          {
+            "year": 2026,
+            "amount": 6949.0,
+            "source_page": 20,
+            "check": "found"
+          }
+        ],
+        "cost_check": "found"
+      },
+      {
+        "category": "Building Exteriors",
+        "name": "Concrete Tile Roof - Replace",
+        "quantity": "~12,000 SF",
+        "useful_life_years": 50.0,
+        "remaining_life_years": 46.0,
+        "life_as_printed": null,
+        "first_event_year": 2070,
+        "cost": 238000.0,
+        "cost_low": 204000.0,
+        "cost_high": 272000.0,
+        "source_page": 5,
+        "scheduled": [],
+        "cost_check": "found"
+      },
+      {
+        "category": "Building Exteriors",
+        "name": "Concrete Tile Roof - Inspect/Repair",
+        "quantity": "Underlayment/Structure",
+        "useful_life_years": 50.0,
+        "remaining_life_years": 23.0,
+        "life_as_printed": null,
+        "first_event_year": 2047,
+        "cost": 79800.0,
+        "cost_low": 67800.0,
+        "cost_high": 91800.0,
+        "source_page": 5,
+        "scheduled": [],
+        "cost_check": "found"
+      },
+      {
+        "category": "Building Exteriors",
+        "name": "Chimney Shrouds & Caps - Replace",
+        "quantity": "8 shrouds & 12 caps",
+        "useful_life_years": 50.0,
+        "remaining_life_years": 46.0,
+        "life_as_printed": null,
+        "first_event_year": 2070,
+        "cost": 18000.0,
+        "cost_low": 15200.0,
+        "cost_high": 20800.0,
+        "source_page": 5,
+        "scheduled": [],
+        "cost_check": "found"
+      },
+      {
+        "category": "Building Exteriors",
+        "name": "Gutters & Downspouts- Replace",
+        "quantity": "~ 800 LF / Metal",
+        "useful_life_years": 32.0,
+        "remaining_life_years": 21.0,
+        "life_as_printed": null,
+        "first_event_year": 2045,
+        "cost": 12800.0,
+        "cost_low": 10400.0,
+        "cost_high": 15200.0,
+        "source_page": 5,
+        "scheduled": [],
+        "cost_check": "found"
+      },
+      {
+        "category": "Building Exteriors",
+        "name": "Stucco Siding - Repair/Recoat",
+        "quantity": "~ 11,000 SF",
+        "useful_life_years": 32.0,
+        "remaining_life_years": 21.0,
+        "life_as_printed": null,
+        "first_event_year": 2045,
+        "cost": 74500.0,
+        "cost_low": 67000.0,
+        "cost_high": 82000.0,
+        "source_page": 5,
+        "scheduled": [],
+        "cost_check": "found"
+      },
+      {
+        "category": "Building Exteriors",
+        "name": "Exterior Surfaces - Paint & Caulk",
+        "quantity": "Wood Trim and Doors",
+        "useful_life_years": 12.0,
+        "remaining_life_years": 2.0,
+        "life_as_printed": null,
+        "first_event_year": 2026,
+        "cost": 11150.0,
+        "cost_low": 9400.0,
+        "cost_high": 12900.0,
+        "source_page": 5,
+        "scheduled": [
+          {
+            "year": 2026,
+            "amount": 11829.0,
+            "source_page": 20,
+            "check": "found"
+          }
+        ],
+        "cost_check": "found"
+      },
+      {
+        "category": "Building Exteriors",
+        "name": "Sealants - Remove & Replace",
+        "quantity": "~ 1,500 LF",
+        "useful_life_years": 16.0,
+        "remaining_life_years": 2.0,
+        "life_as_printed": null,
+        "first_event_year": 2026,
+        "cost": 12050.0,
+        "cost_low": 9800.0,
+        "cost_high": 14300.0,
+        "source_page": 5,
+        "scheduled": [
+          {
+            "year": 2026,
+            "amount": 12784.0,
+            "source_page": 20,
+            "check": "found"
+          }
+        ],
+        "cost_check": "found"
+      },
+      {
+        "category": "Building Exteriors",
+        "name": "Windows/Glass Doors - Replace",
+        "quantity": "~ 94 windows & 16 doors",
+        "useful_life_years": 32.0,
+        "remaining_life_years": 21.0,
+        "life_as_printed": null,
+        "first_event_year": 2045,
+        "cost": 175000.0,
+        "cost_low": 142000.0,
+        "cost_high": 208000.0,
+        "source_page": 5,
+        "scheduled": [],
+        "cost_check": "found"
+      },
+      {
+        "category": "Building Exteriors",
+        "name": "Traffic Coated Surfaces - Recoat",
+        "quantity": "~2,100 SF / Elastomeric",
+        "useful_life_years": 5.0,
+        "remaining_life_years": 0.0,
+        "life_as_printed": null,
+        "first_event_year": 2024,
+        "cost": 45450.0,
+        "cost_low": 36800.0,
+        "cost_high": 54100.0,
+        "source_page": 5,
+        "scheduled": [
+          {
+            "year": 2024,
+            "amount": 45450.0,
+            "source_page": 20,
+            "check": "found"
+          }
+        ],
+        "cost_check": "found"
+      },
+      {
+        "category": "Building Exteriors",
+        "name": "Metal Decks - Refurbish",
+        "quantity": "~ 400 SF",
+        "useful_life_years": 36.0,
+        "remaining_life_years": 21.0,
+        "life_as_printed": null,
+        "first_event_year": 2045,
+        "cost": 12900.0,
+        "cost_low": 10300.0,
+        "cost_high": 15500.0,
+        "source_page": 5,
+        "scheduled": [],
+        "cost_check": "found"
+      },
+      {
+        "category": "Building Exteriors",
+        "name": "Deck Rails - Replace",
+        "quantity": "~ 410 LF / Metal",
+        "useful_life_years": 36.0,
+        "remaining_life_years": 21.0,
+        "life_as_printed": null,
+        "first_event_year": 2045,
+        "cost": 51550.0,
+        "cost_low": 47100.0,
+        "cost_high": 56000.0,
+        "source_page": 5,
+        "scheduled": [],
+        "cost_check": "found"
+      },
+      {
+        "category": "Building Exteriors",
+        "name": "Deck Rails - Clean & Paint",
+        "quantity": "~ 410 LF / Metal",
+        "useful_life_years": 12.0,
+        "remaining_life_years": 2.0,
+        "life_as_printed": null,
+        "first_event_year": 2026,
+        "cost": 20050.0,
+        "cost_low": 14800.0,
+        "cost_high": 25300.0,
+        "source_page": 5,
+        "scheduled": [
+          {
+            "year": 2026,
+            "amount": 21271.0,
+            "source_page": 20,
+            "check": "found"
+          }
+        ],
+        "cost_check": "found"
+      },
+      {
+        "category": "Building Exteriors",
+        "name": "Exterior Lights - Replace",
+        "quantity": "30 fixtures",
+        "useful_life_years": 32.0,
+        "remaining_life_years": 21.0,
+        "life_as_printed": null,
+        "first_event_year": 2045,
+        "cost": 4200.0,
+        "cost_low": 3600.0,
+        "cost_high": 4800.0,
+        "source_page": 5,
+        "scheduled": [],
+        "cost_check": "found"
+      },
+      {
+        "category": "Building Exteriors",
+        "name": "West Garage Gate - Replace",
+        "quantity": "1 Metal",
+        "useful_life_years": 40.0,
+        "remaining_life_years": 6.0,
+        "life_as_printed": null,
+        "first_event_year": 2030,
+        "cost": 5450.0,
+        "cost_low": 4600.0,
+        "cost_high": 6300.0,
+        "source_page": 5,
+        "scheduled": [],
+        "cost_check": "found"
+      },
+      {
+        "category": "Systems & Equipment",
+        "name": "Plumbing - Systems Evaluation",
+        "quantity": "Supply, drains, etc.",
+        "useful_life_years": 50.0,
+        "remaining_life_years": 0.0,
+        "life_as_printed": null,
+        "first_event_year": 2024,
+        "cost": 9250.0,
+        "cost_low": 8000.0,
+        "cost_high": 10500.0,
+        "source_page": 5,
+        "scheduled": [
+          {
+            "year": 2024,
+            "amount": 9250.0,
+            "source_page": 20,
+            "check": "found"
+          }
+        ],
+        "cost_check": "found"
+      },
+      {
+        "category": "Systems & Equipment",
+        "name": "Surveillance System - Replace",
+        "quantity": "(4) Cameras / DVR",
+        "useful_life_years": 12.0,
+        "remaining_life_years": 4.0,
+        "life_as_printed": null,
+        "first_event_year": 2028,
+        "cost": 1750.0,
+        "cost_low": 1400.0,
+        "cost_high": 2100.0,
+        "source_page": 5,
+        "scheduled": [
+          {
+            "year": 2028,
+            "amount": 1970.0,
+            "source_page": 20,
+            "check": "found"
+          }
+        ],
+        "cost_check": "found"
+      },
+      {
+        "category": "Systems & Equipment",
+        "name": "Exterior Gate Operator - Replace",
+        "quantity": "1 DoorKing",
+        "useful_life_years": 15.0,
+        "remaining_life_years": 3.0,
+        "life_as_printed": null,
+        "first_event_year": 2027,
+        "cost": 3100.0,
+        "cost_low": 2600.0,
+        "cost_high": 3600.0,
+        "source_page": 5,
+        "scheduled": [
+          {
+            "year": 2027,
+            "amount": 3387.0,
+            "source_page": 20,
+            "check": "found"
+          }
+        ],
+        "cost_check": "found"
+      },
+      {
+        "category": "Systems & Equipment",
+        "name": "West Garage Door Operator-Replace",
+        "quantity": "1 DoorKing",
+        "useful_life_years": 15.0,
+        "remaining_life_years": 2.0,
+        "life_as_printed": null,
+        "first_event_year": 2026,
+        "cost": 3100.0,
+        "cost_low": 2600.0,
+        "cost_high": 3600.0,
+        "source_page": 5,
+        "scheduled": [
+          {
+            "year": 2026,
+            "amount": 3289.0,
+            "source_page": 20,
+            "check": "found"
+          }
+        ],
+        "cost_check": "found"
+      },
+      {
+        "category": "Systems & Equipment",
+        "name": "North Garage Door Operator-Replace",
+        "quantity": "1 Stanley",
+        "useful_life_years": 15.0,
+        "remaining_life_years": 14.0,
+        "life_as_printed": null,
+        "first_event_year": 2038,
+        "cost": 3100.0,
+        "cost_low": 2600.0,
+        "cost_high": 3600.0,
+        "source_page": 5,
+        "scheduled": [],
+        "cost_check": "found"
+      },
+      {
+        "category": "Systems & Equipment",
+        "name": "Fire Alarm Panel - Replace",
+        "quantity": "(1) Addressable Panel",
+        "useful_life_years": 20.0,
+        "remaining_life_years": 7.0,
+        "life_as_printed": null,
+        "first_event_year": 2031,
+        "cost": 3850.0,
+        "cost_low": 3300.0,
+        "cost_high": 4400.0,
+        "source_page": 5,
+        "scheduled": [],
+        "cost_check": "found"
+      }
+    ],
+    "annual_totals": [
+      {
+        "year": 2024,
+        "amount": 54700.0,
+        "source_page": 20,
+        "check": "found"
+      },
+      {
+        "year": 2025,
+        "amount": 0.0,
+        "source_page": 20,
+        "check": null
+      },
+      {
+        "year": 2026,
+        "amount": 99884.0,
+        "source_page": 20,
+        "check": "found"
+      },
+      {
+        "year": 2027,
+        "amount": 3387.0,
+        "source_page": 20,
+        "check": "found"
+      },
+      {
+        "year": 2028,
+        "amount": 1970.0,
+        "source_page": 20,
+        "check": "found"
+      }
+    ],
+    "notes": "Contributions are printed as monthly figures ($2,000 current budgeted, $4,140 recommended full funding) and were multiplied by 12; a 70% threshold rate of $3,720/month and baseline of $3,100/month are also printed. Component #900 Plumbing evaluation is marked 'Funded?: Yes' but its note also says costs are best handled with operating funds; it is included since it appears in the funded component table.",
+    "starting_reserve_balance_check": "found",
+    "fully_funded_balance_check": "found",
+    "current_annual_contribution_check": "found",
+    "recommended_annual_contribution_check": "found",
+    "recommended_special_assessment_check": null
+  },
+  "checks": {
+    "pdf_pages": 72,
+    "numbers": {
+      "found": 52,
+      "moved": 0,
+      "not_found": 0
+    },
+    "years": [
+      {
+        "year": 2024,
+        "components_sum": 54700.0,
+        "study_total": 54700.0,
+        "matches": true
+      },
+      {
+        "year": 2025,
+        "components_sum": 0.0,
+        "study_total": 0.0,
+        "matches": true
+      },
+      {
+        "year": 2026,
+        "components_sum": 99885.0,
+        "study_total": 99884.0,
+        "matches": true
+      },
+      {
+        "year": 2027,
+        "components_sum": 3387.0,
+        "study_total": 3387.0,
+        "matches": true
+      },
+      {
+        "year": 2028,
+        "components_sum": 1970.0,
+        "study_total": 1970.0,
+        "matches": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,779 @@
+{
+  "source": {
+    "slug": "lafayette-village",
+    "name": "Lafayette Village",
+    "file": "lafayette-village.pdf",
+    "url": "https://lafayettevillage.org/wp-content/uploads/2026/03/Lafayette-Village-Community-Association-Reserve-Report-2025.pdf"
+  },
+  "model": "claude-opus-5-5",
+  "extracted_at": "2026-12-01T09:34:40+00:00",
+  "usage": {
+    "input_tokens": 152158,
+    "output_tokens": 9665
+  },
+  "study": {
+    "community_name": "Lafayette Village Community Association",
+    "city": "Annandale",
+    "state": "VA",
+    "units": 315,
+    "property_type": "mixed",
+    "firm": "Reserve Advisors, LLC",
+    "study_type": "Level II Reserve Study Update",
+    "report_date": "2025-11-26",
+    "fiscal_year_start": "2025-01-01",
+    "starting_reserve_balance": 984305.0,
+    "starting_reserve_balance_page": 15,
+    "fully_funded_balance": null,
+    "fully_funded_balance_page": null,
+    "percent_funded": null,
+    "percent_funded_page": null,
+    "current_annual_contribution": 131284.0,
+    "current_annual_contribution_page": 6,
+    "recommended_annual_contribution": 131300.0,
+    "recommended_annual_contribution_page": 7,
+    "recommended_special_assessment": null,
+    "recommended_special_assessment_page": null,
+    "inflation_rate_pct": 3.0,
+    "interest_rate_pct": 2.7,
+    "components": [
+      {
+        "category": "Property Site Elements",
+        "name": "Asphalt Pavement, Crack Repair, Patch, Seal Coat, and Striping",
+        "quantity": "22,740 Square Yards",
+        "useful_life_years": 4.0,
+        "remaining_life_years": 1.0,
+        "life_as_printed": "UL 3 to 5, RUL 1",
+        "first_event_year": 2026,
+        "cost": 54576.0,
+        "cost_low": null,
+        "cost_high": null,
+        "source_page": 13,
+        "scheduled": [
+          {
+            "year": 2026,
+            "amount": 56213.0,
+            "source_page": 13,
+            "check": "found"
+          }
+        ],
+        "cost_check": "found"
+      },
+      {
+        "category": "Property Site Elements",
+        "name": "Asphalt Pavement, Mill and Overlay, Streets and Clubhouse Parking Area",
+        "quantity": "22,050 Square Yards",
+        "useful_life_years": 17.5,
+        "remaining_life_years": 9.0,
+        "life_as_printed": "UL 15 to 20, RUL 9",
+        "first_event_year": 2034,
+        "cost": 396900.0,
+        "cost_low": null,
+        "cost_high": null,
+        "source_page": 13,
+        "scheduled": [],
+        "cost_check": "found"
+      },
+      {
+        "category": "Property Site Elements",
+        "name": "Asphalt Pavement, Total Replacement, Basketball and Multi-Purpose Courts",
+        "quantity": "690 Square Yards",
+        "useful_life_years": 25.0,
+        "remaining_life_years": 18.0,
+        "life_as_printed": "UL to 25, RUL 18",
+        "first_event_year": 2043,
+        "cost": 39675.0,
+        "cost_low": null,
+        "cost_high": null,
+        "source_page": 13,
+        "scheduled": [],
+        "cost_check": "found"
+      },
+      {
+        "category": "Property Site Elements",
+        "name": "Bridge, Wood, Replacement, Near Brunswick Forest Pass",
+        "quantity": "290 Square Feet",
+        "useful_life_years": 20.0,
+        "remaining_life_years": 9.0,
+        "life_as_printed": "UL 15 to 25, RUL 9",
+        "first_event_year": 2034,
+        "cost": 24650.0,
+        "cost_low": null,
+        "cost_high": null,
+        "source_page": 13,
+        "scheduled": [],
+        "cost_check": "found"
+      },
+      {
+        "category": "Property Site Elements",
+        "name": "Bridges, Wood, Replacement, Remaining",
+        "quantity": "200 Square Feet",
+        "useful_life_years": 20.0,
+        "remaining_life_years": 7.0,
+        "life_as_printed": "UL 15 to 25, RUL 7",
+        "first_event_year": 2032,
+        "cost": 9400.0,
+        "cost_low": null,
+        "cost_high": null,
+        "source_page": 13,
+        "scheduled": [],
+        "cost_check": "found"
+      },
+      {
+        "category": "Property Site Elements",
+        "name": "Catch Basins, Inspections and Capital Repairs",
+        "quantity": "22 Each",
+        "useful_life_years": 17.5,
+        "remaining_life_years": 9.0,
+        "life_as_printed": "UL 15 to 20, RUL 9",
+        "first_event_year": 2034,
+        "cost": 22000.0,
+        "cost_low": null,
+        "cost_high": null,
+        "source_page": 13,
+        "scheduled": [],
+        "cost_check": "found"
+      },
+      {
+        "category": "Property Site Elements",
+        "name": "Concrete Curbs and Gutters, Partial",
+        "quantity": "13,100 Linear Feet (1,965 Linear Feet per phase)",
+        "useful_life_years": 65.0,
+        "remaining_life_years": 19.5,
+        "life_as_printed": "UL to 65, RUL 9 to 30+",
+        "first_event_year": 2034,
+        "cost": 491250.0,
+        "cost_low": null,
+        "cost_high": null,
+        "source_page": 13,
+        "scheduled": [],
+        "cost_check": "found"
+      },
+      {
+        "category": "Property Site Elements",
+        "name": "Concrete Sidewalks, Partial",
+        "quantity": "30,100 Square Feet (2,508 Square Feet per phase)",
+        "useful_life_years": 65.0,
+        "remaining_life_years": 15.5,
+        "life_as_printed": "UL to 65, RUL 1 to 30+",
+        "first_event_year": 2026,
+        "cost": 361200.0,
+        "cost_low": null,
+        "cost_high": null,
+        "source_page": 13,
+        "scheduled": [
+          {
+            "year": 2026,
+            "amount": 31003.0,
+            "source_page": 13,
+            "check": "found"
+          }
+        ],
+        "cost_check": "found"
+      },
+      {
+        "category": "Property Site Elements",
+        "name": "Fence, Chain Link",
+        "quantity": "210 Linear Feet",
+        "useful_life_years": 25.0,
+        "remaining_life_years": 7.0,
+        "life_as_printed": "UL to 25, RUL 7",
+        "first_event_year": 2032,
+        "cost": 4410.0,
+        "cost_low": null,
+        "cost_high": null,
+        "source_page": 13,
+        "scheduled": [],
+        "cost_check": "found"
+      },
+      {
+        "category": "Property Site Elements",
+        "name": "Landscape, Partial Replacements, Trees",
+        "quantity": "1 Allowance",
+        "useful_life_years": 1.0,
+        "remaining_life_years": 1.0,
+        "life_as_printed": "UL annually, RUL 1",
+        "first_event_year": 2026,
+        "cost": 10000.0,
+        "cost_low": null,
+        "cost_high": null,
+        "source_page": 13,
+        "scheduled": [
+          {
+            "year": 2026,
+            "amount": 10300.0,
+            "source_page": 13,
+            "check": "found"
+          },
+          {
+            "year": 2027,
+            "amount": 10609.0,
+            "source_page": 13,
+            "check": "found"
+          },
+          {
+            "year": 2028,
+            "amount": 10927.0,
+            "source_page": 13,
+            "check": "found"
+          },
+          {
+            "year": 2029,
+            "amount": 11255.0,
+            "source_page": 13,
+            "check": "found"
+          }
+        ],
+        "cost_check": "found"
+      },
+      {
+        "category": "Property Site Elements",
+        "name": "Landscape, Partial Replacements, Vines, Phased",
+        "quantity": "7 Allowances (1 per phase)",
+        "useful_life_years": 0.0,
+        "remaining_life_years": 4.0,
+        "life_as_printed": "UL N/A, RUL 1 to 7",
+        "first_event_year": 2026,
+        "cost": 210000.0,
+        "cost_low": null,
+        "cost_high": null,
+        "source_page": 13,
+        "scheduled": [
+          {
+            "year": 2026,
+            "amount": 30900.0,
+            "source_page": 13,
+            "check": "found"
+          },
+          {
+            "year": 2027,
+            "amount": 31827.0,
+            "source_page": 13,
+            "check": "found"
+          },
+          {
+            "year": 2028,
+            "amount": 32782.0,
+            "source_page": 13,
+            "check": "found"
+          },
+          {
+            "year": 2029,
+            "amount": 33765.0,
+            "source_page": 13,
+            "check": "found"
+          }
+        ],
+        "cost_check": "found"
+      },
+      {
+        "category": "Property Site Elements",
+        "name": "Light Poles and Fixtures",
+        "quantity": "46 Each",
+        "useful_life_years": 25.0,
+        "remaining_life_years": 12.0,
+        "life_as_printed": "UL to 25, RUL 12",
+        "first_event_year": 2037,
+        "cost": 110400.0,
+        "cost_low": null,
+        "cost_high": null,
+        "source_page": 13,
+        "scheduled": [],
+        "cost_check": "found"
+      },
+      {
+        "category": "Property Site Elements",
+        "name": "Mailbox Stations, Phased",
+        "quantity": "24 Each (8 per phase)",
+        "useful_life_years": 25.0,
+        "remaining_life_years": 7.0,
+        "life_as_printed": "UL to 25, RUL 5 to 9",
+        "first_event_year": 2030,
+        "cost": 50400.0,
+        "cost_low": null,
+        "cost_high": null,
+        "source_page": 13,
+        "scheduled": [],
+        "cost_check": "found"
+      },
+      {
+        "category": "Property Site Elements",
+        "name": "Playground Equipment",
+        "quantity": "1 Allowance",
+        "useful_life_years": 17.5,
+        "remaining_life_years": 20.0,
+        "life_as_printed": "UL 15 to 20, RUL 20",
+        "first_event_year": 2045,
+        "cost": 102000.0,
+        "cost_low": null,
+        "cost_high": null,
+        "source_page": 13,
+        "scheduled": [],
+        "cost_check": "found"
+      },
+      {
+        "category": "Property Site Elements",
+        "name": "Railings, Aluminum",
+        "quantity": "105 Linear Feet",
+        "useful_life_years": 25.0,
+        "remaining_life_years": 21.0,
+        "life_as_printed": "UL to 25, RUL 21",
+        "first_event_year": 2046,
+        "cost": 6300.0,
+        "cost_low": null,
+        "cost_high": null,
+        "source_page": 13,
+        "scheduled": [],
+        "cost_check": "found"
+      },
+      {
+        "category": "Property Site Elements",
+        "name": "Railing, Steel",
+        "quantity": "115 Linear Feet",
+        "useful_life_years": 35.0,
+        "remaining_life_years": 1.0,
+        "life_as_printed": "UL to 35, RUL 1",
+        "first_event_year": 2026,
+        "cost": 9200.0,
+        "cost_low": null,
+        "cost_high": null,
+        "source_page": 13,
+        "scheduled": [
+          {
+            "year": 2026,
+            "amount": 9476.0,
+            "source_page": 13,
+            "check": "found"
+          }
+        ],
+        "cost_check": "found"
+      },
+      {
+        "category": "Property Site Elements",
+        "name": "Retaining Walls, Timber, 2020's Replaced",
+        "quantity": "760 Square Feet",
+        "useful_life_years": 25.0,
+        "remaining_life_years": 21.0,
+        "life_as_printed": "UL to 25, RUL 21",
+        "first_event_year": 2046,
+        "cost": 79800.0,
+        "cost_low": null,
+        "cost_high": null,
+        "source_page": 13,
+        "scheduled": [],
+        "cost_check": "found"
+      },
+      {
+        "category": "Property Site Elements",
+        "name": "Retaining Walls, Timber, Remaining, Phased",
+        "quantity": "2,900 Square Feet (725 Square Feet per phase)",
+        "useful_life_years": 25.0,
+        "remaining_life_years": 2.5,
+        "life_as_printed": "UL to 25, RUL 1 to 4",
+        "first_event_year": 2026,
+        "cost": 304500.0,
+        "cost_low": null,
+        "cost_high": null,
+        "source_page": 13,
+        "scheduled": [
+          {
+            "year": 2026,
+            "amount": 78409.0,
+            "source_page": 13,
+            "check": "found"
+          },
+          {
+            "year": 2027,
+            "amount": 80761.0,
+            "source_page": 13,
+            "check": "found"
+          },
+          {
+            "year": 2028,
+            "amount": 83184.0,
+            "source_page": 13,
+            "check": "found"
+          },
+          {
+            "year": 2029,
+            "amount": 85679.0,
+            "source_page": 13,
+            "check": "found"
+          }
+        ],
+        "cost_check": "found"
+      },
+      {
+        "category": "Property Site Elements",
+        "name": "Signage, Traffic Management, Replacement, Phased",
+        "quantity": "3 Allowances (1 per phase)",
+        "useful_life_years": 17.5,
+        "remaining_life_years": 10.0,
+        "life_as_printed": "UL 15 to 20, RUL 4 to 16",
+        "first_event_year": 2029,
+        "cost": 15000.0,
+        "cost_low": null,
+        "cost_high": null,
+        "source_page": 13,
+        "scheduled": [
+          {
+            "year": 2029,
+            "amount": 5628.0,
+            "source_page": 13,
+            "check": "found"
+          }
+        ],
+        "cost_check": "found"
+      },
+      {
+        "category": "Property Site Elements",
+        "name": "Site Furniture, Phased",
+        "quantity": "3 Each (1 per phase)",
+        "useful_life_years": 20.0,
+        "remaining_life_years": 12.0,
+        "life_as_printed": "UL 15 to 25, RUL 4 to 20",
+        "first_event_year": 2029,
+        "cost": 15600.0,
+        "cost_low": null,
+        "cost_high": null,
+        "source_page": 13,
+        "scheduled": [
+          {
+            "year": 2029,
+            "amount": 5853.0,
+            "source_page": 13,
+            "check": "found"
+          }
+        ],
+        "cost_check": "found"
+      },
+      {
+        "category": "Property Site Elements",
+        "name": "Stormwater Management, Erosion Control",
+        "quantity": "1 Allowance",
+        "useful_life_years": 2.0,
+        "remaining_life_years": 2.0,
+        "life_as_printed": "UL to 2, RUL 2",
+        "first_event_year": 2027,
+        "cost": 7500.0,
+        "cost_low": null,
+        "cost_high": null,
+        "source_page": 13,
+        "scheduled": [
+          {
+            "year": 2027,
+            "amount": 7957.0,
+            "source_page": 13,
+            "check": "found"
+          },
+          {
+            "year": 2029,
+            "amount": 8441.0,
+            "source_page": 13,
+            "check": "found"
+          }
+        ],
+        "cost_check": "found"
+      },
+      {
+        "category": "Clubhouse Elements",
+        "name": "Interior Renovations",
+        "quantity": "1 Allowance",
+        "useful_life_years": 20.0,
+        "remaining_life_years": 13.0,
+        "life_as_printed": "UL to 20, RUL 13",
+        "first_event_year": 2038,
+        "cost": 18000.0,
+        "cost_low": null,
+        "cost_high": null,
+        "source_page": 13,
+        "scheduled": [],
+        "cost_check": "found"
+      },
+      {
+        "category": "Clubhouse Elements",
+        "name": "Rest Room, Fixtures",
+        "quantity": "1 Allowance",
+        "useful_life_years": 25.0,
+        "remaining_life_years": 4.0,
+        "life_as_printed": "UL to 25, RUL 4",
+        "first_event_year": 2029,
+        "cost": 20700.0,
+        "cost_low": null,
+        "cost_high": null,
+        "source_page": 13,
+        "scheduled": [
+          {
+            "year": 2029,
+            "amount": 23298.0,
+            "source_page": 13,
+            "check": "found"
+          }
+        ],
+        "cost_check": "found"
+      },
+      {
+        "category": "Clubhouse Elements",
+        "name": "Roof Assembly, Asphalt Shingles",
+        "quantity": "15 Squares",
+        "useful_life_years": 22.5,
+        "remaining_life_years": 10.0,
+        "life_as_printed": "UL 20 to 25, RUL 10",
+        "first_event_year": 2035,
+        "cost": 9900.0,
+        "cost_low": null,
+        "cost_high": null,
+        "source_page": 13,
+        "scheduled": [],
+        "cost_check": "found"
+      },
+      {
+        "category": "Clubhouse Elements",
+        "name": "Water Heater",
+        "quantity": "1 Each",
+        "useful_life_years": 17.5,
+        "remaining_life_years": 6.0,
+        "life_as_printed": "UL 15 to 20, RUL 6",
+        "first_event_year": 2031,
+        "cost": 8200.0,
+        "cost_low": null,
+        "cost_high": null,
+        "source_page": 13,
+        "scheduled": [],
+        "cost_check": "found"
+      },
+      {
+        "category": "Clubhouse Elements",
+        "name": "Windows and Doors, Remaining Original",
+        "quantity": "90 Square Feet",
+        "useful_life_years": 40.0,
+        "remaining_life_years": 4.0,
+        "life_as_printed": "UL to 40, RUL 4",
+        "first_event_year": 2029,
+        "cost": 7200.0,
+        "cost_low": null,
+        "cost_high": null,
+        "source_page": 13,
+        "scheduled": [
+          {
+            "year": 2029,
+            "amount": 8104.0,
+            "source_page": 13,
+            "check": "found"
+          }
+        ],
+        "cost_check": "found"
+      },
+      {
+        "category": "Pool Elements",
+        "name": "Concrete Deck, Inspections, Partial Replacements and Repairs",
+        "quantity": "3,100 Square Feet",
+        "useful_life_years": 10.0,
+        "remaining_life_years": 2.0,
+        "life_as_printed": "UL 8 to 12, RUL 2",
+        "first_event_year": 2027,
+        "cost": 7750.0,
+        "cost_low": null,
+        "cost_high": null,
+        "source_page": 13,
+        "scheduled": [
+          {
+            "year": 2027,
+            "amount": 8222.0,
+            "source_page": 13,
+            "check": "found"
+          }
+        ],
+        "cost_check": "found"
+      },
+      {
+        "category": "Pool Elements",
+        "name": "Covers, Vinyl (2026 Excl. Wade Pool)",
+        "quantity": "4,340 Square Feet",
+        "useful_life_years": 7.0,
+        "remaining_life_years": 1.0,
+        "life_as_printed": "UL 6 to 8, RUL 1",
+        "first_event_year": 2026,
+        "cost": 19530.0,
+        "cost_low": null,
+        "cost_high": null,
+        "source_page": 13,
+        "scheduled": [
+          {
+            "year": 2026,
+            "amount": 16959.0,
+            "source_page": 13,
+            "check": "found"
+          }
+        ],
+        "cost_check": "found"
+      },
+      {
+        "category": "Pool Elements",
+        "name": "Fence, Chain Link",
+        "quantity": "530 Linear Feet",
+        "useful_life_years": 25.0,
+        "remaining_life_years": 14.0,
+        "life_as_printed": "UL to 25, RUL 14",
+        "first_event_year": 2039,
+        "cost": 15370.0,
+        "cost_low": null,
+        "cost_high": null,
+        "source_page": 13,
+        "scheduled": [],
+        "cost_check": "found"
+      },
+      {
+        "category": "Pool Elements",
+        "name": "Furniture, Phased",
+        "quantity": "2 Allowances (1 per phase)",
+        "useful_life_years": 12.0,
+        "remaining_life_years": 6.0,
+        "life_as_printed": "UL to 12, RUL 3 to 9",
+        "first_event_year": 2028,
+        "cost": 42000.0,
+        "cost_low": null,
+        "cost_high": null,
+        "source_page": 13,
+        "scheduled": [
+          {
+            "year": 2028,
+            "amount": 22947.0,
+            "source_page": 13,
+            "check": "found"
+          }
+        ],
+        "cost_check": "found"
+      },
+      {
+        "category": "Pool Elements",
+        "name": "Mechanical Equipment, Phased",
+        "quantity": "2 Allowances (1 per phase)",
+        "useful_life_years": 15.0,
+        "remaining_life_years": 6.5,
+        "life_as_printed": "UL to 15, RUL 3 to 10",
+        "first_event_year": 2028,
+        "cost": 23000.0,
+        "cost_low": null,
+        "cost_high": null,
+        "source_page": 13,
+        "scheduled": [
+          {
+            "year": 2028,
+            "amount": 12566.0,
+            "source_page": 13,
+            "check": "found"
+          }
+        ],
+        "cost_check": "found"
+      },
+      {
+        "category": "Pool Elements",
+        "name": "Pool Finishes, Plaster",
+        "quantity": "3,970 Square Feet",
+        "useful_life_years": 10.0,
+        "remaining_life_years": 10.0,
+        "life_as_printed": "UL 8 to 12, RUL 10",
+        "first_event_year": 2035,
+        "cost": 61535.0,
+        "cost_low": null,
+        "cost_high": null,
+        "source_page": 13,
+        "scheduled": [],
+        "cost_check": "found"
+      },
+      {
+        "category": "Pool Elements",
+        "name": "Structures and Deck, Total Replacement",
+        "quantity": "3,970 Square Feet",
+        "useful_life_years": 65.0,
+        "remaining_life_years": 20.0,
+        "life_as_printed": "UL to 65, RUL 20",
+        "first_event_year": 2045,
+        "cost": 754300.0,
+        "cost_low": null,
+        "cost_high": null,
+        "source_page": 13,
+        "scheduled": [],
+        "cost_check": "found"
+      }
+    ],
+    "annual_totals": [
+      {
+        "year": 2025,
+        "amount": 0.0,
+        "source_page": 13,
+        "check": null
+      },
+      {
+        "year": 2026,
+        "amount": 233260.0,
+        "source_page": 15,
+        "check": "moved"
+      },
+      {
+        "year": 2027,
+        "amount": 139376.0,
+        "source_page": 15,
+        "check": "moved"
+      },
+      {
+        "year": 2028,
+        "amount": 162407.0,
+        "source_page": 15,
+        "check": "moved"
+      },
+      {
+        "year": 2029,
+        "amount": 182023.0,
+        "source_page": 15,
+        "check": "moved"
+      }
+    ],
+    "notes": "FY2025 (Jan-Dec 2025) is a partial first year with zero scheduled spending; starting reserves are as of Oct 31, 2025, 2026 contributions are already budgeted ($131,284), and recommended contributions begin in 2027 ($131,300). Three long-lived lines (4.745 masonry retaining walls, 5.981 windows/doors replaced 2016, 6.801 pool tile and coping) are excluded, matching the study's 33 reserve components; partial/phased items record total-quantity cost although only a portion is expected to be replaced within 30 years.",
+    "starting_reserve_balance_check": "found",
+    "fully_funded_balance_check": null,
+    "current_annual_contribution_check": "found",
+    "recommended_annual_contribution_check": "found",
+    "recommended_special_assessment_check": null
+  },
+  "checks": {
+    "pdf_pages": 67,
+    "numbers": {
+      "found": 61,
+      "moved": 4,
+      "not_found": 0
+    },
+    "years": [
+      {
+        "year": 2025,
+        "components_sum": 0.0,
+        "study_total": 0.0,
+        "matches": true
+      },
+      {
+        "year": 2026,
+        "components_sum": 233260.0,
+        "study_total": 233260.0,
+        "matches": true
+      },
+      {
+        "year": 2027,
+        "components_sum": 139376.0,
+        "study_total": 139376.0,
+        "matches": true
+      },
+      {
+        "year": 2028,
+        "components_sum": 162406.0,
+        "study_total": 162407.0,
+        "matches": true
+      },
+      {
+        "year": 2029,
+        "components_sum": 182023.0,
+        "study_total": 182023.0,
+        "matches": true
+      }
+    ]
+  }
+}
