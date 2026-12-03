@@ -1,0 +1,712 @@
+{
+  "source": {
+    "slug": "south-bay",
+    "file": "south-bay.pdf",
+    "url": "https://irp.cdn-website.com/3052ae44/files/uploaded/23316-2-ReserveStudy_WEB.pdf"
+  },
+  "model": "claude-opus-5-5",
+  "extracted_at": "2026-12-01T09:33:06+00:00",
+  "usage": {
+    "input_tokens": 214637,
+    "output_tokens": 8385
+  },
+  "study": {
+    "community_name": "The South Bay Community Association",
+    "city": "Port Ludlow",
+    "state": "WA",
+    "units": 604,
+    "property_type": "single-family",
+    "firm": "Association Reserves",
+    "study_type": "Update \"With-Site-Visit\"",
+    "report_date": "2023-11-29",
+    "fiscal_year_start": "2024-07-01",
+    "starting_reserve_balance": 144000.0,
+    "starting_reserve_balance_page": 4,
+    "fully_funded_balance": 751759.0,
+    "fully_funded_balance_page": 4,
+    "percent_funded": 19.2,
+    "percent_funded_page": 4,
+    "current_annual_contribution": 57000.0,
+    "current_annual_contribution_page": 4,
+    "recommended_annual_contribution": 146760.0,
+    "recommended_annual_contribution_page": 4,
+    "recommended_special_assessment": null,
+    "recommended_special_assessment_page": null,
+    "inflation_rate_pct": 3.0,
+    "interest_rate_pct": 1.0,
+    "components": [
+      {
+        "category": "Site & Grounds",
+        "name": "Concrete - Repair/Replace",
+        "quantity": "Extensive quantity",
+        "useful_life_years": 5.0,
+        "remaining_life_years": 4.0,
+        "life_as_printed": null,
+        "first_event_year": 2028,
+        "cost": 6500.0,
+        "cost_low": 5500.0,
+        "cost_high": 7500.0,
+        "source_page": 5,
+        "scheduled": [
+          {
+            "year": 2028,
+            "amount": 7316.0,
+            "source_page": 26
+          }
+        ]
+      },
+      {
+        "category": "Site & Grounds",
+        "name": "Asphalt - Resurface",
+        "quantity": "~60,400 SF",
+        "useful_life_years": 50.0,
+        "remaining_life_years": 10.0,
+        "life_as_printed": null,
+        "first_event_year": 2034,
+        "cost": 211400.0,
+        "cost_low": 181200.0,
+        "cost_high": 241600.0,
+        "source_page": 5,
+        "scheduled": []
+      },
+      {
+        "category": "Site & Grounds",
+        "name": "Asphalt - Repair & Seal",
+        "quantity": "~60,400 SF",
+        "useful_life_years": 5.0,
+        "remaining_life_years": 0.0,
+        "life_as_printed": null,
+        "first_event_year": 2024,
+        "cost": 24000.0,
+        "cost_low": 20400.0,
+        "cost_high": 27600.0,
+        "source_page": 5,
+        "scheduled": [
+          {
+            "year": 2024,
+            "amount": 24000.0,
+            "source_page": 26
+          }
+        ]
+      },
+      {
+        "category": "Site & Grounds",
+        "name": "Gazebo - Maintain/Repair",
+        "quantity": "1 wood",
+        "useful_life_years": 10.0,
+        "remaining_life_years": 9.0,
+        "life_as_printed": null,
+        "first_event_year": 2033,
+        "cost": 7000.0,
+        "cost_low": 5900.0,
+        "cost_high": 8100.0,
+        "source_page": 5,
+        "scheduled": []
+      },
+      {
+        "category": "Site & Grounds",
+        "name": "Pole Lights - Repair/Replace",
+        "quantity": "11 assemblies",
+        "useful_life_years": 40.0,
+        "remaining_life_years": 34.0,
+        "life_as_printed": null,
+        "first_event_year": null,
+        "cost": 37000.0,
+        "cost_low": 31400.0,
+        "cost_high": 42600.0,
+        "source_page": 5,
+        "scheduled": []
+      },
+      {
+        "category": "Site & Grounds",
+        "name": "Trees - Trim/Remove & Replace",
+        "quantity": "Extensive quantity",
+        "useful_life_years": 4.0,
+        "remaining_life_years": 0.0,
+        "life_as_printed": null,
+        "first_event_year": 2024,
+        "cost": 8500.0,
+        "cost_low": 7200.0,
+        "cost_high": 9800.0,
+        "source_page": 5,
+        "scheduled": [
+          {
+            "year": 2024,
+            "amount": 8500.0,
+            "source_page": 26
+          },
+          {
+            "year": 2028,
+            "amount": 9567.0,
+            "source_page": 26
+          }
+        ]
+      },
+      {
+        "category": "Site & Grounds",
+        "name": "Site Furniture - Repair/Replace",
+        "quantity": "28 chairs & 7 tables",
+        "useful_life_years": 20.0,
+        "remaining_life_years": 8.0,
+        "life_as_printed": null,
+        "first_event_year": 2032,
+        "cost": 18400.0,
+        "cost_low": 15600.0,
+        "cost_high": 21200.0,
+        "source_page": 5,
+        "scheduled": []
+      },
+      {
+        "category": "Pool & Spa",
+        "name": "Pool - Resurface",
+        "quantity": "~800 SF",
+        "useful_life_years": 10.0,
+        "remaining_life_years": 6.0,
+        "life_as_printed": null,
+        "first_event_year": 2030,
+        "cost": 26150.0,
+        "cost_low": 22400.0,
+        "cost_high": 29900.0,
+        "source_page": 5,
+        "scheduled": []
+      },
+      {
+        "category": "Pool & Spa",
+        "name": "Pool - Retile & Recope",
+        "quantity": "~120 LF",
+        "useful_life_years": 30.0,
+        "remaining_life_years": 9.0,
+        "life_as_printed": null,
+        "first_event_year": 2033,
+        "cost": 16100.0,
+        "cost_low": 13700.0,
+        "cost_high": 18500.0,
+        "source_page": 5,
+        "scheduled": []
+      },
+      {
+        "category": "Pool & Spa",
+        "name": "Spa - Resurface",
+        "quantity": "~100 SF",
+        "useful_life_years": 5.0,
+        "remaining_life_years": 0.0,
+        "life_as_printed": null,
+        "first_event_year": 2024,
+        "cost": 7200.0,
+        "cost_low": 6100.0,
+        "cost_high": 8300.0,
+        "source_page": 5,
+        "scheduled": [
+          {
+            "year": 2024,
+            "amount": 7200.0,
+            "source_page": 26
+          }
+        ]
+      },
+      {
+        "category": "Pool & Spa",
+        "name": "Spa - Retile & Recope",
+        "quantity": "~40 LF",
+        "useful_life_years": 30.0,
+        "remaining_life_years": 9.0,
+        "life_as_printed": null,
+        "first_event_year": 2033,
+        "cost": 5400.0,
+        "cost_low": 4600.0,
+        "cost_high": 6200.0,
+        "source_page": 5,
+        "scheduled": []
+      },
+      {
+        "category": "Pool & Spa",
+        "name": "Pool & Spa Equipment - Replace",
+        "quantity": "Filters, pumps, etc.",
+        "useful_life_years": 20.0,
+        "remaining_life_years": 5.0,
+        "life_as_printed": null,
+        "first_event_year": 2029,
+        "cost": 4600.0,
+        "cost_low": 3900.0,
+        "cost_high": 5300.0,
+        "source_page": 5,
+        "scheduled": []
+      },
+      {
+        "category": "Pool & Spa",
+        "name": "Pool & Spa Pump Controls - Replace",
+        "quantity": "4 Emotron PSP20",
+        "useful_life_years": 10.0,
+        "remaining_life_years": 5.0,
+        "life_as_printed": null,
+        "first_event_year": 2029,
+        "cost": 8600.0,
+        "cost_low": 7300.0,
+        "cost_high": 9900.0,
+        "source_page": 5,
+        "scheduled": []
+      },
+      {
+        "category": "Storage Shed",
+        "name": "Storage Shed Roof - Repair/Replace",
+        "quantity": "~620 SF",
+        "useful_life_years": 25.0,
+        "remaining_life_years": 20.0,
+        "life_as_printed": null,
+        "first_event_year": 2044,
+        "cost": 6700.0,
+        "cost_low": 5700.0,
+        "cost_high": 7700.0,
+        "source_page": 5,
+        "scheduled": []
+      },
+      {
+        "category": "Storage Shed",
+        "name": "Storage Shed Siding-Repair/Replace",
+        "quantity": "~900 SF",
+        "useful_life_years": 50.0,
+        "remaining_life_years": 45.0,
+        "life_as_printed": null,
+        "first_event_year": null,
+        "cost": 17300.0,
+        "cost_low": 14700.0,
+        "cost_high": 19900.0,
+        "source_page": 5,
+        "scheduled": []
+      },
+      {
+        "category": "Storage Shed",
+        "name": "Storage Shed Stairs-Repair/Replace",
+        "quantity": "1 wood set",
+        "useful_life_years": 40.0,
+        "remaining_life_years": 35.0,
+        "life_as_printed": null,
+        "first_event_year": null,
+        "cost": 9200.0,
+        "cost_low": 7800.0,
+        "cost_high": 10600.0,
+        "source_page": 5,
+        "scheduled": []
+      },
+      {
+        "category": "Bay Club Exteriors",
+        "name": "Bay Club Shingle Roof - Replace",
+        "quantity": "~21,900 SF composite",
+        "useful_life_years": 35.0,
+        "remaining_life_years": 34.0,
+        "life_as_printed": null,
+        "first_event_year": null,
+        "cost": 452100.0,
+        "cost_low": 384300.0,
+        "cost_high": 519900.0,
+        "source_page": 5,
+        "scheduled": []
+      },
+      {
+        "category": "Bay Club Exteriors",
+        "name": "Bay Club Skylights - Repair/Replace",
+        "quantity": "8 fixtures",
+        "useful_life_years": 40.0,
+        "remaining_life_years": 7.0,
+        "life_as_printed": null,
+        "first_event_year": 2031,
+        "cost": 24600.0,
+        "cost_low": 20900.0,
+        "cost_high": 28300.0,
+        "source_page": 5,
+        "scheduled": []
+      },
+      {
+        "category": "Bay Club Exteriors",
+        "name": "Bay Club Gutters & Spouts - Replace",
+        "quantity": "~950 LF",
+        "useful_life_years": 40.0,
+        "remaining_life_years": 32.0,
+        "life_as_printed": null,
+        "first_event_year": null,
+        "cost": 14300.0,
+        "cost_low": 12400.0,
+        "cost_high": 16200.0,
+        "source_page": 5,
+        "scheduled": []
+      },
+      {
+        "category": "Bay Club Exteriors",
+        "name": "Bay Club Siding-Exterior Renovation",
+        "quantity": "~18,250 SF",
+        "useful_life_years": 40.0,
+        "remaining_life_years": 32.0,
+        "life_as_printed": null,
+        "first_event_year": null,
+        "cost": 441650.0,
+        "cost_low": 341300.0,
+        "cost_high": 542000.0,
+        "source_page": 5,
+        "scheduled": []
+      },
+      {
+        "category": "Bay Club Exteriors",
+        "name": "Bay Club Exterior Surfaces - Paint",
+        "quantity": "~18,250 SF",
+        "useful_life_years": 10.0,
+        "remaining_life_years": 2.0,
+        "life_as_printed": null,
+        "first_event_year": 2026,
+        "cost": 77600.0,
+        "cost_low": 63900.0,
+        "cost_high": 91300.0,
+        "source_page": 5,
+        "scheduled": [
+          {
+            "year": 2026,
+            "amount": 82326.0,
+            "source_page": 26
+          }
+        ]
+      },
+      {
+        "category": "Bay Club Exteriors",
+        "name": "Bay Club Windows & Slider - Replace",
+        "quantity": "133 windows & 1 door",
+        "useful_life_years": 40.0,
+        "remaining_life_years": 32.0,
+        "life_as_printed": null,
+        "first_event_year": null,
+        "cost": 229300.0,
+        "cost_low": 167900.0,
+        "cost_high": 290700.0,
+        "source_page": 5,
+        "scheduled": []
+      },
+      {
+        "category": "Bay Club Interiors",
+        "name": "Bay Club Carpet - Maintain/Replace",
+        "quantity": "~1,200 SY",
+        "useful_life_years": 12.0,
+        "remaining_life_years": 6.0,
+        "life_as_printed": null,
+        "first_event_year": 2030,
+        "cost": 91200.0,
+        "cost_low": 78000.0,
+        "cost_high": 104400.0,
+        "source_page": 5,
+        "scheduled": []
+      },
+      {
+        "category": "Bay Club Interiors",
+        "name": "Bay Club Tile Floor - Grout & Seal",
+        "quantity": "~980 SF",
+        "useful_life_years": 2.0,
+        "remaining_life_years": 1.0,
+        "life_as_printed": null,
+        "first_event_year": 2025,
+        "cost": 6000.0,
+        "cost_low": 5100.0,
+        "cost_high": 6900.0,
+        "source_page": 5,
+        "scheduled": [
+          {
+            "year": 2025,
+            "amount": 6180.0,
+            "source_page": 26
+          },
+          {
+            "year": 2027,
+            "amount": 6556.0,
+            "source_page": 26
+          }
+        ]
+      },
+      {
+        "category": "Bay Club Interiors",
+        "name": "Bay Club Wood Floor - Refinish",
+        "quantity": "~3,400 SF",
+        "useful_life_years": 12.0,
+        "remaining_life_years": 6.0,
+        "life_as_printed": null,
+        "first_event_year": 2030,
+        "cost": 18900.0,
+        "cost_low": 16100.0,
+        "cost_high": 21700.0,
+        "source_page": 5,
+        "scheduled": []
+      },
+      {
+        "category": "Bay Club Interiors",
+        "name": "Bay Club Interiors - Paint",
+        "quantity": "~37,700 SF",
+        "useful_life_years": 12.0,
+        "remaining_life_years": 6.0,
+        "life_as_printed": null,
+        "first_event_year": 2030,
+        "cost": 94250.0,
+        "cost_low": 75400.0,
+        "cost_high": 113100.0,
+        "source_page": 5,
+        "scheduled": []
+      },
+      {
+        "category": "Bay Club Interiors",
+        "name": "Bay Club Interior Lights - Replace",
+        "quantity": "135 fixtures",
+        "useful_life_years": 30.0,
+        "remaining_life_years": 26.0,
+        "life_as_printed": null,
+        "first_event_year": 2050,
+        "cost": 27000.0,
+        "cost_low": 22900.0,
+        "cost_high": 31100.0,
+        "source_page": 5,
+        "scheduled": []
+      },
+      {
+        "category": "Bay Club Interiors",
+        "name": "Bay Club Great Room - Refurbish",
+        "quantity": "Furniture, art, etc.",
+        "useful_life_years": 20.0,
+        "remaining_life_years": 14.0,
+        "life_as_printed": null,
+        "first_event_year": 2038,
+        "cost": 40000.0,
+        "cost_low": 34000.0,
+        "cost_high": 46000.0,
+        "source_page": 5,
+        "scheduled": []
+      },
+      {
+        "category": "Bay Club Interiors",
+        "name": "Bay Club Conference Room-Refurbish",
+        "quantity": "Furniture, art, etc.",
+        "useful_life_years": 30.0,
+        "remaining_life_years": 13.0,
+        "life_as_printed": null,
+        "first_event_year": 2037,
+        "cost": 25000.0,
+        "cost_low": 21200.0,
+        "cost_high": 28800.0,
+        "source_page": 5,
+        "scheduled": []
+      },
+      {
+        "category": "Bay Club Interiors",
+        "name": "Bay Club Card & Class Room",
+        "quantity": "Furniture, art, etc.",
+        "useful_life_years": 15.0,
+        "remaining_life_years": 14.0,
+        "life_as_printed": null,
+        "first_event_year": 2038,
+        "cost": 7000.0,
+        "cost_low": 5900.0,
+        "cost_high": 8100.0,
+        "source_page": 5,
+        "scheduled": []
+      },
+      {
+        "category": "Bay Club Interiors",
+        "name": "Bay Club Craft Room - Refurbish",
+        "quantity": "Furniture, art, etc.",
+        "useful_life_years": 20.0,
+        "remaining_life_years": 6.0,
+        "life_as_printed": null,
+        "first_event_year": 2030,
+        "cost": 7000.0,
+        "cost_low": 5900.0,
+        "cost_high": 8100.0,
+        "source_page": 5,
+        "scheduled": []
+      },
+      {
+        "category": "Bay Club Interiors",
+        "name": "Bay Club Locker Rooms - Refurbish",
+        "quantity": "2 lockers",
+        "useful_life_years": 35.0,
+        "remaining_life_years": 0.0,
+        "life_as_printed": null,
+        "first_event_year": 2024,
+        "cost": 30000.0,
+        "cost_low": 25500.0,
+        "cost_high": 34500.0,
+        "source_page": 5,
+        "scheduled": [
+          {
+            "year": 2024,
+            "amount": 30000.0,
+            "source_page": 26
+          }
+        ]
+      },
+      {
+        "category": "Bay Club Interiors",
+        "name": "Bay Club Gas Oven & Vent - Replace",
+        "quantity": "1 Thermador six-burner",
+        "useful_life_years": 20.0,
+        "remaining_life_years": 19.0,
+        "life_as_printed": null,
+        "first_event_year": 2043,
+        "cost": 6500.0,
+        "cost_low": 5500.0,
+        "cost_high": 7500.0,
+        "source_page": 5,
+        "scheduled": []
+      },
+      {
+        "category": "Bay Club Interiors",
+        "name": "Bay Club Refrigerator - Replace",
+        "quantity": "1 commercial Turbo Air",
+        "useful_life_years": 20.0,
+        "remaining_life_years": 11.0,
+        "life_as_printed": null,
+        "first_event_year": 2035,
+        "cost": 8000.0,
+        "cost_low": 6800.0,
+        "cost_high": 9200.0,
+        "source_page": 6,
+        "scheduled": []
+      },
+      {
+        "category": "Bay Club Interiors",
+        "name": "Bay Club Exercise Equipment-Replace",
+        "quantity": "Assorted pieces",
+        "useful_life_years": 3.0,
+        "remaining_life_years": 2.0,
+        "life_as_printed": null,
+        "first_event_year": 2026,
+        "cost": 15000.0,
+        "cost_low": 12700.0,
+        "cost_high": 17300.0,
+        "source_page": 6,
+        "scheduled": [
+          {
+            "year": 2026,
+            "amount": 15914.0,
+            "source_page": 26
+          }
+        ]
+      },
+      {
+        "category": "Systems & Evaluations",
+        "name": "Commercial Water Heaters - Replace",
+        "quantity": "1/65 gallon & 1/50 gallon",
+        "useful_life_years": 15.0,
+        "remaining_life_years": 5.0,
+        "life_as_printed": null,
+        "first_event_year": 2029,
+        "cost": 20000.0,
+        "cost_low": 17000.0,
+        "cost_high": 23000.0,
+        "source_page": 6,
+        "scheduled": []
+      },
+      {
+        "category": "Systems & Evaluations",
+        "name": "Pool Room Heat Pump-Repair/Replace",
+        "quantity": "1 Trane 10 ton",
+        "useful_life_years": 20.0,
+        "remaining_life_years": 13.0,
+        "life_as_printed": null,
+        "first_event_year": 2037,
+        "cost": 24900.0,
+        "cost_low": 21200.0,
+        "cost_high": 28600.0,
+        "source_page": 6,
+        "scheduled": []
+      },
+      {
+        "category": "Systems & Evaluations",
+        "name": "Bay Club Heat Pumps-Repair/Replace",
+        "quantity": "2 Trane",
+        "useful_life_years": 20.0,
+        "remaining_life_years": 16.0,
+        "life_as_printed": null,
+        "first_event_year": 2040,
+        "cost": 191700.0,
+        "cost_low": 162900.0,
+        "cost_high": 220500.0,
+        "source_page": 6,
+        "scheduled": []
+      },
+      {
+        "category": "Systems & Evaluations",
+        "name": "Telephone System - Repair/Replace",
+        "quantity": "1 Yealink system",
+        "useful_life_years": 5.0,
+        "remaining_life_years": 4.0,
+        "life_as_printed": null,
+        "first_event_year": 2028,
+        "cost": 6500.0,
+        "cost_low": 5500.0,
+        "cost_high": 7500.0,
+        "source_page": 6,
+        "scheduled": [
+          {
+            "year": 2028,
+            "amount": 7316.0,
+            "source_page": 26
+          }
+        ]
+      },
+      {
+        "category": "Systems & Evaluations",
+        "name": "Surveillance System - Replace",
+        "quantity": "9 cameras",
+        "useful_life_years": 15.0,
+        "remaining_life_years": 3.0,
+        "life_as_printed": null,
+        "first_event_year": 2027,
+        "cost": 16600.0,
+        "cost_low": 14100.0,
+        "cost_high": 19100.0,
+        "source_page": 6,
+        "scheduled": [
+          {
+            "year": 2027,
+            "amount": 18139.0,
+            "source_page": 26
+          }
+        ]
+      },
+      {
+        "category": "Systems & Evaluations",
+        "name": "Fire Alarm Panel - Repair/Replace",
+        "quantity": "1 Fire Lite MS-5UD",
+        "useful_life_years": 20.0,
+        "remaining_life_years": 19.0,
+        "life_as_printed": null,
+        "first_event_year": 2043,
+        "cost": 6500.0,
+        "cost_low": 5600.0,
+        "cost_high": 7400.0,
+        "source_page": 6,
+        "scheduled": []
+      }
+    ],
+    "annual_totals": [
+      {
+        "year": 2024,
+        "amount": 69700.0,
+        "source_page": 26
+      },
+      {
+        "year": 2025,
+        "amount": 6180.0,
+        "source_page": 26
+      },
+      {
+        "year": 2026,
+        "amount": 98239.0,
+        "source_page": 26
+      },
+      {
+        "year": 2027,
+        "amount": 24696.0,
+        "source_page": 26
+      },
+      {
+        "year": 2028,
+        "amount": 24198.0,
+        "source_page": 26
+      }
+    ],
+    "notes": "The study does not state the home type for the 604 units (reserves cover only shared amenities such as the Bay Club, pool and paving), so property_type 'single-family' is an assumption. Current contribution is the printed $4,750/month most recent budgeted rate; the recommended figure is the $12,230/month 100% Full Funding rate (70% threshold rate is $10,205/month). first_event_year is left null where the first event falls beyond the 30-year table."
+  }
+}

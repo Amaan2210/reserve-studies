@@ -1,0 +1,319 @@
+{
+  "source": {
+    "slug": "pinnacle-ute-creek",
+    "file": "pinnacle-ute-creek.pdf",
+    "url": "https://flagstaffmanagement.squarespace.com/s/Reserve-Study-Revised-3gk6.pdf"
+  },
+  "model": "claude-opus-5-5",
+  "extracted_at": "2026-12-01T09:33:22+00:00",
+  "usage": {
+    "input_tokens": 101269,
+    "output_tokens": 3299
+  },
+  "study": {
+    "community_name": "Pinnacle at Ute Creek Homeowners Associa",
+    "city": "Longmont",
+    "state": "CO",
+    "units": 27,
+    "property_type": "townhome",
+    "firm": "Association Reserves",
+    "study_type": "Full",
+    "report_date": "2021-11-15",
+    "fiscal_year_start": "2022-01-01",
+    "starting_reserve_balance": 61000.0,
+    "starting_reserve_balance_page": 4,
+    "fully_funded_balance": 154025.0,
+    "fully_funded_balance_page": 4,
+    "percent_funded": 39.6,
+    "percent_funded_page": 4,
+    "current_annual_contribution": 0.0,
+    "current_annual_contribution_page": 4,
+    "recommended_annual_contribution": 34500.0,
+    "recommended_annual_contribution_page": 4,
+    "recommended_special_assessment": null,
+    "recommended_special_assessment_page": null,
+    "inflation_rate_pct": 3.0,
+    "interest_rate_pct": 1.0,
+    "components": [
+      {
+        "category": "Sites and Grounds",
+        "name": "Driveway Concrete - Repair - 5%",
+        "quantity": "5% of ~ 11500 GSF",
+        "useful_life_years": 5.0,
+        "remaining_life_years": 3.0,
+        "life_as_printed": null,
+        "first_event_year": 2025,
+        "cost": 7150.0,
+        "cost_low": 5700.0,
+        "cost_high": 8600.0,
+        "source_page": 5,
+        "scheduled": [
+          {
+            "year": 2025,
+            "amount": 7813.0,
+            "source_page": 19
+          }
+        ]
+      },
+      {
+        "category": "Sites and Grounds",
+        "name": "Conc. Walkways/Patios - Repair - 5%",
+        "quantity": "5% of ~ 3600 GSF",
+        "useful_life_years": 5.0,
+        "remaining_life_years": 3.0,
+        "life_as_printed": null,
+        "first_event_year": 2025,
+        "cost": 2250.0,
+        "cost_low": 1800.0,
+        "cost_high": 2700.0,
+        "source_page": 5,
+        "scheduled": [
+          {
+            "year": 2025,
+            "amount": 2459.0,
+            "source_page": 19
+          }
+        ]
+      },
+      {
+        "category": "Sites and Grounds",
+        "name": "Site Fencing: Wood - Repair/Paint",
+        "quantity": "38% of ~ 450 LF",
+        "useful_life_years": 5.0,
+        "remaining_life_years": 0.0,
+        "life_as_printed": null,
+        "first_event_year": 2022,
+        "cost": 1035.0,
+        "cost_low": 870.0,
+        "cost_high": 1200.0,
+        "source_page": 5,
+        "scheduled": [
+          {
+            "year": 2022,
+            "amount": 1035.0,
+            "source_page": 19
+          }
+        ]
+      },
+      {
+        "category": "Sites and Grounds",
+        "name": "Site Fencing: Split Rail - Replace",
+        "quantity": "38% of ~ 450 LF",
+        "useful_life_years": 30.0,
+        "remaining_life_years": 13.0,
+        "life_as_printed": null,
+        "first_event_year": 2035,
+        "cost": 6100.0,
+        "cost_low": 5200.0,
+        "cost_high": 7000.0,
+        "source_page": 5,
+        "scheduled": []
+      },
+      {
+        "category": "Sites and Grounds",
+        "name": "Mailbox Kiosks - Replace",
+        "quantity": "38% of ~ (4) CBUs",
+        "useful_life_years": 30.0,
+        "remaining_life_years": 13.0,
+        "life_as_printed": null,
+        "first_event_year": 2035,
+        "cost": 2200.0,
+        "cost_low": 2000.0,
+        "cost_high": 2400.0,
+        "source_page": 5,
+        "scheduled": []
+      },
+      {
+        "category": "Sites and Grounds",
+        "name": "Sign/Monument - Refurbish/Replace",
+        "quantity": "~ (1) Monument",
+        "useful_life_years": 30.0,
+        "remaining_life_years": 13.0,
+        "life_as_printed": null,
+        "first_event_year": 2035,
+        "cost": 1150.0,
+        "cost_low": 1000.0,
+        "cost_high": 1300.0,
+        "source_page": 5,
+        "scheduled": []
+      },
+      {
+        "category": "Building Exteriors",
+        "name": "Ext. Lights (Decorative) - Replace",
+        "quantity": "~ (110) Lights",
+        "useful_life_years": 25.0,
+        "remaining_life_years": 8.0,
+        "life_as_printed": null,
+        "first_event_year": 2030,
+        "cost": 13900.0,
+        "cost_low": 11100.0,
+        "cost_high": 16700.0,
+        "source_page": 5,
+        "scheduled": []
+      },
+      {
+        "category": "Building Exteriors",
+        "name": "Composite Decks - Replace",
+        "quantity": "~ 1600 GSF",
+        "useful_life_years": 25.0,
+        "remaining_life_years": 8.0,
+        "life_as_printed": null,
+        "first_event_year": 2030,
+        "cost": 20100.0,
+        "cost_low": 18100.0,
+        "cost_high": 22100.0,
+        "source_page": 5,
+        "scheduled": []
+      },
+      {
+        "category": "Building Exteriors",
+        "name": "Deck Rails - Replace",
+        "quantity": "~ 450 LF",
+        "useful_life_years": 30.0,
+        "remaining_life_years": 13.0,
+        "life_as_printed": null,
+        "first_event_year": 2035,
+        "cost": 18950.0,
+        "cost_low": 15600.0,
+        "cost_high": 22300.0,
+        "source_page": 5,
+        "scheduled": []
+      },
+      {
+        "category": "Building Exteriors",
+        "name": "Walkway Railing - Replace",
+        "quantity": "~ 88 LF",
+        "useful_life_years": 30.0,
+        "remaining_life_years": 13.0,
+        "life_as_printed": null,
+        "first_event_year": 2035,
+        "cost": 6150.0,
+        "cost_low": 5700.0,
+        "cost_high": 6600.0,
+        "source_page": 5,
+        "scheduled": []
+      },
+      {
+        "category": "Building Exteriors",
+        "name": "Exterior Cladding - Paint/Caulk",
+        "quantity": "(1) Building/Year",
+        "useful_life_years": 1.0,
+        "remaining_life_years": 0.0,
+        "life_as_printed": null,
+        "first_event_year": 2022,
+        "cost": 5000.0,
+        "cost_low": 4000.0,
+        "cost_high": 6000.0,
+        "source_page": 5,
+        "scheduled": [
+          {
+            "year": 2022,
+            "amount": 5000.0,
+            "source_page": 19
+          },
+          {
+            "year": 2023,
+            "amount": 5150.0,
+            "source_page": 19
+          },
+          {
+            "year": 2024,
+            "amount": 5305.0,
+            "source_page": 19
+          },
+          {
+            "year": 2025,
+            "amount": 5464.0,
+            "source_page": 19
+          },
+          {
+            "year": 2026,
+            "amount": 5628.0,
+            "source_page": 19
+          }
+        ]
+      },
+      {
+        "category": "Building Exteriors",
+        "name": "Fiber Cement Siding - Replace",
+        "quantity": "~ 23200 GSF",
+        "useful_life_years": 50.0,
+        "remaining_life_years": 33.0,
+        "life_as_printed": null,
+        "first_event_year": null,
+        "cost": 232400.0,
+        "cost_low": 185900.0,
+        "cost_high": 278900.0,
+        "source_page": 5,
+        "scheduled": []
+      },
+      {
+        "category": "Building Exteriors",
+        "name": "Roof: Composition Shingle - Replace",
+        "quantity": "~ 51000 GSF",
+        "useful_life_years": 25.0,
+        "remaining_life_years": 23.0,
+        "life_as_printed": null,
+        "first_event_year": 2045,
+        "cost": 261450.0,
+        "cost_low": 211400.0,
+        "cost_high": 311500.0,
+        "source_page": 5,
+        "scheduled": []
+      },
+      {
+        "category": "Building Exteriors",
+        "name": "Gutters/Downspouts - Replace",
+        "quantity": "~ 3200 LF",
+        "useful_life_years": 3.0,
+        "remaining_life_years": 1.0,
+        "life_as_printed": null,
+        "first_event_year": 2023,
+        "cost": 2400.0,
+        "cost_low": 1900.0,
+        "cost_high": 2900.0,
+        "source_page": 5,
+        "scheduled": [
+          {
+            "year": 2023,
+            "amount": 2472.0,
+            "source_page": 19
+          },
+          {
+            "year": 2026,
+            "amount": 2701.0,
+            "source_page": 19
+          }
+        ]
+      }
+    ],
+    "annual_totals": [
+      {
+        "year": 2022,
+        "amount": 6035.0,
+        "source_page": 19
+      },
+      {
+        "year": 2023,
+        "amount": 7622.0,
+        "source_page": 19
+      },
+      {
+        "year": 2024,
+        "amount": 5305.0,
+        "source_page": 19
+      },
+      {
+        "year": 2025,
+        "amount": 15735.0,
+        "source_page": 19
+      },
+      {
+        "year": 2026,
+        "amount": 8329.0,
+        "source_page": 19
+      }
+    ],
+    "notes": "Most recent monthly reserve contribution is printed as $0. Several site components are funded at only 38% association share; community name is truncated as printed ('Associa'). Fiber cement siding replacement (RUL 33) falls outside the 30-year table."
+  }
+}
