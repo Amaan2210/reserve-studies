@@ -1,0 +1,50 @@
+[
+  {
+    "slug": "champlain-towers",
+    "name": "Champlain Towers South",
+    "file": "champlain-towers.pdf",
+    "url": "https://res.cloudinary.com/engineering-com/image/upload/v1654600006/tips/Mar_2020_Champlain_reserve_study_cvwbo1.pdf"
+  },
+  {
+    "slug": "south-bay",
+    "name": "South Bay Community Association",
+    "file": "south-bay.pdf",
+    "url": "https://irp.cdn-website.com/3052ae44/files/uploaded/23316-2-ReserveStudy_WEB.pdf"
+  },
+  {
+    "slug": "siena-del-lago",
+    "name": "Siena del Lago",
+    "file": "siena-del-lago.pdf",
+    "url": "https://media.hd.pics/1/fiubo8fa4b.pdf"
+  },
+  {
+    "slug": "pinnacle-ute-creek",
+    "name": "Pinnacle at Ute Creek",
+    "file": "pinnacle-ute-creek.pdf",
+    "url": "https://flagstaffmanagement.squarespace.com/s/Reserve-Study-Revised-3gk6.pdf"
+  },
+  {
+    "slug": "red-rock-valley",
+    "name": "Red Rock Valley",
+    "file": "red-rock-valley.pdf",
+    "url": "https://www.hoaservicesco.com/shared/fs/2139/company/53935--0-ReserveStudy.pdf"
+  },
+  {
+    "slug": "gateway-park",
+    "name": "Gateway Park Paired Homes",
+    "file": "gateway-park.pdf",
+    "url": "https://flagstaffmanagement.squarespace.com/s/GatewayPark-Reserve-Study-2017.pdf"
+  },
+  {
+    "slug": "lafayette-village",
+    "name": "Lafayette Village",
+    "file": "lafayette-village.pdf",
+    "url": "https://lafayettevillage.org/wp-content/uploads/2026/03/Lafayette-Village-Community-Association-Reserve-Report-2025.pdf"
+  },
+  {
+    "slug": "waterway-pines",
+    "name": "Waterway Pines",
+    "file": "waterway-pines.pdf",
+    "url": "https://wwpines.net/wp-content/uploads/2025/09/WPCA-2025-Reserve-Study-Report.pdf"
+  }
+]
