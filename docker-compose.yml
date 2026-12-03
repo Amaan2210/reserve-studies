@@ -1,0 +1,59 @@
+# Local:   docker compose up --build            -> http://localhost:8000
+# Server:  docker compose --profile web up -d --build   (adds HTTPS on SITE_DOMAIN)
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: spend
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-spend}
+      POSTGRES_DB: spend
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U spend -d spend"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  app:
+    build: .
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql://spend:${POSTGRES_PASSWORD:-spend}@db:5432/spend
+      # Only needed for visitor uploads. Without it the upload box is switched off.
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      TRY_DAILY_LIMIT: ${TRY_DAILY_LIMIT:-10}
+      REPO_URL: ${REPO_URL:-}
+      HOSTED_ON: ${HOSTED_ON:-}
+    volumes:
+      - uploads:/srv/data/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8000:8000"
+
+  caddy:
+    image: caddy:2-alpine
+    profiles: ["web"]
+    restart: unless-stopped
+    environment:
+      SITE_DOMAIN: ${SITE_DOMAIN:-localhost}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - app
+
+volumes:
+  pgdata:
+  uploads:
+  caddy_data:
+  caddy_config:
