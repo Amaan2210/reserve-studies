@@ -1,0 +1,116 @@
+{
+  "source": {
+    "slug": "pinnacle-ute-creek",
+    "file": "pinnacle-ute-creek.pdf",
+    "url": "https://example.com/made-up.pdf",
+    "name": "Made-Up Test Community"
+  },
+  "model": "test-fixture",
+  "extracted_at": "2026-12-01T00:00:00+00:00",
+  "study": {
+    "community_name": "Made-Up Test Community",
+    "city": "Nowhere",
+    "state": "CO",
+    "units": 10,
+    "property_type": "townhome",
+    "firm": "Test Fixture",
+    "study_type": "Full",
+    "report_date": "2021-11-15",
+    "fiscal_year_start": "2022-01-01",
+    "starting_reserve_balance": 50000,
+    "starting_reserve_balance_page": 4,
+    "starting_reserve_balance_check": "found",
+    "fully_funded_balance": null,
+    "fully_funded_balance_page": null,
+    "fully_funded_balance_check": null,
+    "percent_funded": null,
+    "percent_funded_page": null,
+    "current_annual_contribution": 12000,
+    "recommended_annual_contribution": 20000,
+    "recommended_special_assessment": null,
+    "inflation_rate_pct": 3,
+    "interest_rate_pct": 1,
+    "components": [
+      {
+        "category": "Roof",
+        "name": "Roof - Replace",
+        "quantity": null,
+        "useful_life_years": 20,
+        "remaining_life_years": 5,
+        "life_as_printed": null,
+        "first_event_year": 2027,
+        "cost": 100000,
+        "cost_low": 90000,
+        "cost_high": 110000,
+        "source_page": 5,
+        "cost_check": "found",
+        "scheduled": []
+      },
+      {
+        "category": "Site",
+        "name": "Fence - Paint",
+        "quantity": null,
+        "useful_life_years": 5,
+        "remaining_life_years": 0,
+        "life_as_printed": null,
+        "first_event_year": 2022,
+        "cost": 10000,
+        "cost_low": null,
+        "cost_high": null,
+        "source_page": 5,
+        "cost_check": "not_found",
+        "scheduled": [
+          {
+            "year": 2022,
+            "amount": 10000,
+            "source_page": 20,
+            "check": "found"
+          }
+        ]
+      }
+    ],
+    "annual_totals": [
+      {
+        "year": 2022,
+        "amount": 10000,
+        "source_page": 20,
+        "check": "found"
+      },
+      {
+        "year": 2023,
+        "amount": 0,
+        "source_page": 20,
+        "check": null
+      }
+    ],
+    "notes": "",
+    "current_annual_contribution_page": 4,
+    "current_annual_contribution_check": "found",
+    "recommended_annual_contribution_page": 4,
+    "recommended_annual_contribution_check": "found",
+    "recommended_special_assessment_page": null,
+    "recommended_special_assessment_check": null
+  },
+  "checks": {
+    "pdf_pages": 45,
+    "numbers": {
+      "found": 3,
+      "moved": 0,
+      "not_found": 1
+    },
+    "years": [
+      {
+        "year": 2022,
+        "components_sum": 10000,
+        "study_total": 10000,
+        "matches": true
+      },
+      {
+        "year": 2023,
+        "components_sum": 0,
+        "study_total": 0,
+        "matches": true
+      }
+    ]
+  }
+}
