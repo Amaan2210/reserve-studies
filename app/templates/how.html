@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% set active = 'how' %}
+
+{% block title %}How it was built{% endblock %}
+
+{% block content %}
+  <div class="ph">
+    <div><h1>How it was built</h1></div>
+    {% if repo_url %}<a class="btn" href="{{ repo_url }}" target="_blank" rel="noopener">Code on GitHub ↗</a>{% endif %}
+  </div>
+
+  <section class="card">
+    <div class="scroll">
+    <table class="tbl promise">
+      <thead><tr><th>What I said I would send</th><th>What is here</th><th></th></tr></thead>
+      <tbody>
+        <tr><td>8 to 10 public reserve studies</td>
+          <td><span class="okmark">{{ studies|length }} studies, {{ pdf_pages }} pages</span></td>
+          <td class="r"><a class="more" href="/studies">Reserve studies →</a></td></tr>
+        <tr><td>Components, costs and reserve balance in PostgreSQL</td>
+          <td><span class="okmark">{{ checks.components }} components</span></td>
+          <td class="r">{% if repo_url %}<a class="more" href="{{ repo_url }}/blob/main/app/schema.sql" target="_blank" rel="noopener">The schema ↗</a>{% endif %}</td></tr>
+        <tr><td>One page: who is underfunded, what comes due in five years</td>
+          <td><span class="okmark">Portfolio</span></td>
+          <td class="r"><a class="more" href="/">Portfolio →</a></td></tr>
+        <tr><td>Each number linked to its source page</td>
+          <td><span class="okmark">{{ checks.confirmed }} of {{ checks.numbers }} numbers</span></td>
+          <td class="r">Click any underlined number</td></tr>
+        <tr><td>Python on AWS</td>
+          <td>{% if hosted_on == 'oracle' %}<span class="other">Python on Oracle Cloud, not AWS</span>{% else %}<span class="other">Running locally</span>{% endif %}</td>
+          <td></td></tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <ol class="pipe">
+      <li><div class="n">1</div><h3>Read</h3><p>AI reads every page of the PDF.</p><code>pipeline/extract.py</code></li>
+      <li><div class="n">2</div><h3>Check</h3><p>Code confirms each number is on the page cited.</p><code>pipeline/verify.py</code></li>
+      <li><div class="n">3</div><h3>Load</h3><p>PostgreSQL, sorted into {{ parts }} building parts.</p><code>app/schema.sql</code></li>
+      <li><div class="n">4</div><h3>Show</h3><p>Every page is drawn from the database.</p><code>app/main.py</code></li>
+    </ol>
+  </section>
+{% endblock %}

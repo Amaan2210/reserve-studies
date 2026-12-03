@@ -1,0 +1,19 @@
+{#- A dollar figure that opens the PDF page it was read from, with the figure highlighted. -#}
+{% macro sourced(amount, slug, page, check=none, monthly=false, name='', short=false) -%}
+  {%- set text = amount|short_money if short else amount|money -%}
+  {%- if page -%}
+    <a class="num{% if check == 'not_found' %} unconfirmed{% endif %}" href="/source/{{ slug }}.pdf#page={{ page }}" target="_blank" rel="noopener"
+       data-slug="{{ slug }}" data-page="{{ page }}" data-amount="{{ amount }}"{% if monthly %} data-monthly="1"{% endif %}{% if name %} data-name="{{ name }}"{% endif %}
+       title="{% if check == 'not_found' %}Not confirmed on page {{ page }}{% else %}See it on page {{ page }} of the study{% endif %}">{{ text }}</a>
+  {%- else -%}
+    <span class="num">{{ text }}</span>
+  {%- endif -%}
+{%- endmacro %}
+
+{% macro tag(status) -%}
+  <span class="tag {{ status }}">{{ {'weak': 'Weak', 'fair': 'Fair', 'strong': 'Strong'}.get(status, 'Unknown') }}</span>
+{%- endmacro %}
+
+{% macro community_cell(s, meta) -%}
+  <div class="who"><a href="/study/{{ s.slug }}">{{ s.display_name }}</a><div class="meta">{{ meta }}</div></div>
+{%- endmacro %}

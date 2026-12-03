@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% from "_parts.html" import sourced %}
+{% set active = 'components' %}
+
+{% block title %}Components{% endblock %}
+
+{% block content %}
+  <div class="ph">
+    <div><h1>Components</h1><div class="meta">{{ all }} components · {{ parts|length }} building parts</div></div>
+  </div>
+
+  <section class="card">
+    <form class="toolbar" action="/components" method="get" role="search">
+      <select name="part" aria-label="Building part" data-submit>
+        <option value="">All building parts</option>
+        {% for p in parts %}
+        <option value="{{ p.name }}"{% if p.name == found.part %} selected{% endif %}>{{ p.name }} ({{ p.components }})</option>
+        {% endfor %}
+      </select>
+      <input type="search" name="q" value="{{ found.q }}" placeholder="roof, asphalt, elevator…" autocomplete="off" aria-label="Search components">
+      <button type="submit" class="btn dark">Search</button>
+      {% if found.q or found.part %}<a class="more" href="/components">Clear</a>{% endif %}
+      <span class="push meta"><b>{{ found.count }} component{{ '' if found.count == 1 else 's' }}</b> · {{ found.cost|money }}{% if found.rows|length < found.count %} · first {{ found.rows|length }} shown{% endif %}</span>
+    </form>
+    {% if found.rows %}
+    <div class="scroll">
+    <table class="tbl">
+      <thead><tr><th>Component</th><th>Community</th><th>Building part</th><th class="r">Cost to replace</th><th class="r">Next due</th></tr></thead>
+      <tbody>
+        {% for row in found.rows %}
+        <tr>
+          <td class="name">{{ row.component }}</td>
+          <td><a class="quiet" href="/study/{{ row.slug }}">{{ row.community }}</a></td>
+          <td><span class="part">{{ row.building_part }}</span></td>
+          <td class="r">{{ sourced(row.cost, row.slug, row.source_page, row.cost_check, name=row.community) }}</td>
+          <td class="r">{{ row.next_due_year if row.next_due_year else '–' }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    </div>
+    {% else %}
+    <p class="pad meta">No component matches that.</p>
+    {% endif %}
+  </section>
+{% endblock %}

@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% from "_parts.html" import sourced, tag, community_cell %}
+{% set active = 'portfolio' %}
+
+{% block content %}
+  <div class="ph">
+    <div><h1>Portfolio</h1><div class="meta">{{ studies|length }} communities · {{ '{:,}'.format(homes) }} homes · {{ states }} states</div></div>
+    <a class="btn dark" href="/studies">Add a reserve study</a>
+  </div>
+
+  <div class="kpis three">
+    <div class="kpi"><div class="eyebrow">Underfunded</div><div class="kpi-value">{{ underfunded }} of {{ studies|length }}</div><div class="kpi-sub">below {{ underfunded_below }}% funded</div></div>
+    <div class="kpi"><div class="eyebrow">Reserves held</div><div class="kpi-value">{{ held|short_money }}</div><div class="kpi-sub">of {{ full|short_money }} fully funded</div></div>
+    <div class="kpi"><div class="eyebrow">Repairs due in five years</div><div class="kpi-value">{{ total_due|short_money }}</div><div class="kpi-sub">{% if most_due %}{{ most_due.due_five_years|short_money }} at {{ most_due.display_name }}{% endif %}</div></div>
+  </div>
+
+  <section class="card" id="underfunded">
+    <div class="card-head"><h2>Who is underfunded<span class="meta">lowest funded first</span></h2>
+      <span class="legend"><span class="tag weak">Weak: under {{ weak_below }}%</span><span class="tag fair">Fair: {{ weak_below }} to {{ underfunded_below }}%</span><span class="tag strong">Strong: {{ underfunded_below }}% or more</span></span></div>
+    <div class="scroll">
+    <table class="tbl wide">
+      <thead><tr><th>Community</th><th>Percent funded</th><th class="r">Reserve balance</th><th class="r">Fully funded</th></tr></thead>
+      <tbody>
+        {% for s in studies %}
+        <tr data-name="{{ s.display_name }}">
+          <td>{{ community_cell(s, s.city ~ ', ' ~ s.state ~ (' · ' ~ s.units ~ ' homes' if s.units else '')) }}</td>
+          <td>
+            {% if s.percent_funded_shown is not none %}
+            <div class="pctcell">
+              <div class="track {{ s.status }}"><span class="fill" style="width: {{ [s.percent_funded_shown, 100]|min|round(1) }}%"></span><span class="t70"></span></div>
+              <b>{{ '%.0f'|format(s.percent_funded_shown) }}%</b>
+              {{ tag(s.status) }}
+            </div>
+            {% else %}–{% endif %}
+          </td>
+          <td class="r">{{ sourced(s.starting_reserve_balance, s.slug, s.starting_reserve_balance_page, s.starting_reserve_balance_check) }}</td>
+          <td class="r">
+            {%- if s.fully_funded_basis == 'reported' -%}
+              {{ sourced(s.fully_funded_shown, s.slug, s.fully_funded_balance_page, s.fully_funded_balance_check) }}
+            {%- else -%}
+              <span class="num" title="The study prints none. Worked out from its component list.">{{ s.fully_funded_shown|money }}</span>
+            {%- endif -%}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <section class="card" id="due">
+    <div class="card-head"><h2>What comes due in the next five years</h2><span class="meta">same order as above</span></div>
+    <div class="scroll">
+    <table class="mx">
+      <thead><tr><th class="l">Community</th><th>Year 1</th><th>Year 2</th><th>Year 3</th><th>Year 4</th><th>Year 5</th><th>Five years</th></tr></thead>
+      <tbody>
+        {% for s in studies %}
+        <tr data-name="{{ s.display_name }}">
+          <td class="l">{{ community_cell(s, s.start_year ~ ' to ' ~ (s.start_year + 4)) }}</td>
+          {% for y in s.years %}
+          <td>
+            {%- if y.shown and y.study_total_page -%}
+              <a class="num cell h{{ y.heat }}" href="/source/{{ s.slug }}.pdf#page={{ y.study_total_page }}" target="_blank" rel="noopener" data-slug="{{ s.slug }}" data-page="{{ y.study_total_page }}" data-amount="{{ y.shown }}" title="{{ y.shown|money }} in {{ y.year }}">{{ y.shown|short_money }}</a>
+            {%- elif y.shown -%}
+              <span class="cell h{{ y.heat }}" title="{{ y.shown|money }} in {{ y.year }}">{{ y.shown|short_money }}</span>
+            {%- else -%}
+              <span class="cell h0">–</span>
+            {%- endif -%}
+          </td>
+          {% endfor %}
+          <td class="total">{{ s.due_five_years|money }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    </div>
+  </section>
+{% endblock %}

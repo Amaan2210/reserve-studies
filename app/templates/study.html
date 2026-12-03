@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% from "_parts.html" import sourced, tag %}
+{% set active = 'studies' if s.uploaded else 'portfolio' %}
+
+{% block title %}{{ s.display_name }}{% endblock %}
+
+{% block content %}
+<div data-name="{{ s.display_name }}">
+  <div class="crumbs">{% if s.uploaded %}<a href="/studies">Reserve studies</a>{% else %}<a href="/">Portfolio</a>{% endif %} / {{ s.display_name }}</div>
+  <div class="ph tight">
+    <div>
+      <div class="title-line"><h1>{{ s.display_name }}</h1>{% if s.percent_funded_shown is not none %}{{ tag(s.status) }}{% endif %}</div>
+      <div class="meta">{{ s.city }}, {{ s.state }}{% if s.units %} · {{ s.units }} homes{% endif %} · {{ s.start_year }} study{% if s.firm %} by {{ s.firm }}{% endif %}</div>
+    </div>
+    <a class="btn" href="/source/{{ s.slug }}.pdf" target="_blank" rel="noopener">Open the PDF ↗</a>
+  </div>
+  {% if s.uploaded %}
+  <p class="notice">Uploaded{% if s.read_seconds %}, read in {% if s.read_seconds >= 60 %}{{ s.read_seconds // 60 }} min {% endif %}{{ s.read_seconds % 60 }} seconds{% endif %}. Not in the portfolio. Only people with this link can see it.</p>
+  {% endif %}
+  {% if s.recommended_special_assessment %}
+  <p class="notice">Special assessment recommended: {{ sourced(s.recommended_special_assessment, s.slug, s.recommended_special_assessment_page, s.recommended_special_assessment_check) }}</p>
+  {% endif %}
+
+  <div class="tabs" role="tablist">
+    <a href="#summary" class="on" data-tab="summary" role="tab">Summary</a>
+    <a href="#components" data-tab="components" role="tab">Components <span class="meta">{{ found.count }}</span></a>
+  </div>
+
+  <div class="tab" id="tab-summary">
+    <div class="kpis">
+      <div class="kpi"><div class="eyebrow">Percent funded</div>
+        <div class="kpi-value">{% if s.percent_funded_shown is not none %}{{ '%.1f'|format(s.percent_funded_shown) }}%{% else %}–{% endif %}</div>
+        <div class="kpi-sub">{% if s.fully_funded_basis != 'reported' %}calculated from the components{% endif %}</div></div>
+      <div class="kpi"><div class="eyebrow">Reserve balance</div>
+        <div class="kpi-value">{{ sourced(s.starting_reserve_balance, s.slug, s.starting_reserve_balance_page, s.starting_reserve_balance_check) }}</div>
+        <div class="kpi-sub">of {% if s.fully_funded_basis == 'reported' %}{{ sourced(s.fully_funded_shown, s.slug, s.fully_funded_balance_page, s.fully_funded_balance_check) }}{% else %}{{ s.fully_funded_shown|money }}{% endif %} fully funded</div></div>
+      <div class="kpi"><div class="eyebrow">Paid in per year</div>
+        <div class="kpi-value">{% if s.current_annual_contribution is not none %}{{ sourced(s.current_annual_contribution, s.slug, s.current_annual_contribution_page, s.current_annual_contribution_check, monthly=true) }}{% else %}–{% endif %}</div>
+        <div class="kpi-sub">{% if s.recommended_annual_contribution is not none %}study recommends {{ sourced(s.recommended_annual_contribution, s.slug, s.recommended_annual_contribution_page, s.recommended_annual_contribution_check, monthly=true) }}{% endif %}</div></div>
+      <div class="kpi"><div class="eyebrow">Repairs due in five years</div>
+        <div class="kpi-value">{{ s.due_five_years|money }}</div>
+        <div class="kpi-sub">{{ s.start_year }} to {{ s.start_year + 4 }}</div></div>
+    </div>
+
+    <section class="card">
+      <div class="card-head"><h2>Next five years</h2><a class="more" href="#components" data-tab="components">All {{ found.count }} components →</a></div>
+      <div class="years">
+        {% for y in s.years %}
+        <div class="year">
+          <div class="meta">{{ y.year }}</div>
+          <div class="sum">{% if y.study_total is not none %}{{ sourced(y.study_total, s.slug, y.study_total_page) }}{% else %}{{ y.total|money }}{% endif %}</div>
+          <ul>
+            {% for item in y['items'][:items_shown] %}
+            <li>{{ sourced(item.amount, s.slug, item.source_page, item.page_check) }}<span>{{ item.name }}</span></li>
+            {% endfor %}
+            {% if y['items']|length > items_shown %}<li><span>and {{ y['items']|length - items_shown }} more</span></li>{% endif %}
+          </ul>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><h2>Checked by code</h2><a class="more" href="/study/{{ s.slug }}.json" target="_blank" rel="noopener">What the AI returned ↗</a></div>
+      <div class="pad">
+        <div class="checks">
+          <div class="check"><b>{{ checks.confirmed }} of {{ checks.numbers }}</b><span>numbers found on their PDF page</span></div>
+          <div class="check"><b>{{ checks.years_matching }} of {{ checks.years }}</b><span>yearly totals match the study</span></div>
+          {% if checks.reported %}
+          <div class="check"><b>{{ 'Yes' if checks.formula_matches else 'No' }}</b><span>fully funded balance reproduced</span></div>
+          {% endif %}
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="tab" id="tab-components" hidden>
+    <section class="card">
+      <div class="scroll">
+      <table class="tbl">
+        <thead><tr><th>Component</th><th>Building part</th><th class="r">Cost to replace</th><th class="r">Lasts</th><th class="r">Years left</th><th class="r">Next due</th></tr></thead>
+        <tbody>
+          {% for row in found.rows %}
+          <tr>
+            <td class="name">{{ row.component }}</td>
+            <td><span class="part">{{ row.building_part }}</span></td>
+            <td class="r">{{ sourced(row.cost, row.slug, row.source_page, row.cost_check) }}</td>
+            <td class="r">{% if row.useful_life_years is not none %}{{ '%g'|format(row.useful_life_years) }} yrs{% else %}–{% endif %}</td>
+            <td class="r">{% if row.remaining_life_years is not none %}{{ '%g'|format(row.remaining_life_years) }}{% else %}–{% endif %}</td>
+            <td class="r">{{ row.next_due_year if row.next_due_year else '–' }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      </div>
+    </section>
+  </div>
+</div>
+{% endblock %}

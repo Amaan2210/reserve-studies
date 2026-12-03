@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% set active = 'studies' %}
+
+{% block title %}Reading your reserve study{% endblock %}
+
+{% block content %}
+  <div class="crumbs"><a href="/studies">Reserve studies</a> / Adding a study</div>
+  <div class="ph">
+    <div><h1>Reading the study</h1><div class="meta">{{ job.filename }} · {{ job.pages }} pages · <span id="clock" class="clock">0:00</span></div></div>
+  </div>
+
+  <section class="card narrow">
+    <ol class="progress" id="steps">
+      <li data-step="reading">
+        <h2>AI reads every page</h2>
+        <p id="reading-note"></p>
+      </li>
+      <li data-step="checking">
+        <h2>Code checks each number</h2>
+        <p id="checking-note"></p>
+      </li>
+      <li data-step="loading">
+        <h2>Loaded into PostgreSQL</h2>
+      </li>
+    </ol>
+    <div class="card-foot">
+      <span id="keep">Keep this tab open.</span>
+      <span class="error" id="failed" hidden></span>
+    </div>
+  </section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  const order = ["waiting", "reading", "checking", "loading", "done"];
+  const steps = [...document.querySelectorAll("#steps li")];
+
+  async function poll() {
+    let job;
+    try { job = await (await fetch("/try/{{ job.id }}/status")).json(); }
+    catch { return setTimeout(poll, 3000); }
+
+    const seconds = job.seconds || 0;
+    document.getElementById("clock").textContent =
+      Math.floor(seconds / 60) + ":" + String(seconds % 60).padStart(2, "0");
+
+    const at = order.indexOf(job.step);
+    steps.forEach((li) => {
+      const mine = order.indexOf(li.dataset.step);
+      li.className = job.step === "failed" ? "" : mine < at ? "done" : mine === at ? "now" : "";
+    });
+    if (job.components) {
+      document.getElementById("reading-note").textContent = job.components + " components so far";
+    }
+    if (job.numbers) {
+      const n = job.numbers, total = n.found + n.moved + n.not_found;
+      document.getElementById("checking-note").textContent =
+        (n.found + n.moved) + " of " + total + " numbers found on their PDF page.";
+    }
+
+    if (job.step === "done") { location.href = "/study/{{ job.id }}"; return; }
+    if (job.step === "failed") {
+      const failed = document.getElementById("failed");
+      failed.textContent = job.error;
+      failed.hidden = false;
+      document.getElementById("keep").hidden = true;
+      return;
+    }
+    setTimeout(poll, 1500);
+  }
+  poll();
+</script>
+{% endblock %}

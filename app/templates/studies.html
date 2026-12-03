@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% set active = 'studies' %}
+
+{% block title %}Reserve studies{% endblock %}
+
+{% macro study_table(rows) %}
+  <div class="scroll">
+  <table class="tbl">
+    <thead><tr><th>Community</th><th>Prepared by</th><th class="r">Year</th><th class="r">Pages</th><th class="r">Components</th><th class="r">Numbers found on their PDF page</th><th></th></tr></thead>
+    <tbody>
+      {% for s in rows %}
+      <tr>
+        <td class="name"><a class="quiet" href="/study/{{ s.slug }}">{{ s.display_name }}</a></td>
+        <td>{{ s.firm or '–' }}</td>
+        <td class="r">{{ s.start_year }}</td>
+        <td class="r">{{ s.pdf_pages or '–' }}</td>
+        <td class="r">{{ s.component_count or 0 }}</td>
+        <td class="r">{{ s.numbers_confirmed }} of {{ s.numbers_checked }}</td>
+        <td class="r"><a class="more" href="/source/{{ s.slug }}.pdf" target="_blank" rel="noopener">PDF ↗</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  </div>
+{% endmacro %}
+
+{% block content %}
+  <div class="ph">
+    <div><h1>Reserve studies</h1><div class="meta">{{ studies|length }} studies · {{ pdf_pages }} pages</div></div>
+  </div>
+
+  <section class="card" id="add">
+    <div class="card-head"><h2>Add a reserve study</h2></div>
+    {% if uploads_on %}
+    <div class="pad">
+      <form action="/try" method="post" enctype="multipart/form-data" id="drop">
+        <input type="file" name="file" id="file" accept="application/pdf,.pdf" required hidden>
+        <label for="file" class="drop">
+          <strong id="drop-title">Choose a reserve study PDF</strong>
+          <span id="drop-hint">or drop it here · up to 25 MB and 150 pages · about a minute</span>
+        </label>
+      </form>
+      {% if sample_on %}
+      <form action="/try/sample" method="post" class="sample">
+        <span>No PDF to hand?</span>
+        <button type="submit" class="btn">Use a sample study</button>
+      </form>
+      {% endif %}
+      {% if error %}<p class="error">{{ error }}</p>{% endif %}
+    </div>
+    {% else %}
+    <p class="pad meta">Uploads are switched off on this server.</p>
+    {% endif %}
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h2>In the portfolio</h2></div>
+    {{ study_table(studies) }}
+  </section>
+
+{% endblock %}
