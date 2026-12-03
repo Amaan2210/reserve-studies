@@ -1,0 +1,8 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+private/
+data/uploads/
+.pytest_cache/
+design/
