@@ -19,9 +19,8 @@ from __future__ import annotations
 import json
 import re
 import sys
-from pathlib import Path
-
 import threading
+from pathlib import Path
 
 import pypdfium2 as pdfium
 
@@ -96,9 +95,12 @@ def check(
         return "found", page
     for distance in range(1, NEARBY_PAGES + 1):
         for candidate in (page - distance, page + distance):
-            if 1 <= candidate <= len(pages) and any(number_on_page(a, pages[candidate - 1]) for a in amounts):
-                if name is None or name_on_page(name, pages[candidate - 1]):
-                    return "moved", candidate
+            if (
+                1 <= candidate <= len(pages)
+                and any(number_on_page(a, pages[candidate - 1]) for a in amounts)
+                and (name is None or name_on_page(name, pages[candidate - 1]))
+            ):
+                return "moved", candidate
     if in_range and number_on_page(amount, pages[page - 1], glued=True):
         return "found", page
     return "not_found", page

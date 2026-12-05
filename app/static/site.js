@@ -83,6 +83,10 @@
   document.getElementById("proof-close").addEventListener("click", closeProof);
   document.addEventListener("keydown", (event) => { if (event.key === "Escape") closeProof(); });
 
+  // ---------------------------------------------------------------- percent funded bars
+  // Set from script, not a style attribute, so the page's security policy can forbid inline styles.
+  document.querySelectorAll(".fill[data-width]").forEach((bar) => { bar.style.width = bar.dataset.width + "%"; });
+
   // ---------------------------------------------------------------- one community: Summary and Components tabs
   const tabs = [...document.querySelectorAll(".tabs a[data-tab]")];
   if (tabs.length) {
@@ -111,6 +115,10 @@
 
     function send() {
       if (!file.files.length) return;
+      if (file.files[0].size > 25 * 1024 * 1024) {   // the server refuses it too; this saves sending it
+        location.href = "/studies?error=too-big";
+        return;
+      }
       dropTitle.textContent = "Sending " + file.files[0].name + "…";
       dropHint.textContent = "The next page shows it being read.";
       drop.submit();

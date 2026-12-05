@@ -1,12 +1,23 @@
 # Local:   docker compose up --build            -> http://localhost:8000
 # Server:  docker compose --profile web up -d --build   (adds HTTPS on SITE_DOMAIN)
+#
+# Needs a .env file: copy .env.example and fill in the passwords.
+#
+# Two database roles: the image's own user owns the tables and is used only by the migrate
+# service; the web app logs in as reserves_app, which can read and write rows and nothing more.
+x-app-image: &app-image
+  build: .
+  image: reserves-app
+  security_opt: ["no-new-privileges:true"]
+  cap_drop: [ALL]
+
 services:
   db:
     image: postgres:16-alpine
     restart: unless-stopped
     environment:
       POSTGRES_USER: spend
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-spend}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env (see .env.example)}
       POSTGRES_DB: spend
     volumes:
       - pgdata:/var/lib/postgresql/data
@@ -18,11 +29,23 @@ services:
       timeout: 3s
       retries: 20
 
+  # Runs once before the app: migrations, the app's database role, the checked studies.
+  migrate:
+    <<: *app-image
+    command: ["python", "-m", "app.migrate"]
+    restart: "no"
+    environment:
+      MIGRATION_DATABASE_URL: postgresql://spend:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@db:5432/spend
+      DATABASE_URL: postgresql://reserves_app:${APP_DB_PASSWORD:?Set APP_DB_PASSWORD in .env (see .env.example)}@db:5432/spend
+    depends_on:
+      db:
+        condition: service_healthy
+
   app:
-    build: .
+    <<: *app-image
     restart: unless-stopped
     environment:
-      DATABASE_URL: postgresql://spend:${POSTGRES_PASSWORD:-spend}@db:5432/spend
+      DATABASE_URL: postgresql://reserves_app:${APP_DB_PASSWORD:?Set APP_DB_PASSWORD in .env (see .env.example)}@db:5432/spend
       # Only needed for visitor uploads. Without it the upload box is switched off.
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
       TRY_DAILY_LIMIT: ${TRY_DAILY_LIMIT:-10}
@@ -31,10 +54,19 @@ services:
     volumes:
       - uploads:/srv/data/uploads
     depends_on:
-      db:
-        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
     ports:
       - "127.0.0.1:8000:8000"
+    # A bad PDF must not take a shared server down with it.
+    mem_limit: 1g
+    pids_limit: 200
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      start_period: 20s
+      retries: 3
 
   caddy:
     image: caddy:2-alpine

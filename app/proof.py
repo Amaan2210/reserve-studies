@@ -15,6 +15,19 @@ import pypdfium2 as pdfium
 from pipeline.verify import PDFIUM_LOCK
 
 IMAGE_WIDTH = 1700  # pixels; wide enough to read the small print in landscape tables
+MAX_PIXELS = 6_000_000  # a letter page at IMAGE_WIDTH is 3.7 million; a very tall page is drawn smaller
+
+
+def render_scale(width: float, height: float) -> float:
+    """IMAGE_WIDTH pixels wide, unless that would make the picture bigger than MAX_PIXELS."""
+    # 0.995: the renderer rounds each side up to a whole pixel, which must not push it over.
+    return min(IMAGE_WIDTH / width, 0.995 * (MAX_PIXELS / (width * height)) ** 0.5)
+
+
+def open_page(pdf: pdfium.PdfDocument, page_number: int) -> pdfium.PdfPage:
+    if not 1 <= page_number <= len(pdf):
+        raise IndexError(f"no page {page_number}")
+    return pdf[page_number - 1]
 
 
 @lru_cache(maxsize=128)
@@ -22,9 +35,8 @@ def page_image(pdf_path: str, page_number: int) -> bytes:
     with PDFIUM_LOCK:
         pdf = pdfium.PdfDocument(pdf_path)
         try:
-            page = pdf[page_number - 1]
-            width, _ = page.get_size()
-            image = page.render(scale=IMAGE_WIDTH / width).to_pil().convert("RGB")
+            page = open_page(pdf, page_number)
+            image = page.render(scale=render_scale(*page.get_size())).to_pil().convert("RGB")
         finally:
             pdf.close()
     out = io.BytesIO()
@@ -46,14 +58,15 @@ def find_on_page(pdf_path: str, page_number: int, amount: float) -> list[list[fl
     with PDFIUM_LOCK:
         pdf = pdfium.PdfDocument(pdf_path)
         try:
-            page = pdf[page_number - 1]
+            page = open_page(pdf, page_number)
             if page.get_rotation() != 0:
                 return []  # rotated pages are shown without a highlight
             width, height = page.get_size()
             text_page = page.get_textpage()
             total_chars = text_page.count_chars()
 
-            standalone, inside_longer_number = [], []
+            standalone: list[list[float]] = []
+            inside_longer_number: list[list[float]] = []
             for form in printed_forms(amount):
                 searcher = text_page.search(form)
                 while (match := searcher.get_next()) is not None:

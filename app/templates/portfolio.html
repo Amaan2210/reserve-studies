@@ -27,7 +27,7 @@
           <td>
             {% if s.percent_funded_shown is not none %}
             <div class="pctcell">
-              <div class="track {{ s.status }}"><span class="fill" style="width: {{ [s.percent_funded_shown, 100]|min|round(1) }}%"></span><span class="t70"></span></div>
+              <div class="track {{ s.status }}"><span class="fill" data-width="{{ [s.percent_funded_shown, 100]|min|round(1) }}"></span><span class="t70"></span></div>
               <b>{{ '%.0f'|format(s.percent_funded_shown) }}%</b>
               {{ tag(s.status) }}
             </div>

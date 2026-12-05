@@ -35,7 +35,7 @@ exit                                 # log out and back in once
 
 ssh -i <private-key-file> ubuntu@<public IP>
 cd reserve-studies
-printf 'SITE_DOMAIN=fixai.amaankhan.site\nHOSTED_ON=oracle\nREPO_URL=https://github.com/Amaan2210/reserve-studies\nPOSTGRES_PASSWORD=%s\n' "$(openssl rand -hex 16)" > .env
+printf 'SITE_DOMAIN=fixai.amaankhan.site\nHOSTED_ON=oracle\nREPO_URL=https://github.com/Amaan2210/reserve-studies\nPOSTGRES_PASSWORD=%s\nAPP_DB_PASSWORD=%s\n' "$(openssl rand -hex 16)" "$(openssl rand -hex 16)" > .env
 read -rsp 'Anthropic API key (for uploads): ' KEY && echo "ANTHROPIC_API_KEY=$KEY" >> .env && unset KEY
 chmod 600 .env
 docker compose --profile web up -d --build

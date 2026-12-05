@@ -12,7 +12,7 @@ from sqlalchemy import delete, func, inspect, select
 
 import app.tryit as tryit
 from app.db import engine
-from app.load import RAW, UPLOADS, import_uploads, load_checked
+from app.load import RAW, import_uploads, load_checked
 from app.models import BuildingPart, PartRule, Study, UploadJob
 
 FIXTURES = Path(__file__).parent / "fixtures"
@@ -33,7 +33,7 @@ def clean(db):
     db.execute(delete(Study).where(Study.uploaded))
     db.execute(delete(UploadJob))
     db.commit()
-    for path in UPLOADS.glob("*"):
+    for path in tryit.uploads_dir().glob("*"):
         path.unlink()
 
 
@@ -72,8 +72,9 @@ def test_a_changed_file_replaces_its_study(client, db, tmp_path):
 
 
 def test_loading_never_touches_uploaded_studies(client, db, clean, tmp_path):
-    UPLOADS.mkdir(parents=True, exist_ok=True)
-    (UPLOADS / "u-0123456789ab.json").write_text(json.dumps(upload_record("u-0123456789ab")), encoding="utf-8")
+    tryit.uploads_dir().mkdir(parents=True, exist_ok=True)
+    record = json.dumps(upload_record("u-0123456789ab"))
+    (tryit.uploads_dir() / "u-0123456789ab.json").write_text(record, encoding="utf-8")
     assert import_uploads(db) == 1
     upload_id = db.scalar(select(Study.id).where(Study.slug == "u-0123456789ab"))
 
@@ -85,8 +86,9 @@ def test_loading_never_touches_uploaded_studies(client, db, clean, tmp_path):
 
 
 def test_old_upload_files_are_imported_once(client, db, clean):
-    UPLOADS.mkdir(parents=True, exist_ok=True)
-    (UPLOADS / "u-aaaaaaaaaaaa.json").write_text(json.dumps(upload_record("u-aaaaaaaaaaaa")), encoding="utf-8")
+    tryit.uploads_dir().mkdir(parents=True, exist_ok=True)
+    record = json.dumps(upload_record("u-aaaaaaaaaaaa"))
+    (tryit.uploads_dir() / "u-aaaaaaaaaaaa.json").write_text(record, encoding="utf-8")
     assert import_uploads(db) == 1
     assert import_uploads(db) == 0
     study = db.scalar(select(Study).where(Study.slug == "u-aaaaaaaaaaaa"))
@@ -96,9 +98,8 @@ def test_old_upload_files_are_imported_once(client, db, clean):
     assert response.status_code == 303 and response.headers["location"] == "/study/u-aaaaaaaaaaaa"
 
 
-def test_an_upload_is_read_checked_and_loaded_as_a_job(client, db, clean, monkeypatch):
+def test_an_upload_is_read_checked_and_loaded_as_a_job(client, db, clean, uploads_on, monkeypatch):
     """The whole upload path, with a stand-in for the AI call."""
-    monkeypatch.setenv("ANTHROPIC_API_KEY", "test")
 
     def read_pdf(client, pdf_bytes, task, on_progress):
         on_progress(1)
@@ -107,31 +108,21 @@ def test_an_upload_is_read_checked_and_loaded_as_a_job(client, db, clean, monkey
                 "study": json.loads(json.dumps(MADE_UP["study"]))}
 
     monkeypatch.setattr(tryit, "read_pdf", read_pdf)
-    started = []
-
-    class HeldThread:
-        """Holds the background work so the test can check the waiting state, then run it."""
-
-        def __init__(self, target, args, daemon):
-            self.run = lambda: target(*args)
-
-        def start(self):
-            started.append(self)
-
-    monkeypatch.setattr(tryit.threading, "Thread", HeldThread)
+    held = []   # the background work, kept so the test can check the waiting state and then run it
+    monkeypatch.setattr(tryit, "in_background", lambda work, *args: held.append(lambda: work(*args)))
 
     response = client.post("/try", files={"file": ("mine.pdf", (RAW / "pinnacle-ute-creek.pdf").read_bytes(),
                                                    "application/pdf")}, follow_redirects=False)
     job_id = response.headers["location"].rsplit("/", 1)[1]
     assert client.get(f"/try/{job_id}/status").json()["step"] == "waiting"
-    started[0].run()                   # the background work, here, to the end
+    held[0]()                          # the background work, here, to the end
 
     job = client.get(f"/try/{job_id}/status").json()
     assert job["step"] == "done" and job["components"] == 2 and job["error"] is None
     assert set(job) >= {"step", "components", "numbers", "error", "seconds"}
     assert sum(job["numbers"].values()) > 0
     study = db.scalar(select(Study).where(Study.slug == job_id))
-    assert study.uploaded and (UPLOADS / f"{job_id}.json").exists()
+    assert study.uploaded and (tryit.uploads_dir() / f"{job_id}.json").exists()
     assert client.get(f"/study/{job_id}").status_code == 200
 
 

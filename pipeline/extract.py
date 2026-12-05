@@ -14,7 +14,7 @@ import base64
 import json
 import sys
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import anthropic
@@ -133,7 +133,7 @@ def read_pdf(client: anthropic.Anthropic, pdf_bytes: bytes, task: str = TASK, on
 
     return {
         "model": message.model,
-        "extracted_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "extracted_at": datetime.now(UTC).isoformat(timespec="seconds"),
         "usage": {
             "input_tokens": message.usage.input_tokens,
             "output_tokens": message.usage.output_tokens,
@@ -187,7 +187,8 @@ def main(argv: list[str]) -> int:
         return 0
 
     OUT.mkdir(parents=True, exist_ok=True)
-    client = anthropic.Anthropic()
+    # One study takes a few minutes to read; a call stuck for longer than this is given up.
+    client = anthropic.Anthropic(timeout=anthropic.Timeout(900, connect=10))
     with ThreadPoolExecutor(max_workers=3) as pool:
         results = list(pool.map(lambda s: run(s, client), sources))
     for line in results:

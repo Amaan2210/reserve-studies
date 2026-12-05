@@ -30,7 +30,9 @@ def test_portfolio_answers_both_questions_and_links_numbers_to_source_pages(clie
     assert '<span class="tag fair">Fair</span>' in html         # 50,000 of 85,000 is 59% funded
 
 
-@pytest.mark.parametrize("amount, heat", [(0, 0), (None, 0), (9_999, 1), (10_000, 2), (249_999, 3), (250_000, 4), (1_000_000, 5)])
+@pytest.mark.parametrize("amount, heat", [
+    (0, 0), (None, 0), (9_999, 1), (10_000, 2), (249_999, 3), (250_000, 4), (1_000_000, 5),
+])
 def test_five_year_grid_shades(amount, heat):
     assert app.main.heat_of(amount) == heat
 
@@ -67,13 +69,12 @@ def test_page_image_is_served(client):
     assert response.status_code == 200 and response.content[:4] == b"\x89PNG"
 
 
-def test_upload_must_be_a_pdf(client, monkeypatch):
-    monkeypatch.setenv("ANTHROPIC_API_KEY", "test")
+def test_upload_must_be_a_pdf(client, uploads_on):
     response = client.post("/try", files={"file": ("notes.txt", b"hello", "text/plain")}, follow_redirects=False)
     assert response.status_code == 303
     location = response.headers["location"]
-    assert location.startswith("/studies?error=") and "not a PDF" in location.replace("%20", " ")
-    assert "not a PDF" in client.get(location).text
+    assert location == "/studies?error=not-pdf"
+    assert "That file is not a PDF." in client.get(location).text
 
 
 def test_components_are_grouped_into_building_parts(client, db):
