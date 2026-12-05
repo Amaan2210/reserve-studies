@@ -51,11 +51,13 @@ to the page of the study it came from.
 ## Run it
 
 ```bash
+cp .env.example .env               # then set POSTGRES_PASSWORD and APP_DB_PASSWORD
 docker compose up --build          # http://localhost:8000
 ```
 
-On start the app container runs the migrations (`alembic upgrade head`) and the loader
-(`python -m app.load`), then the web server.
+Before the web app starts, a one-off `migrate` service runs `python -m app.migrate`: the
+migrations, then the app's own database role, then the loader. The web app logs in as that
+role, which can read and write rows but cannot create, change or drop anything.
 
 To redo the extraction (needs `ANTHROPIC_API_KEY` in `.env`):
 
@@ -63,7 +65,7 @@ To redo the extraction (needs `ANTHROPIC_API_KEY` in `.env`):
 uv sync
 uv run python -m pipeline.extract --force
 uv run python -m pipeline.verify
-uv run pytest                      # database tests need: docker compose up -d db
+uv run --env-file .env pytest      # database tests need: docker compose up -d db
 ```
 
 The tests build their own database, `spend_test`, through the migrations, and never touch
@@ -90,6 +92,9 @@ pipeline steps.
 | `pipeline/models.py` | The fields pulled from each study |
 | `app/models.py` | The tables and the two views |
 | `migrations/` | Alembic migrations: tables, the building-part rules and the two views |
+| `app/settings.py` | Every setting, read from environment variables and checked on start |
+| `app/migrate.py` | Readies the database: migrations, the app's role, the checked studies |
+| `app/guards.py` | Security headers and the upload size limit |
 | `app/proof.py` | Finds a number on its PDF page for the highlight |
 | `app/tryit.py` | Runs the pipeline on a visitor's upload |
 | `deploy/README.md` | How it is hosted: one Oracle Cloud server, Docker, automatic HTTPS |
@@ -110,3 +115,4 @@ pipeline steps.
 - Building parts are assigned by keyword rules, not by a person. One component of 204 falls
   under "Other".
 - Uploads are capped at 10 a day, 25 MB and 150 pages. Each costs about $0.25 to $1 to read.
+- Uploads are read in a background thread of the web process. A product would use a job queue.
