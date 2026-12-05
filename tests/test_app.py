@@ -1,49 +1,23 @@
-"""Loads a made-up study into PostgreSQL and renders the page.
+"""Loads a made-up study into the test database and renders the pages.
 
-Needs the database running (docker compose up -d db). Skipped otherwise.
+Needs PostgreSQL running (docker compose up -d db). Skipped otherwise.
 """
 
-import os
-from pathlib import Path
-
-import psycopg
 import pytest
+from sqlalchemy import func, literal, select
 
-from app.load import database_url
-
-FIXTURES = Path(__file__).parent / "fixtures"
-
-
-@pytest.fixture(scope="module")
-def client():
-    try:
-        psycopg.connect(database_url(), connect_timeout=2).close()
-    except psycopg.OperationalError:
-        pytest.skip("PostgreSQL is not running")
-    os.environ["DATA_DIR"] = str(FIXTURES)
-    os.environ["UPLOAD_DIR"] = str(FIXTURES / "no-uploads")
-    import importlib
-
-    import app.load, app.tryit, app.main
-    importlib.reload(app.load)
-    importlib.reload(app.tryit)
-    importlib.reload(app.main)
-    from fastapi.testclient import TestClient
-
-    with TestClient(app.main.app) as test_client:
-        yield test_client
+import app.main
+from app.load import building_part_for
+from app.models import BuildingPart, Study, component_summary, study_summary
 
 
-def test_fully_funded_is_calculated_when_the_study_gives_none(client):
-    with psycopg.connect(database_url()) as conn:
-        row = conn.execute(
-            "select fully_funded_shown, fully_funded_basis, percent_funded_shown, due_five_years from study_summary"
-        ).fetchone()
+def test_fully_funded_is_calculated_when_the_study_gives_none(client, db):
+    row = db.execute(select(study_summary)).mappings().one()
     # Roof: 100,000 x 15/20 used = 75,000. Fence: 10,000 x 5/5 = 10,000.
-    assert float(row[0]) == 85000
-    assert row[1] == "calculated"
-    assert round(float(row[2]), 1) == round(100 * 50000 / 85000, 1)
-    assert float(row[3]) == 10000
+    assert row["fully_funded_shown"] == 85000
+    assert row["fully_funded_basis"] == "calculated"
+    assert round(float(row["percent_funded_shown"]), 1) == round(100 * 50000 / 85000, 1)
+    assert row["due_five_years"] == 10000
 
 
 def test_portfolio_answers_both_questions_and_links_numbers_to_source_pages(client):
@@ -57,8 +31,7 @@ def test_portfolio_answers_both_questions_and_links_numbers_to_source_pages(clie
 
 
 @pytest.mark.parametrize("amount, heat", [(0, 0), (None, 0), (9_999, 1), (10_000, 2), (249_999, 3), (250_000, 4), (1_000_000, 5)])
-def test_five_year_grid_shades(client, amount, heat):
-    import app.main
+def test_five_year_grid_shades(amount, heat):
     assert app.main.heat_of(amount) == heat
 
 
@@ -103,9 +76,8 @@ def test_upload_must_be_a_pdf(client, monkeypatch):
     assert "not a PDF" in client.get(location).text
 
 
-def test_components_are_grouped_into_building_parts(client):
-    with psycopg.connect(database_url()) as conn:
-        rows = dict(conn.execute("select component, building_part from component_summary").fetchall())
+def test_components_are_grouped_into_building_parts(client, db):
+    rows = dict(db.execute(select(component_summary.c.component, component_summary.c.building_part)).all())
     assert rows == {"Roof - Replace": "Roofs", "Fence - Paint": "Fences, gates and walls"}
 
 
@@ -119,35 +91,30 @@ def test_components_are_grouped_into_building_parts(client):
     ("Facade Remediation Project (2020)", "Balconies/Concrete Rest.", "Facade, siding and paint"),
     ("Trash Chutes - Replace", "Capital Maintenance and Repair/Other", "Other"),
 ])
-def test_building_part_rules(client, name, category, part):
-    with psycopg.connect(database_url()) as conn:
-        found = conn.execute(
-            """
-            select coalesce(
-                (select p.name from part_rule r join building_part p on p.id = r.part_id
-                 where (%s || ' ' || %s) ~* r.pattern order by r.position limit 1), 'Other')
-            """,
-            (category, name),
-        ).fetchone()[0]
-    assert found == part
+def test_building_part_rules(db, name, category, part):
+    part_id = building_part_for(literal(category) + literal(" ") + literal(name))
+    assert db.scalar(select(BuildingPart.name).where(BuildingPart.id == part_id)) == part
 
 
-def test_component_search(client):
-    import app.main
-    found = app.main.search_components("roof")
+def test_component_search(client, db):
+    found = app.main.search_components(db, "roof")
     assert found["count"] == 1
     assert found["rows"][0]["component"] == "Roof - Replace"
     assert found["rows"][0]["building_part"] == "Roofs"
-    by_part = app.main.search_components(part="Fences, gates and walls")
+    by_part = app.main.search_components(db, part="Fences, gates and walls")
     assert [row["component"] for row in by_part["rows"]] == ["Fence - Paint"]
 
 
+@pytest.mark.parametrize("typed", ["%", "_", "Roof%Replace", "\\"])
+def test_search_wildcards_are_matched_as_plain_text(client, db, typed):
+    assert app.main.search_components(db, typed)["count"] == 0
+
+
 @pytest.mark.parametrize("typed", ["it's", "'; drop table study; --", "%' or 1=1 --", '"'])
-def test_what_a_visitor_types_is_never_run_as_sql(client, typed):
+def test_what_a_visitor_types_is_never_run_as_sql(client, db, typed):
     response = client.get("/components", params={"q": typed, "part": typed})
     assert response.status_code == 200 and "No component matches that." in response.text
-    with psycopg.connect(database_url()) as conn:
-        assert conn.execute("select count(*) from study").fetchone()[0] == 1
+    assert db.scalar(select(func.count()).select_from(Study)) == 1
 
 
 def test_study_page_lists_every_component(client):
