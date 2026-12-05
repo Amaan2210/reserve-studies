@@ -1,5 +1,31 @@
 (function () {
   const money = (value) => "$" + Math.round(Number(value)).toLocaleString("en-US");
+  const clock = (seconds) => Math.floor(seconds / 60) + ":" + String(Math.floor(seconds % 60)).padStart(2, "0");
+
+  // ---------------------------------------------------------------- your uploads, remembered in this browser only
+  // The server never lists uploads: a study a visitor adds is reachable only by its link. So the
+  // browser keeps the links of its own: [{ id, file, name, state }], newest first.
+  // state: reading, then ready (finished, not opened yet) or failed, then opened.
+  const uploads = {
+    all() {
+      try {
+        const kept = JSON.parse(localStorage.getItem("reserves.uploads"));
+        return Array.isArray(kept) ? kept : [];
+      } catch { return []; }
+    },
+    save(list) {
+      try { localStorage.setItem("reserves.uploads", JSON.stringify(list.slice(0, 20))); }
+      catch { /* storage is switched off: nothing is remembered, and the pages still work */ }
+    },
+    set(id, values) {
+      const list = this.all(), at = list.findIndex((upload) => upload.id === id);
+      if (at < 0) list.unshift({ id, ...values });
+      else list[at] = { ...list[at], ...values };
+      this.save(list);
+    },
+    forget(id) { this.save(this.all().filter((upload) => upload.id !== id)); },
+  };
+  window.reservesUploads = uploads;      // try.js keeps its own upload up to date here
 
   function whereIs({ slug, page, amount, monthly }) {
     const query = "amount=" + encodeURIComponent(amount) + (monthly ? "&monthly=1" : "");
@@ -137,4 +163,100 @@
     button.textContent = "Starting…";
     setTimeout(() => { button.disabled = true; }, 0);
   }));
+
+  // ---------------------------------------------------------------- your uploads: a chip on every page, a list on Reserve studies
+  const chip = document.getElementById("jobchip");
+  const chipText = document.getElementById("jobchip-text");
+  const mine = document.getElementById("mine");
+  const mineRows = document.getElementById("mine-rows");
+  const watched = (document.getElementById("job") || { dataset: {} }).dataset.job;   // its own page shows it in full
+  const jobs = new Map();                // id -> the server's last answer, with when it came
+  let ticking = null;
+
+  const opened = location.pathname.match(/^\/study\/(u-[0-9a-f]+)$/);
+  if (opened && uploads.all().some((upload) => upload.id === opened[1])) uploads.set(opened[1], { state: "opened" });
+
+  function element(tag, className, ...children) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    node.append(...children);
+    return node;
+  }
+
+  function link(text, href, className, newTab) {
+    const a = element("a", className, text);
+    a.href = href;
+    if (newTab) { a.target = "_blank"; a.rel = "noopener"; }
+    return a;
+  }
+
+  function secondsOf(job) {
+    return job.seconds + (job.step === "done" || job.step === "failed" ? 0 : (Date.now() - job.at) / 1000);
+  }
+
+  function uploadRow(upload, job) {
+    if (job.step !== "done") {
+      const reading = element("span", "running", element("i", "spinner"), "Reading · " + clock(secondsOf(job)));
+      return element("tr", "",
+        element("td", "name", link(job.filename, `/try/${upload.id}`, "quiet")), element("td", "", "–"),
+        element("td", "r", "–"), element("td", "r", String(job.pages)),
+        element("td", "r", job.components ? job.components + " so far" : "–"), element("td", "r", reading),
+        element("td", "r", link("Watch →", `/try/${upload.id}`, "more")));
+    }
+    const read = job.read || {}, n = job.numbers;
+    return element("tr", "",
+      element("td", "name", link(read.community || upload.name || job.filename, `/study/${upload.id}`, "quiet")),
+      element("td", "", read.firm || "–"), element("td", "r", read.year ? String(read.year) : "–"),
+      element("td", "r", String(job.pages)), element("td", "r", String(job.components)),
+      element("td", "r", n ? (n.found + n.moved) + " of " + (n.found + n.moved + n.not_found) : "–"),
+      element("td", "r", link("PDF ↗", `/source/${upload.id}.pdf`, "more", true)));
+  }
+
+  function drawUploads() {
+    const list = uploads.all();
+    const first = list.find((upload) => upload.id !== watched && ["reading", "ready", "failed"].includes(upload.state));
+    chip.hidden = !first;
+    if (first) {
+      const job = jobs.get(first.id);
+      chip.className = "jobchip" + (first.state === "ready" ? " ready" : first.state === "failed" ? " stopped" : "");
+      chip.href = first.state === "ready" ? `/study/${first.id}` : `/try/${first.id}`;
+      chipText.textContent = first.state === "ready" ? (first.name || first.file) + " is ready · Open →"
+        : first.state === "failed" ? first.file + " could not be read · See why →"
+        : "Reading " + first.file + (job ? " · " + clock(secondsOf(job)) : "");
+    }
+    if (mineRows) {
+      const rows = list.filter((upload) => upload.state !== "failed" && jobs.has(upload.id))
+        .map((upload) => uploadRow(upload, jobs.get(upload.id)));
+      mineRows.replaceChildren(...rows);
+      mine.hidden = !rows.length;
+    }
+  }
+
+  async function ask(upload) {
+    let response;
+    // after: this page lists no components, so none are sent
+    try { response = await fetch(`/try/${upload.id}/status?after=100000`); }
+    catch { return; }
+    if (response.status === 404) { uploads.forget(upload.id); jobs.delete(upload.id); return; }
+    if (!response.ok) return;
+    const job = { ...await response.json(), at: Date.now() };
+    jobs.set(upload.id, job);
+    if (job.step === "failed") uploads.set(upload.id, { state: "failed" });
+    else if (job.step === "done" && upload.state === "reading") {
+      uploads.set(upload.id, { state: "ready", name: (job.read && job.read.community) || job.filename });
+    }
+  }
+
+  async function refreshUploads() {
+    // Uploads still being read are asked about every time; finished ones once, and only where they are listed.
+    const wanted = uploads.all().filter((upload) => upload.id !== watched
+      && (upload.state === "reading" || (mineRows && !jobs.has(upload.id))));
+    await Promise.all(wanted.map(ask));
+    drawUploads();
+    const reading = uploads.all().some((upload) => upload.state === "reading" && upload.id !== watched);
+    if (reading && !ticking) ticking = setInterval(drawUploads, 1000);
+    if (!reading && ticking) { clearInterval(ticking); ticking = null; }
+    if (reading) setTimeout(refreshUploads, 3000);
+  }
+  if (uploads.all().length) refreshUploads();
 })();

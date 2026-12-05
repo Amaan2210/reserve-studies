@@ -214,3 +214,13 @@ def test_an_upload_past_the_time_limit_is_stopped_and_never_loaded(client, db, c
     tryit.give_up(job_id)                          # the limit passing on an ended job changes nothing
     assert client.get(f"/try/{job_id}/status").json()["error"] == job["error"]
 
+
+def test_the_progress_page_says_what_is_happening(client, db, clean):
+    db.add(UploadJob(id="u-reading00000", filename="mine.pdf", pages=147, step="reading", components=0,
+                     expected_seconds=155, started_at=datetime.now(UTC)))
+    db.commit()
+    page = client.get("/try/u-reading00000").text
+    assert 'data-job="u-reading00000"' in page and "mine.pdf · 147 pages" in page
+    assert "You can leave this page" in page and "Read so far" in page and "Keep this tab open" not in page
+    # A study is not served while it is still being read, so the page links to no file of it.
+    assert "/source/" not in page and "/proof/" not in page
