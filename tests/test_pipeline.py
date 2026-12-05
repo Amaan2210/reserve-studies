@@ -5,6 +5,7 @@ from pathlib import Path
 import pytest
 
 from pipeline.models import Study, strict_schema
+from pipeline.partial import PartialJson
 from pipeline.verify import check, digits_only, number_on_page, page_texts
 
 RAW = Path(__file__).resolve().parent.parent / "data" / "raw"
@@ -73,3 +74,35 @@ def test_stored_studies_fit_the_model(path):
 
     study = Study.model_validate(json.loads(path.read_text(encoding="utf-8"))["study"])
     assert study.fiscal_year_start.year >= 2018 and study.property_type
+
+
+def test_a_document_still_being_written_gives_its_complete_part():
+    reading = PartialJson()
+    assert reading.value() == {}
+    assert reading.feed('{"city": "Vail", "components": [{"name": "Roof, flat", "cost": 2324')
+    # The cost may have more digits to come, so it is not shown yet. A comma inside a name is not a break.
+    assert reading.value() == {"city": "Vail", "components": [{"name": "Roof, flat"}]}
+    assert not reading.feed("00")
+    assert reading.feed(', "source_page": 41}')
+    assert reading.value() == {"city": "Vail", "components": [{"name": "Roof, flat", "cost": 232400}]}
+
+
+def test_a_document_fed_one_character_at_a_time_ends_up_whole():
+    import json
+
+    whole = {"name": 'He said "no", {twice} [loudly] \\', "units": None, "rate": 2.5,
+             "components": [{"name": "Roof", "scheduled": [{"year": 2024, "amount": 5.0}, {"year": 2026, "amount": 7}]},
+                            {"name": "Fence", "scheduled": []}], "notes": ""}
+    reading, seen = PartialJson(), []
+    for char in json.dumps(whole):
+        if reading.feed(char):
+            seen.append(reading.value())
+    assert seen[-1] == whole
+    assert all(isinstance(value, dict) and value for value in seen)        # never a broken document on the way
+    assert [len(value.get("components", [])) for value in seen] == sorted(len(v.get("components", [])) for v in seen)
+
+
+def test_text_that_is_not_json_gives_nothing():
+    reading = PartialJson()
+    reading.feed("Sorry, I cannot read this file, and here is why")
+    assert reading.value() == {}

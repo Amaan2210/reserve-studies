@@ -90,6 +90,7 @@ pipeline steps.
 | `data/extracted/` | What the model returned, untouched |
 | `data/verified/` | The same, with each figure marked found, moved or not found |
 | `pipeline/models.py` | The fields pulled from each study |
+| `pipeline/partial.py` | Reads the model's answer while it is still being written, for the upload progress page |
 | `app/models.py` | The tables and the two views |
 | `migrations/` | Alembic migrations: tables, the building-part rules and the two views |
 | `app/settings.py` | Every setting, read from environment variables and checked on start |
