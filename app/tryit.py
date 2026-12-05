@@ -2,6 +2,8 @@
 
 The same three steps as the built-in studies, run live:
 read with Claude -> check every number against the PDF with code -> load into PostgreSQL.
+
+Each upload is a row in upload_job. The work runs in a background thread of the web process.
 """
 
 from __future__ import annotations
@@ -11,13 +13,15 @@ import os
 import secrets
 import threading
 import time
-from datetime import date, datetime
+from datetime import UTC, datetime
 
 import anthropic
-import psycopg
 import pypdfium2 as pdfium
+from sqlalchemy import func, select, update
 
-from app.load import UPLOADS, database_url, insert_record
+from app.db import new_session
+from app.load import UPLOADS, insert_record
+from app.models import UploadJob
 from pipeline.extract import TASK, read_pdf
 from pipeline.verify import PDFIUM_LOCK, verify_study
 
@@ -29,9 +33,8 @@ UPLOAD_TASK = (
     TASK + " If this document is not a reserve study for a homeowner or condominium association, "
     "return an empty components list and begin notes with NOT_A_RESERVE_STUDY."
 )
+UNFINISHED = ("waiting", "reading", "checking", "loading")
 
-JOBS: dict[str, dict] = {}
-_jobs_lock = threading.Lock()
 _one_at_a_time = threading.Semaphore(2)
 
 
@@ -43,11 +46,15 @@ def enabled() -> bool:
     return bool(os.environ.get("ANTHROPIC_API_KEY"))
 
 
+def now() -> datetime:
+    return datetime.now(UTC)
+
+
 def uploads_today() -> int:
-    if not UPLOADS.exists():
-        return 0
-    today = date.today()
-    return sum(1 for p in UPLOADS.glob("*.pdf") if date.fromtimestamp(p.stat().st_mtime) == today)
+    """Uploads started since midnight UTC."""
+    midnight = now().replace(hour=0, minute=0, second=0, microsecond=0)
+    with new_session() as session:
+        return session.scalar(select(func.count()).select_from(UploadJob).where(UploadJob.started_at >= midnight))
 
 
 def start(pdf_bytes: bytes, filename: str) -> str:
@@ -71,68 +78,99 @@ def start(pdf_bytes: bytes, filename: str) -> str:
             pdf.close()
     except Exception:
         pdf_path.unlink(missing_ok=True)
-        raise UploadRejected("That PDF could not be opened.")
+        raise UploadRejected("That PDF could not be opened.") from None
     if pages > MAX_PAGES:
         pdf_path.unlink(missing_ok=True)
         raise UploadRejected(f"That PDF has {pages} pages. The limit is {MAX_PAGES}.")
 
-    with _jobs_lock:
-        JOBS[job_id] = {
-            "id": job_id, "filename": filename, "pages": pages, "step": "waiting",
-            "components": 0, "numbers": None, "error": None, "started": time.time(), "finished": None,
-        }
+    with new_session() as session:
+        session.add(UploadJob(id=job_id, filename=filename, pages=pages, step="waiting", components=0,
+                              started_at=now()))
+        session.commit()
     threading.Thread(target=_run, args=(job_id, pdf_bytes), daemon=True).start()
     return job_id
 
 
 def status(job_id: str) -> dict | None:
-    job = JOBS.get(job_id)
+    """What the progress page shows, in the shape try.html reads."""
+    with new_session() as session:
+        job = session.get(UploadJob, job_id)
     if job is None:
         return None
-    return {**job, "seconds": int((job["finished"] or time.time()) - job["started"])}
+    numbers = None
+    if job.numbers_found is not None:
+        numbers = {"found": job.numbers_found, "moved": job.numbers_moved, "not_found": job.numbers_not_found}
+    return {
+        "id": job.id, "filename": job.filename, "pages": job.pages, "step": job.step,
+        "components": job.components, "numbers": numbers, "error": job.error,
+        "seconds": int(((job.finished_at or now()) - job.started_at).total_seconds()),
+    }
+
+
+def fail_unfinished() -> int:
+    """On start: a job that was half-way when the server stopped will never finish."""
+    with new_session() as session:
+        result = session.execute(
+            update(UploadJob).where(UploadJob.step.in_(UNFINISHED)).values(
+                step="failed", error="The server restarted while reading this file. Please try again.",
+                finished_at=now(),
+            )
+        )
+        session.commit()
+        return result.rowcount
+
+
+def _save(job_id: str, **values) -> None:
+    with new_session() as session:
+        session.execute(update(UploadJob).where(UploadJob.id == job_id).values(**values))
+        session.commit()
 
 
 def _run(job_id: str, pdf_bytes: bytes) -> None:
-    job = JOBS[job_id]
     pdf_path = UPLOADS / f"{job_id}.pdf"
+    error = None
     try:
         with _one_at_a_time:
-            job["step"] = "reading"
-            job["started"] = time.time()
-            client = anthropic.Anthropic()
-            record = read_pdf(
-                client, pdf_bytes, task=UPLOAD_TASK,
-                on_progress=lambda count: job.__setitem__("components", count),
-            )
+            started = time.time()
+            _save(job_id, step="reading", started_at=now())
+            components_seen = 0
+
+            def progress(count: int) -> None:
+                nonlocal components_seen
+                if count != components_seen:   # only write when the count moves
+                    components_seen = count
+                    _save(job_id, components=count)
+
+            record = read_pdf(anthropic.Anthropic(), pdf_bytes, task=UPLOAD_TASK, on_progress=progress)
             study = record["study"]
             if study["notes"].startswith("NOT_A_RESERVE_STUDY") or not study["components"]:
                 raise UploadRejected("This does not look like a reserve study, so nothing was loaded.")
-            job["components"] = len(study["components"])
+            _save(job_id, step="checking", components=len(study["components"]))
 
-            job["step"] = "checking"
             record["source"] = {"slug": job_id, "name": study["community_name"], "file": pdf_path.name, "url": ""}
-            record["read_seconds"] = round(time.time() - job["started"])
+            record["read_seconds"] = round(time.time() - started)
             record["uploaded_at"] = datetime.now().isoformat(timespec="seconds")
             record = verify_study(record, pdf_path)
-            job["numbers"] = record["checks"]["numbers"]
+            numbers = record["checks"]["numbers"]
+            _save(job_id, step="loading", numbers_found=numbers["found"], numbers_moved=numbers["moved"],
+                  numbers_not_found=numbers["not_found"])
 
-            job["step"] = "loading"
+            # The file backs the "What the AI returned" link; the database is the study's record.
             (UPLOADS / f"{job_id}.json").write_text(json.dumps(record, indent=2), encoding="utf-8")
-            with psycopg.connect(database_url()) as conn:
-                insert_record(conn, record, uploaded=True)
-            job["step"] = "done"
-    except UploadRejected as error:
-        job["error"] = str(error)
+            with new_session() as session:
+                insert_record(session, record, uploaded=True)
+                session.commit()
+            _save(job_id, step="done", finished_at=now())
+    except UploadRejected as rejected:
+        error = str(rejected)
     except anthropic.RateLimitError:
-        job["error"] = "The AI service is busy. Please try again in a minute."
-    except anthropic.APIStatusError as error:
-        job["error"] = f"The AI service returned an error ({error.status_code})."
+        error = "The AI service is busy. Please try again in a minute."
+    except anthropic.APIStatusError as api_error:
+        error = f"The AI service returned an error ({api_error.status_code})."
     except anthropic.APIConnectionError:
-        job["error"] = "Could not reach the AI service."
-    except Exception as error:  # shown to the visitor instead of a page that spins forever
-        job["error"] = f"Something went wrong while processing the file: {type(error).__name__}."
-    finally:
-        job["finished"] = time.time()
-        if job["error"]:
-            job["step"] = "failed"
-            (UPLOADS / f"{job_id}.json").unlink(missing_ok=True)
+        error = "Could not reach the AI service."
+    except Exception as unexpected:  # shown to the visitor instead of a page that spins forever
+        error = f"Something went wrong while processing the file: {type(unexpected).__name__}."
+    if error:
+        (UPLOADS / f"{job_id}.json").unlink(missing_ok=True)
+        _save(job_id, step="failed", error=error, finished_at=now())

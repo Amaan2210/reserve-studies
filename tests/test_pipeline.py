@@ -65,3 +65,11 @@ def test_number_glued_to_its_neighbours_is_still_found():
 def test_yearly_contribution_printed_as_monthly(pinnacle_pages):
     # The study prints $2,875 a month; we store $34,500 a year.
     assert check(34500, 4, pinnacle_pages, also_accept=(2875,))[0] == "found"
+
+
+@pytest.mark.parametrize("path", sorted((RAW.parent / "verified").glob("*.json")), ids=lambda p: p.stem)
+def test_stored_studies_fit_the_model(path):
+    import json
+
+    study = Study.model_validate(json.loads(path.read_text(encoding="utf-8"))["study"])
+    assert study.fiscal_year_start.year >= 2018 and study.property_type

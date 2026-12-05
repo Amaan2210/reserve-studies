@@ -6,6 +6,9 @@ link each number back to its source page.
 
 from __future__ import annotations
 
+from datetime import date
+from typing import Literal
+
 from pydantic import BaseModel, Field
 
 # How many years of upcoming spending we pull from each study, counted from
@@ -51,11 +54,11 @@ class Study(BaseModel):
     units: int | None = Field(
         description="Number of homes or units. If only counts by home type are printed, add them. Null if not stated."
     )
-    property_type: str = Field(description="One of: condo, townhome, single-family, mixed.")
+    property_type: Literal["condo", "townhome", "single-family", "mixed"]
     firm: str = Field(description="Company that prepared the study.")
     study_type: str = Field(description="Level of service as printed, e.g. 'Full' or 'Update With-Site-Visit'.")
-    report_date: str = Field(description="Date the report was prepared, as YYYY-MM-DD.")
-    fiscal_year_start: str = Field(description="First day of the fiscal year the study covers, as YYYY-MM-DD.")
+    report_date: date = Field(description="Date the report was prepared.")
+    fiscal_year_start: date = Field(description="First day of the fiscal year the study covers.")
 
     starting_reserve_balance: float = Field(description="Reserve cash at the start of the study period.")
     starting_reserve_balance_page: int
