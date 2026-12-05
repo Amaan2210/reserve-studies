@@ -29,9 +29,12 @@ class Component(BaseModel):
     useful_life_years: float | None = Field(description="Useful life in years. Null if the study gives none.")
     remaining_life_years: float | None = Field(description="Remaining useful life in years. Null if not given.")
     life_as_printed: str | None = Field(
-        description="Only when the study prints a range or phrase instead of single numbers, e.g. 'UL 15 to 20, RUL 4'. Otherwise null."
+        description="Only when the study prints a range or phrase instead of single numbers, "
+        "e.g. 'UL 15 to 20, RUL 4'. Otherwise null."
     )  # the numeric fields then hold the midpoint of the range
-    first_event_year: int | None = Field(description="First year the study expects to spend on this component, if printed.")
+    first_event_year: int | None = Field(
+        description="First year the study expects to spend on this component, if printed."
+    )
     cost: float = Field(description="Current-dollar cost to replace or repair the whole component once.")
     cost_low: float | None = Field(description="Low end of the cost range, if the study prints a range.")
     cost_high: float | None = Field(description="High end of the cost range, if the study prints a range.")
@@ -91,7 +94,9 @@ class Study(BaseModel):
     annual_totals: list[AnnualTotal] = Field(
         description="The study's own total spending per year for its first five fiscal years."
     )
-    notes: str = Field(description="One or two sentences on anything unclear or unusual in this study. Empty if nothing.")
+    notes: str = Field(
+        description="One or two sentences on anything unclear or unusual in this study. Empty if nothing."
+    )
 
 
 def strict_schema(model: type[BaseModel]) -> dict:
