@@ -48,7 +48,7 @@ services:
       DATABASE_URL: postgresql://reserves_app:${APP_DB_PASSWORD:?Set APP_DB_PASSWORD in .env (see .env.example)}@db:5432/spend
       # Only needed for visitor uploads. Without it the upload box is switched off.
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
-      TRY_DAILY_LIMIT: ${TRY_DAILY_LIMIT:-10}
+      TRY_DAILY_LIMIT: ${TRY_DAILY_LIMIT:-15}
       REPO_URL: ${REPO_URL:-}
       HOSTED_ON: ${HOSTED_ON:-}
     volumes:

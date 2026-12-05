@@ -114,5 +114,5 @@ pipeline steps.
 - There is no login. A real operator view would sit behind one.
 - Building parts are assigned by keyword rules, not by a person. One component of 204 falls
   under "Other".
-- Uploads are capped at 10 a day, 25 MB and 150 pages. Each costs about $0.25 to $1 to read.
+- Uploads are capped at 15 a day, 25 MB and 150 pages. Each costs about $0.25 to $1 to read.
 - Uploads are read in a background thread of the web process. A product would use a job queue.
