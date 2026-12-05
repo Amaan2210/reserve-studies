@@ -1,0 +1,42 @@
+# Tests, lint, type and security checks on every pull request.
+name: Checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: spend
+          POSTGRES_PASSWORD: spend
+          POSTGRES_DB: spend
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U spend -d spend"
+          --health-interval 3s --health-timeout 3s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --frozen
+      - name: Tests (they build their own spend_test database)
+        run: uv run pytest -q
+      - name: Lint
+        run: uv run ruff check
+      - name: Types
+        run: uv run mypy
+      - name: Security scan of the code
+        run: uvx bandit -r app pipeline
+      - name: Known vulnerabilities in the pinned packages
+        run: |
+          uv export --frozen --no-dev --no-emit-project --format requirements-txt > requirements.txt
+          uvx pip-audit -r requirements.txt --disable-pip
