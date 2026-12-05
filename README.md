@@ -7,6 +7,8 @@ to the page of the study it came from.
 
 **Live:** https://fixai.amaankhan.site/?ref=github
 
+**Video (under 90 seconds):** https://www.loom.com/share/73b7724d05924a90ae3aa79574d2e18f
+
 ## Check it yourself, on the live link
 
 1. **Click any underlined number.** The page of the study opens beside it with that number highlighted.
