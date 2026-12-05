@@ -4,30 +4,55 @@
 {% block title %}Reading your reserve study{% endblock %}
 
 {% block content %}
+<div id="job" data-job="{{ job.id }}" data-file="{{ job.filename }}" data-pages="{{ job.pages }}">
   <div class="crumbs"><a href="/studies">Reserve studies</a> / Adding a study</div>
   <div class="ph">
-    <div><h1>Reading the study</h1><div class="meta">{{ job.filename }} · {{ job.pages }} pages · <span id="clock" class="clock">0:00</span></div></div>
+    <div><h1 id="title">Reading the study</h1><div class="meta" id="meta">{{ job.filename }} · {{ job.pages }} pages</div></div>
   </div>
 
-  <section class="card narrow">
-    <ol class="progress" id="steps" data-job="{{ job.id }}">
-      <li data-step="reading">
-        <h2>AI reads every page</h2>
-        <p id="reading-note"></p>
-      </li>
-      <li data-step="checking">
-        <h2>Code checks each number</h2>
-        <p id="checking-note"></p>
-      </li>
-      <li data-step="loading">
-        <h2>Loaded into PostgreSQL</h2>
-      </li>
+  <section class="card job">
+    <div class="job-top">
+      <div class="job-time"><b id="clock">0:00</b><span id="expect"></span></div>
+      <span class="live" id="live" role="status">Working</span>
+    </div>
+    <div class="track" id="track"><div class="fill" id="fill"></div></div>
+    <ol class="stages" id="stages">
+      <li data-step="reading"><h2>AI reads every page</h2><p></p></li>
+      <li data-step="checking"><h2>Code checks each number</h2><p></p></li>
+      <li data-step="loading"><h2>Loaded into PostgreSQL</h2><p></p></li>
     </ol>
-    <div class="card-foot">
-      <span id="keep">Keep this tab open.</span>
-      <span class="error" id="failed" hidden></span>
+    <div class="job-fail" id="fail" hidden>
+      <p class="error" id="fail-text"></p><span class="meta">Nothing was loaded.</span>
+      <span class="push"></span>
+      <a class="btn dark" href="/studies#add">Choose the PDF again</a>
+      {% if sample_on %}
+      <form action="/try/sample" method="post"><button type="submit" class="btn">Use a sample study</button></form>
+      {% endif %}
+    </div>
+    <div class="card-foot" id="foot">
+      <span>You can leave this page. Reading carries on, and the study will be under Reserve studies.</span>
+      <button class="btn" type="button" id="copy">Copy link</button>
     </div>
   </section>
+
+  <section class="card" id="sofar">
+    <div class="card-head"><h2>Read so far <span class="meta" id="sofar-count"></span></h2><span class="meta" id="sofar-check"></span></div>
+    <p class="empty" id="sofar-empty">Nothing yet. The AI reads the whole PDF before it writes the first line.</p>
+    <div id="sofar-body" hidden>
+      <div class="facts">
+        <div class="fact" id="fact-percent" hidden><div class="eyebrow">Percent funded</div><b></b></div>
+        <div class="fact" id="fact-balance" hidden><div class="eyebrow">Reserve balance</div><b></b></div>
+        <div class="fact" id="fact-paid" hidden><div class="eyebrow">Paid in per year</div><b></b></div>
+      </div>
+      <div class="tail" id="tail">
+        <table class="tbl">
+          <thead><tr><th>Component</th><th>Section of the study</th><th class="r">Cost to replace</th><th class="r">PDF page</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</div>
 {% endblock %}
 
 {% block scripts %}

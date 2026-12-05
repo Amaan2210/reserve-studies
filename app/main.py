@@ -9,7 +9,7 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Annotated
 
-from fastapi import Depends, FastAPI, File, HTTPException, Request, UploadFile
+from fastapi import Depends, FastAPI, File, HTTPException, Query, Request, UploadFile
 from fastapi.exception_handlers import http_exception_handler
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, RedirectResponse, Response
 from fastapi.staticfiles import StaticFiles
@@ -354,8 +354,8 @@ def try_sample():
 
 
 @app.get("/try/{job_id}/status")
-def try_status(job_id: str):
-    job = tryit.status(job_id)
+def try_status(job_id: str, after: Annotated[int, Query(ge=0)] = 0):
+    job = tryit.status(job_id, after)
     if job is None:
         raise HTTPException(404)
     return job
@@ -369,7 +369,7 @@ def try_page(request: Request, job_id: str, db: DB):
         if SLUG.fullmatch(job_id) and loaded_upload(db, job_id):
             return RedirectResponse(f"/study/{job_id}", status_code=303)
         raise HTTPException(404)
-    return templates.TemplateResponse(request, "try.html", {**common(), "job": job})
+    return templates.TemplateResponse(request, "try.html", {**common(), "job": job, "sample_on": SAMPLE_PDF.exists()})
 
 
 @app.get("/healthz")
