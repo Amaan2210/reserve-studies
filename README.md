@@ -41,9 +41,11 @@ to the page of the study it came from.
 2. **Check** (`pipeline/verify.py`). Code opens the PDF and confirms each figure is printed on
    the page the model cited. It corrects a citation that is a page off, and flags anything it
    cannot find. It also adds up each year's components against the study's own total.
-3. **Load** (`app/load.py`, `app/schema.sql`). The checked JSON goes into PostgreSQL. One view
-   works out the funding position. A table of 15 rules puts every component under one of
-   15 building parts, so "Bay Club Shingle Roof" and "Roofs, Asphalt Shingles" compare.
+3. **Load** (`app/load.py`, `app/models.py`). The checked JSON goes into PostgreSQL through
+   SQLAlchemy. Alembic migrations (`migrations/`) create the tables. One view works out the
+   funding position. A table of 15 rules puts every component under one of 15 building parts,
+   so "Bay Club Shingle Roof" and "Roofs, Asphalt Shingles" compare. Loading is safe to repeat:
+   a study is replaced only when its checked file changes, and uploaded studies are kept.
 4. **Show** (`app/main.py`). FastAPI renders every page from the database.
 
 ## Run it
@@ -52,6 +54,9 @@ to the page of the study it came from.
 docker compose up --build          # http://localhost:8000
 ```
 
+On start the app container runs the migrations (`alembic upgrade head`) and the loader
+(`python -m app.load`), then the web server.
+
 To redo the extraction (needs `ANTHROPIC_API_KEY` in `.env`):
 
 ```bash
@@ -59,6 +64,16 @@ uv sync
 uv run python -m pipeline.extract --force
 uv run python -m pipeline.verify
 uv run pytest                      # database tests need: docker compose up -d db
+```
+
+The tests build their own database, `spend_test`, through the migrations, and never touch
+the one the app uses.
+
+To change the database: edit `app/models.py`, then
+
+```bash
+uv run alembic revision --autogenerate -m "what changed"   # review the new file in migrations/versions/
+uv run alembic upgrade head
 ```
 
 To add a study: put the PDF in `data/raw/`, add a line to `data/sources.json`, run the two
@@ -73,7 +88,8 @@ pipeline steps.
 | `data/extracted/` | What the model returned, untouched |
 | `data/verified/` | The same, with each figure marked found, moved or not found |
 | `pipeline/models.py` | The fields pulled from each study |
-| `app/schema.sql` | Tables, the building-part rules and the two views |
+| `app/models.py` | The tables and the two views |
+| `migrations/` | Alembic migrations: tables, the building-part rules and the two views |
 | `app/proof.py` | Finds a number on its PDF page for the highlight |
 | `app/tryit.py` | Runs the pipeline on a visitor's upload |
 | `deploy/README.md` | How it is hosted: one Oracle Cloud server, Docker, automatic HTTPS |
