@@ -227,6 +227,12 @@ def test_a_failed_upload_still_counts_toward_the_limit(client, clean, uploads_on
     assert tryit.uploads_today() == 1
 
 
+def test_fifteen_uploads_a_day_unless_the_server_says_otherwise():
+    from app.settings import Settings
+
+    assert Settings.model_fields["try_daily_limit"].default == 15
+
+
 def test_upload_links_are_hard_to_guess(client, clean, uploads_on, held_threads):
     assert re.fullmatch(r"u-[0-9a-f]{32}", upload(client))
 

@@ -5,7 +5,7 @@ an operator who manages several communities would see them. The Portfolio page a
 questions: who is underfunded, and what comes due in the next five years. Every number links
 to the page of the study it came from.
 
-**Live:** https://fixai.amaankhan.site
+**Live:** https://fixai.amaankhan.site/?ref=github
 
 ## Check it yourself, on the live link
 
@@ -90,6 +90,7 @@ pipeline steps.
 | `data/extracted/` | What the model returned, untouched |
 | `data/verified/` | The same, with each figure marked found, moved or not found |
 | `pipeline/models.py` | The fields pulled from each study |
+| `pipeline/partial.py` | Reads the model's answer while it is still being written, for the upload progress page |
 | `app/models.py` | The tables and the two views |
 | `migrations/` | Alembic migrations: tables, the building-part rules and the two views |
 | `app/settings.py` | Every setting, read from environment variables and checked on start |
@@ -114,5 +115,5 @@ pipeline steps.
 - There is no login. A real operator view would sit behind one.
 - Building parts are assigned by keyword rules, not by a person. One component of 204 falls
   under "Other".
-- Uploads are capped at 10 a day, 25 MB and 150 pages. Each costs about $0.25 to $1 to read.
+- Uploads are capped at 15 a day, 25 MB, 150 pages and 10 minutes. Each costs about $0.25 to $1 to read.
 - Uploads are read in a background thread of the web process. A product would use a job queue.

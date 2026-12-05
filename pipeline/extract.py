@@ -21,6 +21,7 @@ import anthropic
 from dotenv import load_dotenv
 
 from pipeline.models import OUTLOOK_YEARS, Study, strict_schema
+from pipeline.partial import PartialJson
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data" / "raw"
@@ -84,8 +85,8 @@ TASK = (
 def read_pdf(client: anthropic.Anthropic, pdf_bytes: bytes, task: str = TASK, on_progress=None) -> dict:
     """Send one PDF to Claude and return what it found.
 
-    on_progress, if given, is called with the number of components read so far,
-    so a web page can show the work as it happens.
+    on_progress, if given, is called with the study as far as the model has written it
+    (the same keys as Study, some still missing), so a web page can show the work as it happens.
     """
     with client.beta.messages.stream(
         model=MODEL,
@@ -117,10 +118,10 @@ def read_pdf(client: anthropic.Anthropic, pdf_bytes: bytes, task: str = TASK, on
         ],
     ) as stream:
         if on_progress:
-            seen = ""
+            so_far = PartialJson()
             for chunk in stream.text_stream:
-                seen += chunk
-                on_progress(seen.count('"category"'))
+                if so_far.feed(chunk):
+                    on_progress(so_far.value())
         message = stream.get_final_message()
 
     if message.stop_reason == "refusal":

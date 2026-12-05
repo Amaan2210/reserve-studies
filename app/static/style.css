@@ -36,6 +36,16 @@ code { font-family: var(--mono); }
 .bar .eg { text-decoration: underline dashed #7c8a95 1px; text-underline-offset: 4px; }
 .org { margin-left: auto; display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; white-space: nowrap; }
 .org i { display: grid; place-items: center; width: 28px; height: 28px; background: var(--grad); color: #fff; font-style: normal; font-size: 13px; }
+/* An upload of this browser's, still being read or just finished, on every page. */
+.jobchip { margin-left: auto; display: inline-flex; align-items: center; gap: 9px; min-width: 0; padding: 6px 12px; font-size: 13.5px; font-weight: 600; text-decoration: none; background: #fff; border: 1px solid #e6d58c; }
+.jobchip:hover { border-color: var(--ink); }
+.jobchip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 46ch; }
+.jobchip:not([hidden]) + .org { margin-left: 0; }
+.jobchip.ready .spinner, .jobchip.stopped .spinner { display: grid; place-items: center; width: 17px; height: 17px; border: 0; border-radius: 0; background: var(--teal); animation: none; }
+.jobchip.stopped .spinner { background: var(--weak); }
+.jobchip .spinner::before { color: #fff; font-size: 11px; font-style: normal; }
+.jobchip.ready .spinner::before { content: "✓"; }
+.jobchip.stopped .spinner::before { content: "✕"; }
 .content { max-width: 1240px; padding: 28px 32px 72px; }
 
 /* ---- type */
@@ -169,16 +179,54 @@ a.num.cell:hover, a.num.cell.showing { background: var(--mark); box-shadow: none
 .sample { display: flex; align-items: center; gap: 12px; margin-top: 14px; font-size: 14px; color: var(--muted); }
 .sample .btn { padding: 7px 14px; font-size: 14px; color: var(--ink); }
 .sample + .error { margin-top: 12px; }
-.progress li { position: relative; padding: 16px 20px 16px 56px; border-bottom: 1px solid var(--line); color: var(--muted); }
-.progress li:last-child { border-bottom: 0; }
-.progress li::before { content: ""; position: absolute; left: 20px; top: 19px; width: 18px; height: 18px; border: 2px solid var(--line); border-radius: 50%; }
-.progress li.now { color: var(--ink); }
-.progress li.now::before { border-color: var(--teal); border-top-color: transparent; animation: spin .9s linear infinite; }
-.progress li.done { color: var(--ink); }
-.progress li.done::before { content: "✓"; display: grid; place-items: center; border: 0; border-radius: 0; background: var(--teal); color: #fff; font-size: 12px; width: 20px; height: 20px; }
-.progress p { font-size: 13.5px; color: var(--muted); }
-.clock { font-family: var(--mono); }
+/* Your uploads and In the portfolio line up column for column. */
+.tbl.same { table-layout: fixed; min-width: 900px; }
+.tbl.same th:nth-child(1) { width: 28%; } .tbl.same th:nth-child(2) { width: 19%; }
+.tbl.same th:nth-child(3), .tbl.same th:nth-child(4) { width: 7%; }
+.tbl.same th:nth-child(5) { width: 11%; } .tbl.same th:nth-child(6) { width: 20%; } .tbl.same th:nth-child(7) { width: 8%; }
+.tbl.same td:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.running { display: inline-flex; align-items: center; gap: 9px; font-weight: 600; }
+.spinner { flex: none; width: 14px; height: 14px; border: 2px solid var(--teal); border-top-color: transparent; border-radius: 50%; animation: spin .9s linear infinite; }
+
+/* ---- an upload while it is read: the time, the three steps, and what the AI has written so far */
+.job-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; padding: 18px 20px 14px; }
+.job-time { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; }
+.job-time b { font-family: var(--serif); font-weight: 600; font-size: 32px; line-height: 1; font-variant-numeric: tabular-nums; }
+.job-time span { font-size: 14px; color: var(--muted); }
+.live { display: inline-flex; align-items: center; gap: 9px; font-size: 13.5px; font-weight: 600; white-space: nowrap; }
+.live::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--teal); animation: pulse 1.4s ease-out infinite; }
+.live.slow::before { background: var(--fair); animation-name: pulse-slow; }
+.live.stopped::before { background: var(--weak); animation: none; }
+.live.finished::before { content: "✓"; display: grid; place-items: center; width: 17px; height: 17px; border-radius: 0; color: #fff; font-size: 11px; animation: none; }
+.job .track { height: 6px; }
+.job .track .fill { border-radius: 0; background: var(--grad); transition: width .5s linear; }
+.job .track.fair .fill { background: var(--fair); }
+.job .track.weak .fill { background: var(--weak); }
+.stages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.stages li { position: relative; min-height: 84px; padding: 16px 20px 18px 54px; border-right: 1px solid var(--line); color: var(--muted); }
+.stages li:last-child { border-right: 0; }
+.stages li::before { content: ""; position: absolute; left: 20px; top: 18px; width: 18px; height: 18px; border: 2px solid var(--line); border-radius: 50%; }
+.stages li.now, .stages li.done { color: var(--ink); }
+.stages li.now::before { border-color: var(--teal); border-top-color: transparent; animation: spin .9s linear infinite; }
+.stages li.done::before, .stages li.failed::before { content: "✓"; display: grid; place-items: center; width: 20px; height: 20px; border: 0; border-radius: 0; background: var(--teal); color: #fff; font-size: 12px; }
+.stages li.failed::before { content: "✕"; background: var(--weak); }
+.stages p { margin-top: 2px; font-size: 13.5px; color: var(--muted); }
+.stages li.now p { color: var(--ink); }
+.job-fail { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 14px 20px; border-top: 1px solid var(--line); }
+.job .card-foot { justify-content: space-between; font-size: 13.5px; }
+.job .card-foot .btn { padding: 6px 12px; font-size: 13.5px; color: var(--ink); }
+.facts { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); border-bottom: 1px solid var(--line); }
+.fact { padding: 14px 20px 16px; }
+.fact:not([hidden]) ~ .fact { border-left: 1px solid var(--line); }
+.fact b { display: block; margin-top: 4px; font-family: var(--serif); font-size: 24px; font-weight: 600; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.tail { max-height: 372px; overflow: auto; }
+.tail .tbl th { position: sticky; top: 0; z-index: 1; background: #fff; border-bottom: 0; box-shadow: inset 0 -1px 0 var(--ink); }
+.tail tr.new td { animation: arrive 1.8s ease-out; }
+.empty { padding: 26px 20px 28px; font-size: 14.5px; color: var(--muted); }
 @keyframes spin { to { transform: rotate(360deg); } }
+@keyframes pulse { from { box-shadow: 0 0 0 0 rgba(13,148,136,.5); } to { box-shadow: 0 0 0 9px rgba(13,148,136,0); } }
+@keyframes pulse-slow { from { box-shadow: 0 0 0 0 rgba(209,139,10,.5); } to { box-shadow: 0 0 0 9px rgba(209,139,10,0); } }
+@keyframes arrive { from { background: #fff3b8; } to { background: transparent; } }
 
 /* ---- behind the demo */
 .promise td:first-child { width: 38%; font-family: var(--serif); font-size: 16px; }
@@ -223,7 +271,13 @@ a.num.cell:hover, a.num.cell.showing { background: var(--mark); box-shadow: none
   .kpi-value { font-size: 23px; }
   .kpi-value small { display: block; margin: 2px 0 0; }
   .card-head { flex-wrap: wrap; gap: 4px 16px; }
-  .years, .pipe, .checks { grid-template-columns: minmax(0, 1fr); }
+  .years, .pipe, .checks, .stages { grid-template-columns: minmax(0, 1fr); }
+  .facts { grid-auto-flow: row; }
+  .fact:not([hidden]) ~ .fact { border-left: 0; border-top: 1px solid var(--line); }
+  .stages li { min-height: 0; border-right: 0; border-bottom: 1px solid var(--line); }
+  .stages li:last-child { border-bottom: 0; }
+  .jobchip { margin-left: 0; }
+  .bar { flex-wrap: wrap; gap: 8px 24px; }
   .year, .pipe li { border-right: 0; border-bottom: 1px solid var(--line); }
   .year:last-child, .pipe li:last-child { border-bottom: 0; }
   .toolbar input, .toolbar select { width: 100%; }
@@ -239,4 +293,7 @@ a.num.cell:hover, a.num.cell.showing { background: var(--mark); box-shadow: none
   .pctcell .track { display: none; }
   .mx th:nth-child(n+2):nth-child(-n+6), .mx td:nth-child(n+2):nth-child(-n+6) { display: none; }
   .kpis.three { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .live::before, .tail tr.new td { animation: none; }
 }

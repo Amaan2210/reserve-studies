@@ -5,7 +5,7 @@
 
 {% macro study_table(rows) %}
   <div class="scroll">
-  <table class="tbl">
+  <table class="tbl same">
     <thead><tr><th>Community</th><th>Prepared by</th><th class="r">Year</th><th class="r">Pages</th><th class="r">Components</th><th class="r">Numbers found on their PDF page</th><th></th></tr></thead>
     <tbody>
       {% for s in rows %}
@@ -37,7 +37,7 @@
         <input type="file" name="file" id="file" accept="application/pdf,.pdf" required hidden>
         <label for="file" class="drop">
           <strong id="drop-title">Choose a reserve study PDF</strong>
-          <span id="drop-hint">or drop it here · up to 25 MB and 150 pages · about a minute</span>
+          <span id="drop-hint">or drop it here · up to 25 MB and 150 pages · 1 to 3 minutes</span>
         </label>
       </form>
       {% if sample_on %}
@@ -51,6 +51,17 @@
     {% else %}
     <p class="pad meta">Uploads are switched off on this server.</p>
     {% endif %}
+  </section>
+
+  {# Uploads are never listed by the server: this browser remembers its own, and site.js lists them here. #}
+  <section class="card" id="mine" hidden>
+    <div class="card-head"><h2>Your uploads</h2><span class="meta">Listed in this browser only</span></div>
+    <div class="scroll">
+    <table class="tbl same">
+      <thead><tr><th>Community</th><th>Prepared by</th><th class="r">Year</th><th class="r">Pages</th><th class="r">Components</th><th class="r">Numbers found on their PDF page</th><th></th></tr></thead>
+      <tbody id="mine-rows"></tbody>
+    </table>
+    </div>
   </section>
 
   <section class="card">
