@@ -4,13 +4,17 @@ The same three steps as the built-in studies, run live:
 read with Claude -> check every number against the PDF with code -> load into PostgreSQL.
 
 Each upload is a row in upload_job. The work runs in a background thread of the web process.
+While the AI writes, what it has read so far is saved in that row, so the progress page can
+show it. An upload not finished by the time limit is stopped.
 """
 
 from __future__ import annotations
 
+import contextlib
 import json
 import logging
 import secrets
+import statistics
 import threading
 import time
 from datetime import UTC, datetime
@@ -40,6 +44,12 @@ UPLOAD_TASK = (
 )
 UNFINISHED = ("waiting", "reading", "checking", "loading")
 
+# How long an upload is expected to take: a fixed part, then time for each page.
+FIXED_SECONDS = 30
+SECONDS_PER_PAGE = 0.85     # until uploads have finished on this server; a 147-page study took 154 seconds
+RECENT_UPLOADS = 20         # the estimate goes by this many of the latest finished uploads
+SAVE_EVERY_SECONDS = 1.0    # while the AI writes, what it has read is saved for the progress page this often
+
 # Why an upload was turned away, shown on the Reserve studies page. Only the code travels in the link.
 REFUSALS = {
     "off": "Uploads are switched off on this server.",
@@ -59,6 +69,10 @@ class UploadRejected(Exception):
     def __init__(self, code: str):
         super().__init__(code)
         self.code = code
+
+
+class Abandoned(Exception):
+    """The job ended while its work was still running: the time limit passed. The work's result is dropped."""
 
 
 def refusal(code: str | None) -> str | None:
@@ -143,11 +157,48 @@ def take_todays_slot(job_id: str, filename: str, pages: int) -> None:
         if count_today(session) >= get_settings().try_daily_limit:
             raise UploadRejected("daily-limit")
         session.add(UploadJob(id=job_id, filename=filename[:200], pages=pages, step="waiting", components=0,
-                              started_at=now()))
+                              expected_seconds=expected_seconds(session, pages), started_at=now()))
 
 
-def status(job_id: str) -> dict | None:
-    """What the progress page shows, in the shape try.js reads."""
+def expected_seconds(session: Session, pages: int) -> int:
+    """About how long a study of this many pages takes, going by the latest uploads that finished."""
+    finished = session.execute(
+        select(UploadJob.pages, UploadJob.started_at, UploadJob.finished_at)
+        .where(UploadJob.step == "done", UploadJob.finished_at.is_not(None), UploadJob.pages > 0)
+        .order_by(UploadJob.started_at.desc()).limit(RECENT_UPLOADS)
+    ).all()
+    per_page = [max(0.0, (ended - started).total_seconds() - FIXED_SECONDS) / job_pages
+                for job_pages, started, ended in finished if ended]
+    return round(FIXED_SECONDS + (statistics.median(per_page) if per_page else SECONDS_PER_PAGE) * pages)
+
+
+def shown(study: dict) -> dict:
+    """The part of a study the progress page shows.
+
+    The study may be complete or still being written, so any key can be missing. A component
+    is listed once its name, cost and page are in.
+    """
+    start = study.get("fiscal_year_start")
+    return {
+        "community": study.get("community_name"), "city": study.get("city"), "state": study.get("state"),
+        "units": study.get("units"), "firm": study.get("firm"),
+        "year": int(start[:4]) if isinstance(start, str) and start[:4].isdigit() else None,
+        "percent_funded": study.get("percent_funded"),
+        "reserve_balance": study.get("starting_reserve_balance"),
+        "paid_in_per_year": study.get("current_annual_contribution"),
+        "components": [
+            {"name": c["name"], "section": c.get("category"), "cost": c["cost"], "page": c["source_page"]}
+            for c in study.get("components") or []
+            if c.get("name") and c.get("cost") is not None and c.get("source_page") is not None
+        ],
+    }
+
+
+def status(job_id: str, after: int = 0) -> dict | None:
+    """What the progress page shows, in the shape try.js reads.
+
+    after is how many components the page already has; only the ones read since are sent.
+    """
     with new_session() as session:
         job = session.get(UploadJob, job_id)
     if job is None:
@@ -155,10 +206,12 @@ def status(job_id: str) -> dict | None:
     numbers = None
     if job.numbers_found is not None:
         numbers = {"found": job.numbers_found, "moved": job.numbers_moved, "not_found": job.numbers_not_found}
+    read = job.read_so_far and {**job.read_so_far, "components": job.read_so_far.get("components", [])[after:]}
     return {
         "id": job.id, "filename": job.filename, "pages": job.pages, "step": job.step,
         "components": job.components, "numbers": numbers, "error": job.error,
         "seconds": int(((job.finished_at or now()) - job.started_at).total_seconds()),
+        "expected": job.expected_seconds, "limit": get_settings().try_time_limit_seconds, "read": read or None,
     }
 
 
@@ -169,7 +222,7 @@ def fail_unfinished() -> int:
         session.execute(
             update(UploadJob).where(UploadJob.id.in_(unfinished)).values(
                 step="failed", error="The server restarted while reading this file. Please try again.",
-                finished_at=now(),
+                finished_at=now(), read_so_far=None,
             )
         )
         session.commit()
@@ -199,10 +252,42 @@ def remove_unloaded_pdfs() -> int:
     return removed
 
 
+def _change(session: Session, job_id: str, **values) -> None:
+    """Change a job that is still running. Abandoned if it has ended, as it has after the time limit."""
+    running = update(UploadJob).where(UploadJob.id == job_id, UploadJob.step.in_(UNFINISHED))
+    if session.scalar(running.values(**values).returning(UploadJob.id)) is None:
+        raise Abandoned(job_id)
+
+
 def _save(job_id: str, **values) -> None:
     with new_session() as session:
-        session.execute(update(UploadJob).where(UploadJob.id == job_id).values(**values))
+        _change(session, job_id, **values)
         session.commit()
+
+
+def _remove_files(job_id: str) -> None:
+    """Nothing of a failed upload stays on the server, so its links stop working."""
+    for suffix in (".json", ".pdf"):
+        (uploads_dir() / f"{job_id}{suffix}").unlink(missing_ok=True)
+
+
+def give_up(job_id: str) -> None:
+    """The time limit has passed: fail the job, so its page stops waiting.
+
+    A read that is still going is not interrupted here. It stops at its next save, or its
+    result is dropped when it returns: both find the job ended (Abandoned).
+    """
+    minutes = round(get_settings().try_time_limit_seconds / 60)
+    try:
+        _save(job_id, step="failed", finished_at=now(), read_so_far=None,
+              error=f"Reading took longer than {minutes} minutes, so it was stopped. Please try again.")
+    except Abandoned:
+        return                        # it finished or failed just before the limit
+    except Exception:
+        log.exception("Upload %s: could not be stopped at the time limit", job_id)
+        return
+    _remove_files(job_id)
+    log.warning("Upload %s stopped at the time limit of %d minutes", job_id, minutes)
 
 
 def _client() -> anthropic.Anthropic:
@@ -217,24 +302,29 @@ def _client() -> anthropic.Anthropic:
 def _run(job_id: str, pdf_bytes: bytes) -> None:
     folder = uploads_dir()
     pdf_path = folder / f"{job_id}.pdf"
+    time_limit = threading.Timer(get_settings().try_time_limit_seconds, give_up, [job_id])
+    time_limit.daemon = True
+    time_limit.start()
     error = None
     try:
         with _reading_slots:
             started = time.time()
             _save(job_id, step="reading")
-            components_seen = 0
+            saved, saved_at = None, float("-inf")
 
-            def progress(count: int) -> None:
-                nonlocal components_seen
-                if count != components_seen:   # only write when the count moves
-                    components_seen = count
-                    _save(job_id, components=count)
+            def progress(study_so_far: dict) -> None:
+                nonlocal saved, saved_at
+                seen = shown(study_so_far)
+                if seen == saved or time.monotonic() - saved_at < SAVE_EVERY_SECONDS:
+                    return
+                saved, saved_at = seen, time.monotonic()
+                _save(job_id, components=len(seen["components"]), read_so_far=seen)
 
             record = read_pdf(_client(), pdf_bytes, task=UPLOAD_TASK, on_progress=progress)
             study = record["study"]
             if study["notes"].startswith("NOT_A_RESERVE_STUDY") or not study["components"]:
                 raise UploadRejected("not-a-reserve-study")
-            _save(job_id, step="checking", components=len(study["components"]))
+            _save(job_id, step="checking", components=len(study["components"]), read_so_far=shown(study))
 
             record["source"] = {"slug": job_id, "name": study["community_name"], "file": pdf_path.name, "url": ""}
             record["read_seconds"] = round(time.time() - started)
@@ -244,15 +334,21 @@ def _run(job_id: str, pdf_bytes: bytes) -> None:
             _save(job_id, step="loading", numbers_found=numbers["found"], numbers_moved=numbers["moved"],
                   numbers_not_found=numbers["not_found"])
 
-            # The file backs the "What the AI returned" link; the database is the study's record.
-            (folder / f"{job_id}.json").write_text(json.dumps(record, indent=2), encoding="utf-8")
             with new_session() as session:
+                # Marked done and loaded in one step, so a job stopped at the time limit is never loaded.
+                # Its components are in the study's own tables from here on.
+                _change(session, job_id, step="done", finished_at=now(),
+                        read_so_far={**shown(study), "components": []})
                 insert_record(session, record, uploaded=True)
+                # The file backs the "What the AI returned" link; the database is the study's record.
+                (folder / f"{job_id}.json").write_text(json.dumps(record, indent=2), encoding="utf-8")
                 session.commit()
-            _save(job_id, step="done", finished_at=now())
             log.info("Upload %s loaded: %d components", job_id, len(study["components"]))
+    except Abandoned:
+        _remove_files(job_id)
+        log.info("Upload %s: its work ended after the job was stopped, and was dropped", job_id)
     except UploadRejected:
-        error = "This does not look like a reserve study, so nothing was loaded."
+        error = "This does not look like a reserve study."      # the page adds: Nothing was loaded.
         log.info("Upload %s refused: not a reserve study", job_id)
     except anthropic.RateLimitError:
         error = "The AI service is busy. Please try again in a minute."
@@ -267,8 +363,9 @@ def _run(job_id: str, pdf_bytes: bytes) -> None:
     except Exception as unexpected:  # shown to the visitor instead of a page that spins forever
         error = f"Something went wrong while processing the file: {type(unexpected).__name__}."
         log.exception("Upload %s failed", job_id)
+    finally:
+        time_limit.cancel()
     if error:
-        # Nothing of a failed upload stays on the server, so its links stop working.
-        (folder / f"{job_id}.json").unlink(missing_ok=True)
-        pdf_path.unlink(missing_ok=True)
-        _save(job_id, step="failed", error=error, finished_at=now())
+        _remove_files(job_id)
+        with contextlib.suppress(Abandoned):      # already failed at the time limit: that message stays
+            _save(job_id, step="failed", error=error, finished_at=now(), read_so_far=None)

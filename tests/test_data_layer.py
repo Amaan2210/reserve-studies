@@ -4,7 +4,7 @@ Needs PostgreSQL running (docker compose up -d db). Skipped otherwise.
 """
 
 import json
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import pytest
@@ -101,11 +101,14 @@ def test_old_upload_files_are_imported_once(client, db, clean):
 def test_an_upload_is_read_checked_and_loaded_as_a_job(client, db, clean, uploads_on, monkeypatch):
     """The whole upload path, with a stand-in for the AI call."""
 
+    seen_while_reading = []
+
     def read_pdf(client, pdf_bytes, task, on_progress):
-        on_progress(1)
-        on_progress(2)
-        return {"model": "stand-in", "extracted_at": "2026-12-05T00:00:00+00:00",
-                "study": json.loads(json.dumps(MADE_UP["study"]))}
+        study = json.loads(json.dumps(MADE_UP["study"]))
+        on_progress({"community_name": study["community_name"], "components": study["components"][:1]})
+        seen_while_reading.append(tryit.status(job_id))
+        on_progress(study)                 # straight after: too soon to be saved again
+        return {"model": "stand-in", "extracted_at": "2026-12-05T00:00:00+00:00", "study": study}
 
     monkeypatch.setattr(tryit, "read_pdf", read_pdf)
     held = []   # the background work, kept so the test can check the waiting state and then run it
@@ -114,12 +117,22 @@ def test_an_upload_is_read_checked_and_loaded_as_a_job(client, db, clean, upload
     response = client.post("/try", files={"file": ("mine.pdf", (RAW / "pinnacle-ute-creek.pdf").read_bytes(),
                                                    "application/pdf")}, follow_redirects=False)
     job_id = response.headers["location"].rsplit("/", 1)[1]
-    assert client.get(f"/try/{job_id}/status").json()["step"] == "waiting"
+    waiting = client.get(f"/try/{job_id}/status").json()
+    assert waiting["step"] == "waiting" and waiting["read"] is None
+    assert waiting["expected"] == tryit.FIXED_SECONDS + round(tryit.SECONDS_PER_PAGE * waiting["pages"])
     held[0]()                          # the background work, here, to the end
+
+    # While the AI was writing, the page could already show the name and the first component.
+    reading = seen_while_reading[0]
+    assert reading["step"] == "reading" and reading["components"] == 1
+    assert reading["read"]["community"] == MADE_UP["study"]["community_name"]
+    assert [c["name"] for c in reading["read"]["components"]] == [MADE_UP["study"]["components"][0]["name"]]
 
     job = client.get(f"/try/{job_id}/status").json()
     assert job["step"] == "done" and job["components"] == 2 and job["error"] is None
-    assert set(job) >= {"step", "components", "numbers", "error", "seconds"}
+    assert set(job) >= {"step", "components", "numbers", "error", "seconds", "expected", "limit", "read"}
+    # Once loaded, the job keeps the study's name for "Your uploads"; its components are in the study's tables.
+    assert job["read"]["community"] == MADE_UP["study"]["community_name"] and job["read"]["components"] == []
     assert sum(job["numbers"].values()) > 0
     study = db.scalar(select(Study).where(Study.slug == job_id))
     assert study.uploaded and (tryit.uploads_dir() / f"{job_id}.json").exists()
@@ -153,3 +166,51 @@ def test_models_match_the_migrations(database):
     from alembic.config import Config
 
     command.check(Config(str(Path(__file__).parent.parent / "alembic.ini")))   # raises if they differ
+
+
+def test_the_expected_time_goes_by_the_uploads_that_finished(client, db, clean):
+    assert tryit.expected_seconds(db, 100) == tryit.FIXED_SECONDS + 85       # no upload has finished yet
+    ended = datetime.now(UTC)
+    db.add(UploadJob(id="u-finished0000", filename="a.pdf", pages=100, step="done", components=4,
+                     started_at=ended - timedelta(seconds=tryit.FIXED_SECONDS + 200), finished_at=ended))
+    db.add(UploadJob(id="u-failed000000", filename="b.pdf", pages=100, step="failed", components=0,
+                     started_at=ended - timedelta(seconds=5), finished_at=ended))
+    db.commit()
+    # Two seconds a page, from the one that finished. The failed one does not count.
+    assert tryit.expected_seconds(db, 50) == tryit.FIXED_SECONDS + 100
+
+
+def test_the_page_is_sent_only_the_components_it_does_not_have(client, db, clean):
+    components = [{"name": name, "section": "Site", "cost": 1000, "page": 3} for name in ("Roof", "Fence", "Pool")]
+    db.add(UploadJob(id="u-reading00000", filename="a.pdf", pages=3, step="reading", components=3,
+                     read_so_far={"community": "Somewhere", "components": components}, started_at=datetime.now(UTC)))
+    db.commit()
+    assert len(client.get("/try/u-reading00000/status").json()["read"]["components"]) == 3
+    later = client.get("/try/u-reading00000/status?after=2").json()["read"]
+    assert later["community"] == "Somewhere" and [c["name"] for c in later["components"]] == ["Pool"]
+    assert client.get("/try/u-reading00000/status?after=-1").status_code == 422
+
+
+def test_an_upload_past_the_time_limit_is_stopped_and_never_loaded(client, db, clean, uploads_on, monkeypatch):
+    def read_pdf(client, pdf_bytes, task, on_progress):
+        study = json.loads(json.dumps(MADE_UP["study"]))
+        tryit.give_up(job_id)                      # the limit passes while the AI is still writing
+        with pytest.raises(tryit.Abandoned):       # its next save finds the job ended, which stops the read
+            on_progress(study)
+        return {"model": "stand-in", "extracted_at": "2026-12-05T00:00:00+00:00", "study": study}
+
+    monkeypatch.setattr(tryit, "read_pdf", read_pdf)
+    held = []
+    monkeypatch.setattr(tryit, "in_background", lambda work, *args: held.append(lambda: work(*args)))
+    response = client.post("/try", files={"file": ("mine.pdf", (RAW / "pinnacle-ute-creek.pdf").read_bytes(),
+                                                   "application/pdf")}, follow_redirects=False)
+    job_id = response.headers["location"].rsplit("/", 1)[1]
+    held[0]()                                      # the read returns after the limit: its result is dropped
+
+    job = client.get(f"/try/{job_id}/status").json()
+    assert job["step"] == "failed" and "longer than 10 minutes" in job["error"] and job["read"] is None
+    assert db.scalar(select(Study.id).where(Study.slug == job_id)) is None
+    assert not list(tryit.uploads_dir().glob(f"{job_id}.*"))
+    tryit.give_up(job_id)                          # the limit passing on an ended job changes nothing
+    assert client.get(f"/try/{job_id}/status").json()["error"] == job["error"]
+

@@ -23,6 +23,7 @@ from sqlalchemy import (
     Table,
     Text,
 )
+from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 PROPERTY_TYPES = ("condo", "townhome", "single-family", "mixed")
@@ -198,6 +199,9 @@ class UploadJob(Base):
     numbers_moved: Mapped[int | None]
     numbers_not_found: Mapped[int | None]
     error: Mapped[str | None] = mapped_column(Text)            # shown to the visitor
+    expected_seconds: Mapped[int | None]                       # worked out at the start, from earlier uploads
+    # What the progress page shows while the AI is still writing: tryit.shown().
+    read_so_far: Mapped[dict | None] = mapped_column(JSONB(none_as_null=True))
     started_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), index=True)
     finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
