@@ -164,7 +164,9 @@ def test_the_upload_box_says_the_file_is_too_big(client, uploads_on):
 
 def test_the_caddyfile_also_caps_the_request_body():
     caddyfile = (Path(app.main.__file__).parent.parent / "deploy" / "Caddyfile").read_text(encoding="utf-8")
-    assert re.search(r"request_body\s*\{\s*max_size\s+26MB\s*\}", caddyfile)
+    # 27 MiB: above the app's own limit, so a file the app accepts is never cut off by Caddy first.
+    match = re.search(r"request_body\s*\{\s*max_size\s+(\d+)MiB\s*\}", caddyfile)
+    assert match and int(match.group(1)) * 1024 * 1024 > app.main.UPLOAD_BODY_LIMIT
 
 
 # ---------------------------------------------------------------- A3: a page picture has a size limit
@@ -311,6 +313,24 @@ def test_a_wrong_link_shows_a_page_not_found_page(client):
     response = client.get("/no-such-page")
     assert response.status_code == 404 and "text/html" in response.headers["content-type"]
     assert "<h1>Page not found</h1>" in response.text and 'href="/"' in response.text
+
+
+@pytest.mark.parametrize("path, json_answer", [("/studies", False), ("/study/south-bay.json", True)])
+def test_a_server_error_shows_a_plain_page(client, monkeypatch, path, json_answer):
+    from fastapi.testclient import TestClient
+
+    def broken(*args, **kwargs):
+        raise RuntimeError("stand-in failure")
+
+    monkeypatch.setattr(app.main, "fetch_studies", broken)
+    monkeypatch.setattr(app.main, "upload_file", broken)
+    monkeypatch.setattr(app.main.get_settings(), "data_dir", Path("/nowhere"))
+    response = TestClient(app.main.app, raise_server_exceptions=False).get(path)
+    assert response.status_code == 500
+    if json_answer:
+        assert response.json() == {"detail": "Server error"}
+    else:
+        assert "<h1>Something went wrong</h1>" in response.text and 'href="/"' in response.text
 
 
 def test_json_links_still_answer_in_json(client):

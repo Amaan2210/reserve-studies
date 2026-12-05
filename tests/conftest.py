@@ -17,7 +17,10 @@ from psycopg import sql
 
 FIXTURES = Path(__file__).parent / "fixtures"
 # The role that owns the test database: it makes it, and runs the migrations.
-OWNER_URL = os.environ.get("TEST_DATABASE_URL", "postgresql://spend:spend@127.0.0.1:5432/spend_test")
+# Same server and owner as docker-compose.yml; run `uv run --env-file .env pytest` to pass its password.
+OWNER_URL = os.environ.get(
+    "TEST_DATABASE_URL", f"postgresql://spend:{os.environ.get('POSTGRES_PASSWORD', 'spend')}@127.0.0.1:5432/spend_test"
+)
 TEST_DB = OWNER_URL.rsplit("/", 1)[1]
 assert TEST_DB.endswith("_test"), "the tests drop their database; its name must end in _test"
 # The app runs as its own restricted role, as it does in production.
@@ -32,6 +35,8 @@ os.environ.update({
     "UPLOAD_DIR": tempfile.mkdtemp(prefix="reserves-test-uploads-"),
     "ANTHROPIC_API_KEY": "",           # never the real key: no test may reach the AI service
     "TRY_DAILY_LIMIT": "10",
+    "REPO_URL": "",
+    "HOSTED_ON": "",
 })
 
 
@@ -41,7 +46,9 @@ def database() -> str:
     server = OWNER_URL.rsplit("/", 1)[0] + "/postgres"
     try:
         admin = psycopg.connect(server, autocommit=True, connect_timeout=2)
-    except psycopg.OperationalError:
+    except psycopg.OperationalError as error:
+        if "authentication failed" in str(error):
+            raise              # running but refusing us: a wrong password must fail, not skip
         pytest.skip("PostgreSQL is not running")
     with admin:
         admin.execute(sql.SQL("drop database if exists {} with (force)").format(sql.Identifier(TEST_DB)))

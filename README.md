@@ -65,7 +65,7 @@ To redo the extraction (needs `ANTHROPIC_API_KEY` in `.env`):
 uv sync
 uv run python -m pipeline.extract --force
 uv run python -m pipeline.verify
-uv run pytest                      # database tests need: docker compose up -d db
+uv run --env-file .env pytest      # database tests need: docker compose up -d db
 ```
 
 The tests build their own database, `spend_test`, through the migrations, and never touch
