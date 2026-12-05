@@ -34,7 +34,7 @@ jobs:
           git remote add origin "https://github.com/${{ github.repository }}"
           git fetch -q --depth 1 origin "$REF"
           git checkout -q FETCH_HEAD
-      - uses: astral-sh/setup-uv@v6
+      - uses: astral-sh/setup-uv@v7
       - run: uv sync --frozen
       - name: Tests (they build their own spend_test database)
         run: uv run pytest -q
