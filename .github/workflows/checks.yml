@@ -25,7 +25,15 @@ jobs:
           --health-cmd "pg_isready -U spend -d spend"
           --health-interval 3s --health-timeout 3s --health-retries 20
     steps:
-      - uses: actions/checkout@v4
+      # The repository uses SHA-256 object ids, which actions/checkout cannot fetch yet.
+      - name: Check out
+        env:
+          REF: ${{ github.event_name == 'pull_request' && format('refs/pull/{0}/head', github.event.pull_request.number) || github.ref }}
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://github.com/${{ github.repository }}"
+          git fetch -q --depth 1 origin "$REF"
+          git checkout -q FETCH_HEAD
       - uses: astral-sh/setup-uv@v6
       - run: uv sync --frozen
       - name: Tests (they build their own spend_test database)
