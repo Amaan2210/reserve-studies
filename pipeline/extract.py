@@ -138,7 +138,7 @@ def read_pdf(client: anthropic.Anthropic, pdf_bytes: bytes, task: str = TASK, on
             "input_tokens": message.usage.input_tokens,
             "output_tokens": message.usage.output_tokens,
         },
-        "study": study.model_dump(),
+        "study": study.model_dump(mode="json"),
     }
 
 
