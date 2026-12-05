@@ -5,7 +5,7 @@ an operator who manages several communities would see them. The Portfolio page a
 questions: who is underfunded, and what comes due in the next five years. Every number links
 to the page of the study it came from.
 
-**Live:** https://fixai.amaankhan.site
+**Live:** https://fixai.amaankhan.site/?ref=github
 
 ## Check it yourself, on the live link
 
