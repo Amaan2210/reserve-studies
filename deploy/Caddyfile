@@ -1,5 +1,9 @@
 # Caddy gets and renews the HTTPS certificate for SITE_DOMAIN on its own.
 {$SITE_DOMAIN} {
 	encode gzip
+	# A second limit in front of the app's own: an upload is at most 25 MB plus the form around it.
+	request_body {
+		max_size 26MB
+	}
 	reverse_proxy app:8000
 }
