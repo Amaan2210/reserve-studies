@@ -15,7 +15,12 @@ COPY data/raw ./data/raw
 COPY data/verified ./data/verified
 COPY data/samples ./data/samples
 
-ENV PATH="/srv/.venv/bin:$PATH"
+# The app opens strangers' PDFs, so it runs as a user that owns nothing but the uploads folder.
+RUN useradd --uid 10001 --no-create-home --shell /usr/sbin/nologin app \
+ && mkdir -p data/uploads && chown app:app data/uploads
+USER app
+
+ENV PATH="/srv/.venv/bin:$PATH" PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 EXPOSE 8000
-# Bring the database to the latest migration and load the checked studies, then serve.
-CMD ["sh", "-c", "alembic upgrade head && python -m app.load && exec uvicorn app.main:app --host 0.0.0.0 --port 8000 --proxy-headers --forwarded-allow-ips '*'"]
+# The database is made ready first, by the migrate service (python -m app.migrate).
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--proxy-headers", "--forwarded-allow-ips", "*"]
