@@ -2,18 +2,13 @@
 
 from __future__ import annotations
 
-import os
 from collections.abc import Iterator
 from functools import cache
 
 from sqlalchemy import Engine, create_engine
 from sqlalchemy.orm import Session, sessionmaker
 
-DEFAULT_URL = "postgresql://spend:spend@127.0.0.1:5432/spend"
-
-
-def database_url() -> str:
-    return sqlalchemy_url(os.environ.get("DATABASE_URL", DEFAULT_URL))
+from app.settings import get_settings
 
 
 def sqlalchemy_url(url: str) -> str:
@@ -26,7 +21,13 @@ def sqlalchemy_url(url: str) -> str:
 
 @cache
 def engine() -> Engine:
-    return create_engine(database_url(), pool_size=4, max_overflow=0, pool_pre_ping=True)
+    settings = get_settings()
+    return create_engine(
+        sqlalchemy_url(settings.database_url),
+        pool_size=4, max_overflow=0, pool_pre_ping=True,
+        pool_timeout=settings.pool_timeout_seconds,    # wait this long for a free connection, then fail
+        connect_args={"connect_timeout": 5},
+    )
 
 
 @cache

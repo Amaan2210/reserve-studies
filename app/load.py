@@ -12,7 +12,6 @@ from __future__ import annotations
 
 import hashlib
 import json
-import os
 import sys
 from datetime import date, datetime
 from pathlib import Path
@@ -22,11 +21,9 @@ from sqlalchemy.orm import Session
 
 from app.db import new_session
 from app.models import AnnualTotal, BuildingPart, Component, PartRule, ScheduledExpense, Study
+from app.settings import ROOT, get_settings
 
-ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data" / "raw"
-VERIFIED = Path(os.environ.get("DATA_DIR", ROOT / "data" / "verified"))
-UPLOADS = Path(os.environ.get("UPLOAD_DIR", ROOT / "data" / "uploads"))
 
 # The study fields stored as they are in the JSON.
 STUDY_FIELDS = [
@@ -122,8 +119,9 @@ def assign_building_parts(session: Session, study_id: int) -> None:
     session.execute(update(Component).where(Component.study_id == study_id).values(part_id=building_part_for(text)))
 
 
-def load_checked(session: Session, data_dir: Path = VERIFIED) -> dict[str, int]:
+def load_checked(session: Session, data_dir: Path | None = None) -> dict[str, int]:
     """Make the checked studies in the database match the files in data_dir, by slug. Commits."""
+    data_dir = data_dir or get_settings().data_dir
     files = {}
     for path in sorted(data_dir.glob("*.json")):
         content = path.read_bytes()
@@ -149,8 +147,9 @@ def load_checked(session: Session, data_dir: Path = VERIFIED) -> dict[str, int]:
     return counts
 
 
-def import_uploads(session: Session, uploads_dir: Path = UPLOADS) -> int:
+def import_uploads(session: Session, uploads_dir: Path | None = None) -> int:
     """Add uploads that were saved only as files, before the database kept them. Commits."""
+    uploads_dir = uploads_dir or get_settings().upload_dir
     if not uploads_dir.exists():
         return 0
     known = set(session.scalars(select(Study.slug)))
