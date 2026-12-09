@@ -57,7 +57,8 @@ git pull && docker compose --profile web up -d --build
 
 ## On a server that already runs Caddy
 
-The live copy shares its server with another site, so it does not start a second Caddy.
+The live copy has the server to itself and follows the steps above.
+If the server already runs Caddy for another site, do not start a second one.
 Leave out `--profile web`, and instead:
 
 1. Add `docker-compose.override.yml` on the server, so the app joins the other site's Docker network:
