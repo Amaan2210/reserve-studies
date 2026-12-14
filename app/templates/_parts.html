@@ -10,6 +10,11 @@
   {%- endif -%}
 {%- endmacro %}
 
+{#- Whether a community pays what its study recommends: "No, 48%", or a dash without both numbers. -#}
+{% macro paying(percent) -%}
+  {%- if percent is none -%}–{%- else -%}{{ 'Yes' if percent >= 100 else 'No' }}, {{ percent }}%{%- endif -%}
+{%- endmacro %}
+
 {% macro tag(status) -%}
   <span class="tag {{ status }}">{{ {'weak': 'Weak', 'fair': 'Fair', 'strong': 'Strong'}.get(status, 'Unknown') }}</span>
 {%- endmacro %}

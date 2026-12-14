@@ -6,6 +6,7 @@ import json
 import logging
 import re
 from contextlib import asynccontextmanager
+from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 from typing import Annotated
 
@@ -81,6 +82,13 @@ def status_of(percent: float | None) -> str:
     return "strong"
 
 
+def paying_percent(current, recommended) -> int | None:
+    """What a community pays in a year, as a whole percent of what its study recommends."""
+    if current is None or not recommended:
+        return None
+    return int((Decimal(current) * 100 / Decimal(recommended)).quantize(Decimal(1), ROUND_HALF_UP))
+
+
 def heat_of(amount) -> int:
     """How dark a cell in the five-year grid is: 0 for nothing, 5 for over $1M."""
     if not amount:
@@ -111,6 +119,8 @@ def fetch_studies(db: Session, where: ColumnElement[bool]) -> list[dict]:
 
     for study in studies:
         study["status"] = status_of(study["percent_funded_shown"])
+        study["paying_percent"] = paying_percent(study["current_annual_contribution"],
+                                                 study["recommended_annual_contribution"])
         study["years"] = [
             {"year": study["start_year"] + offset, "items": [], "total": 0, "study_total": None}
             for offset in range(5)
