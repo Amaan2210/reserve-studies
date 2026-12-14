@@ -41,7 +41,11 @@
               <span class="num" title="The study prints none. Worked out from its component list.">{{ s.fully_funded_shown|money }}</span>
             {%- endif -%}
           </td>
-          <td class="r">{{ paying(s.paying_percent) }}</td>
+          <td class="r">{{ paying(s.paying_percent) }}
+            {%- if s.paying_percent is not none -%}
+            <div class="meta">pays {{ sourced(s.current_annual_contribution, s.slug, s.current_annual_contribution_page, s.current_annual_contribution_check, monthly=true) }} of {{ sourced(s.recommended_annual_contribution, s.slug, s.recommended_annual_contribution_page, s.recommended_annual_contribution_check, monthly=true) }} a year</div>
+            {%- endif -%}
+          </td>
         </tr>
         {% endfor %}
       </tbody>
