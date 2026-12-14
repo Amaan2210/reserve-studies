@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "_parts.html" import sourced, tag %}
+{% from "_parts.html" import sourced, tag, paying %}
 {% set active = 'studies' if s.uploaded else 'portfolio' %}
 
 {% block title %}{{ s.display_name }}{% endblock %}
@@ -36,7 +36,8 @@
         <div class="kpi-sub">of {% if s.fully_funded_basis == 'reported' %}{{ sourced(s.fully_funded_shown, s.slug, s.fully_funded_balance_page, s.fully_funded_balance_check) }}{% else %}{{ s.fully_funded_shown|money }}{% endif %} fully funded</div></div>
       <div class="kpi"><div class="eyebrow">Paid in per year</div>
         <div class="kpi-value">{% if s.current_annual_contribution is not none %}{{ sourced(s.current_annual_contribution, s.slug, s.current_annual_contribution_page, s.current_annual_contribution_check, monthly=true) }}{% else %}–{% endif %}</div>
-        <div class="kpi-sub">{% if s.recommended_annual_contribution is not none %}study recommends {{ sourced(s.recommended_annual_contribution, s.slug, s.recommended_annual_contribution_page, s.recommended_annual_contribution_check, monthly=true) }}{% endif %}</div></div>
+        <div class="kpi-sub">{% if s.recommended_annual_contribution is not none %}study recommends {{ sourced(s.recommended_annual_contribution, s.slug, s.recommended_annual_contribution_page, s.recommended_annual_contribution_check, monthly=true) }}{% endif %}</div>
+        <div class="kpi-sub">Paying what the study recommends? <b>{{ paying(s.paying_percent) }}</b></div></div>
       <div class="kpi"><div class="eyebrow">Repairs due in five years</div>
         <div class="kpi-value">{{ s.due_five_years|money }}</div>
         <div class="kpi-sub">{{ s.start_year }} to {{ s.start_year + 4 }}</div></div>

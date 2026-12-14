@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "_parts.html" import sourced, tag, community_cell %}
+{% from "_parts.html" import sourced, tag, community_cell, paying %}
 {% set active = 'portfolio' %}
 
 {% block content %}
@@ -19,7 +19,7 @@
       <span class="legend"><span class="tag weak">Weak: under {{ weak_below }}%</span><span class="tag fair">Fair: {{ weak_below }} to {{ underfunded_below }}%</span><span class="tag strong">Strong: {{ underfunded_below }}% or more</span></span></div>
     <div class="scroll">
     <table class="tbl wide">
-      <thead><tr><th>Community</th><th>Percent funded</th><th class="r">Reserve balance</th><th class="r">Fully funded</th></tr></thead>
+      <thead><tr><th>Community</th><th>Percent funded</th><th class="r">Reserve balance</th><th class="r">Fully funded</th><th class="r">Paying what the study recommends?</th></tr></thead>
       <tbody>
         {% for s in studies %}
         <tr data-name="{{ s.display_name }}">
@@ -41,6 +41,7 @@
               <span class="num" title="The study prints none. Worked out from its component list.">{{ s.fully_funded_shown|money }}</span>
             {%- endif -%}
           </td>
+          <td class="r">{{ paying(s.paying_percent) }}</td>
         </tr>
         {% endfor %}
       </tbody>
