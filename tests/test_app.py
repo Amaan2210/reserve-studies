@@ -171,7 +171,10 @@ def test_paying_what_the_study_recommends_edges(current, recommended, shown):
 def test_portfolio_shows_whether_each_community_pays_what_its_study_recommends(client):
     html = client.get("/").text
     assert '<th class="r">Paying what the study recommends?</th>' in html
-    assert '<td class="r">No, 60%</td>' in html                 # pays 12,000 of 20,000 a year
+    cell = re.search(r'<td class="r">No, 60%(.*?)</td>', html, re.S).group(1)
+    assert "pays " in cell and " a year</div>" in cell
+    amounts = re.findall(r'href="/source/pinnacle-ute-creek\.pdf#page=4"[^>]*data-amount="([\d.]+)"', cell)
+    assert [float(a) for a in amounts] == [12000, 20000]       # pays 12,000 of 20,000, each on its PDF page
 
 
 def paid_in_card(html: str) -> str:
