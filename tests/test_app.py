@@ -3,11 +3,17 @@
 Needs PostgreSQL running (docker compose up -d db). Skipped otherwise.
 """
 
+import json
+import re
+from decimal import Decimal
+from pathlib import Path
+
 import pytest
-from sqlalchemy import func, literal, select
+from sqlalchemy import delete, func, literal, select
 
 import app.main
-from app.load import building_part_for
+import app.tryit as tryit
+from app.load import building_part_for, import_uploads
 from app.models import BuildingPart, Study, component_summary, study_summary
 
 
@@ -122,3 +128,78 @@ def test_study_page_lists_every_component(client):
     html = client.get("/study/pinnacle-ute-creek").text
     assert "2 components" in html and "Roof - Replace" in html and "Fence - Paint" in html
     assert "Next five years" in html and "Checked by code" in html
+
+
+FIXTURES = Path(__file__).parent / "fixtures"
+VERIFIED = Path(__file__).parent.parent / "data" / "verified"
+
+
+def paying_text(current, recommended) -> str:
+    """What the portfolio column and the Summary tab show for these two yearly numbers."""
+    parts = app.main.templates.env.get_template("_parts.html").module
+    return str(parts.paying(app.main.paying_percent(current, recommended)))
+
+
+@pytest.mark.parametrize("slug, shown", [
+    ("lafayette-village", "Yes, 100%"),
+    ("waterway-pines", "No, 70%"),
+    ("champlain-towers", "No, 51%"),
+    ("siena-del-lago", "No, 48%"),
+    ("south-bay", "No, 39%"),
+    ("gateway-park", "No, 26%"),
+    ("red-rock-valley", "No, 14%"),
+    ("pinnacle-ute-creek", "No, 0%"),
+])
+def test_paying_what_the_study_recommends_for_the_eight_studies(slug, shown):
+    study = json.loads((VERIFIED / f"{slug}.json").read_text(encoding="utf-8"))["study"]
+    current, recommended = study["current_annual_contribution"], study["recommended_annual_contribution"]
+    assert paying_text(Decimal(str(current)), Decimal(str(recommended))) == shown
+
+
+@pytest.mark.parametrize("current, recommended, shown", [
+    (99_500, 100_000, "Yes, 100%"),      # rounds up to 100
+    (99_499, 100_000, "No, 99%"),
+    (150_000, 100_000, "Yes, 150%"),
+    (None, 100_000, "–"),
+    (50_000, None, "–"),
+    (50_000, 0, "–"),
+])
+def test_paying_what_the_study_recommends_edges(current, recommended, shown):
+    assert paying_text(current, recommended) == shown
+
+
+def test_portfolio_shows_whether_each_community_pays_what_its_study_recommends(client):
+    html = client.get("/").text
+    assert '<th class="r">Paying what the study recommends?</th>' in html
+    assert '<td class="r">No, 60%</td>' in html                 # pays 12,000 of 20,000 a year
+
+
+def paid_in_card(html: str) -> str:
+    return re.search(r'<div class="eyebrow">Paid in per year</div>(.*?)<div class="kpi">', html, re.S).group(1)
+
+
+def test_summary_tab_shows_it_next_to_the_two_numbers_with_their_pdf_links(client):
+    card = paid_in_card(client.get("/study/pinnacle-ute-creek").text)
+    assert "Paying what the study recommends? <b>No, 60%</b>" in card
+    links = re.findall(r'<a class="num" href="/source/pinnacle-ute-creek\.pdf#page=4"', card)
+    assert len(links) == 2                                      # paid in, and recommended
+
+
+def test_an_uploaded_study_shows_it_too(client, db):
+    slug = "u-0000000000aa"
+    record = json.loads((FIXTURES / "made-up.json").read_text(encoding="utf-8"))
+    record["source"] = {"slug": slug, "name": "Uploaded Test Community", "file": f"{slug}.pdf", "url": ""}
+    record["study"]["current_annual_contribution"] = 30000
+    tryit.uploads_dir().mkdir(parents=True, exist_ok=True)
+    (tryit.uploads_dir() / f"{slug}.json").write_text(json.dumps(record), encoding="utf-8")
+    try:
+        assert import_uploads(db) == 1
+        card = paid_in_card(client.get(f"/study/{slug}").text)
+        assert "Paying what the study recommends? <b>Yes, 150%</b>" in card
+        assert len(re.findall(rf'<a class="num" href="/source/{slug}\.pdf#page=4"', card)) == 2
+        assert "Uploaded Test Community" not in client.get("/").text    # uploads stay out of the portfolio
+    finally:
+        db.rollback()
+        db.execute(delete(Study).where(Study.uploaded))
+        db.commit()
+        (tryit.uploads_dir() / f"{slug}.json").unlink(missing_ok=True)
